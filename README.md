@@ -28,6 +28,12 @@ Any stock trading below its 50-day or 200-day EMA is automatically rejected.
 ### 3. Chartink 797 Hyper-Momentum Rockets (`momentum-stocks-797`)
 Detects liquid stocks advancing `+20% in 1 Week OR +30% in 1 Month OR +30% in 3 Months` while maintaining an `EMA50 > EMA200` uptrend. Tagged with **`• 🚀 797-MOMENTUM`** (`UNIVASTU`, `UNIPARTS`).
 
+### 4. Dual-Path Elliott Wave (B) Base Qualification ("The Rajooeng Rule")
+In addition to confirmed Stage-2 uptrends (`Close > EMA50 > EMA200`), MultibaggerScreener implements an early-entry **Elliott Wave (B) Base Qualification** path:
+- Even if price is below EMA50 or EMA200 (coiling after a Wave 5 terminal low):
+- If **`ROE >= 15%`**, **`ROCE >= 15%`**, **`Debt/Equity < 0.5`**, and Market Cap is within the `500–5,000 Cr` sweet spot, the stock is qualified as an elite **`⭐⭐⭐⭐⭐ 5-STAR ELLIOTT WAVE BASE BUY`** (`🌊 ELLIOTT WAVE (B) BASE BUY`).
+- Protective stop-loss is logically anchored at the recent **Wave 5 / Base Low (`Price * 0.90`)** with an extended **3.5R Target** pointing toward Wave C / Wave III kickoff.
+
 ---
 
 ## ⭐ 5-Star to 1-Star Multibagger Rating Guide

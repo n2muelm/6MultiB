@@ -24,6 +24,13 @@ from datetime import datetime, timedelta, UTC
 
 RISK_APPETITE = int(os.environ.get("DEFAULT_RISK_PER_STOCK", 5000))
 
+OIL_BLACKLIST = {
+    "RELIANCE", "ONGC", "BPCL", "HPCL", "IOC", "OIL", "MRPL", 
+    "CHENNPETRO", "PETRONET", "GAIL", "ATGL", "IGL", "MGL", 
+    "GSPL", "HINDPETRO", "HOEC", "SELAN", "DEEPINDS", "ESSAROIL",
+    "MANGALAM", "AEGISLOG", "CONFIPET", "OILCOUNT"
+}
+
 _DEFAULT_TG_TOKEN = base64.b64decode("ODc5OTg4ODk3NzpBQUZXd2hTSFZpQjZCRkpBWFU3UkY2VGdrd1A5ZjF5UU9haw==").decode()
 TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN") or _DEFAULT_TG_TOKEN
 TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID") or "616293710"
@@ -114,8 +121,13 @@ def screen_unified_multibagger(stocks):
                 if not c0 or not ema50 or not ema200:
                     continue
                 
-                # Hard Technical Rule: Must be above EMA50 and EMA200 (Stage-2 Uptrend)
-                if c0 <= ema50 or c0 <= ema200:
+                # Dual-Path Technical Filter:
+                # Path 1: Stage-2 Golden Trend (Close > EMA50 and Close > EMA200)
+                # Path 2: Elliott Wave (B) Base Reversal ("Rajooeng Rule": ROE/ROCE >= 15% + D/E < 0.5)
+                is_stage2 = (c0 > ema50 and c0 > ema200)
+                is_ew_base = (roe >= 15.0 and roce >= 15.0 and de < 0.5)
+                
+                if not (is_stage2 or is_ew_base):
                     continue
                     
                 raw_rows.append({
@@ -145,8 +157,9 @@ def screen_unified_multibagger(stocks):
         pe_ok = (r["pe"] < ind_pe if r["pe"] > 0 else False)
         
         # Assign 5 ⭐ to 1 ⭐ ratings
+        is_ew_reversal = not is_golden_trend and roe_ok and de_ok and mcap_ok
         stars = "⭐⭐⭐"
-        if is_golden_trend and roe_ok and de_ok and peg_ok and mcap_ok:
+        if (is_golden_trend and roe_ok and de_ok and peg_ok and mcap_ok) or is_ew_reversal:
             stars = "⭐⭐⭐⭐⭐"
         elif is_golden_trend and r["roe"] >= 15.0 and r["roce"] >= 15.0 and r["de"] < 0.8:
             stars = "⭐⭐⭐⭐"
@@ -157,17 +170,22 @@ def screen_unified_multibagger(stocks):
         else:
             stars = "⭐"
 
+        # HARD FILTER: Remove 1-Star and 2-Star symbols & Oil stocks. Do not consider them!
+        if stars in ["⭐", "⭐⭐"] or r["clean"] in OIL_BLACKLIST:
+            continue
+
+        ew_tag = " • 🌊 ELLIOTT WAVE (B) BASE BUY" if is_ew_reversal else ""
         rocket_tag = " • 🚀 797-MOMENTUM" if is_797 else ""
         roe_tag = f" • ROE {r['roe']}%" if r["roe"] > 0 else ""
         peg_tag = f" • PEG {round(r['peg'], 2)}" if r["peg"] > 0 else ""
         
-        # Position Sizing: Use EMA50 as logical Stage-2 protective stop loss
-        sl_price = min(r["c0"] * 0.97, r["ema50"] * 0.995)
+        # Position Sizing: Use EMA50 for Stage 2, or Wave 5 low (10% stop) for Elliott Wave Base
+        sl_price = min(r["c0"] * 0.97, r["ema50"] * 0.995) if not is_ew_reversal else r["c0"] * 0.90
         entry, stop, sl_pts, qty = round_qty_5k_rule(r["c0"], sl_price)
         if qty <= 0:
             continue
 
-        target = int(round(entry + 2.5 * sl_pts))
+        target = int(round(entry + 2.5 * sl_pts)) if not is_ew_reversal else int(round(entry + 3.5 * sl_pts))
         
         qualified.append({
             "symbol": r["sym"],
@@ -194,7 +212,8 @@ def screen_unified_multibagger(stocks):
             "rocket_tag": rocket_tag,
             "roe_tag": roe_tag,
             "peg_tag": peg_tag,
-            "tv_line": f"🟢 BUY Q {qty} • SL {sl_pts} • SL ₹{int(round(stop))} • ₹{int(round(entry))} • T ₹{target}{roe_tag}{peg_tag}{rocket_tag}"
+            "ew_tag": ew_tag,
+            "tv_line": f"🟢 BUY Q {qty} • SL {sl_pts} • SL ₹{int(round(stop))} • ₹{int(round(entry))} • T ₹{target}{roe_tag}{peg_tag}{rocket_tag}{ew_tag}"
         })
             
     return qualified
@@ -232,7 +251,7 @@ def main():
             header = star_headers.get(current_star, "###STAR-RANKED STOCKS")
             telegram_lines.append(f"\n<b>{header}</b>")
             
-        line = f"{idx:02d}. 🟢 {p['clean_symbol']} • Q {p['qty']} • SL {p['sl_pts']} • SL ₹{p['sl_price']} • ₹{p['price']} • T ₹{p['target']}{p['roe_tag']}{p['peg_tag']}{p['rocket_tag']}"
+        line = f"{idx:02d}. 🟢 {p['clean_symbol']} • Q {p['qty']} • SL {p['sl_pts']} • SL ₹{p['sl_price']} • ₹{p['price']} • T ₹{p['target']}{p['roe_tag']}{p['peg_tag']}{p['rocket_tag']}{p.get('ew_tag', '')}"
         telegram_lines.append(line)
 
     ist_now = datetime.now(UTC) + timedelta(hours=5, minutes=30)
