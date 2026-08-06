@@ -1,0 +1,8660 @@
+[
+  {
+    "name": "ICRA",
+    "symbol": "ICRA.NS",
+    "price": 5175.4,
+    "chg_pct": 1.04,
+    "vol": 32116.0,
+    "pe": 25.25,
+    "mcap_cr": 4994.9
+  },
+  {
+    "name": "Thomas Cook",
+    "symbol": "THOMASCOOK.NS",
+    "price": 106.14,
+    "chg_pct": 1.55,
+    "vol": 1133947.0,
+    "pe": 23.26,
+    "mcap_cr": 4992.62
+  },
+  {
+    "name": "Laxmi Organic Industries",
+    "symbol": "LXCHEM.NS",
+    "price": 179.67,
+    "chg_pct": -1.05,
+    "vol": 863609.0,
+    "pe": 40.11,
+    "mcap_cr": 4980.66
+  },
+  {
+    "name": "Puravankara",
+    "symbol": "PURVA.NS",
+    "price": 209.41,
+    "chg_pct": -0.36,
+    "vol": 87100.0,
+    "pe": 87.95,
+    "mcap_cr": 4966.15
+  },
+  {
+    "name": "Artemis Medicare Services",
+    "symbol": "ARTEMISMED.NS",
+    "price": 311.7,
+    "chg_pct": -3.24,
+    "vol": 457583.0,
+    "pe": 44.71,
+    "mcap_cr": 4934.41
+  },
+  {
+    "name": "GE Power",
+    "symbol": "GEPIL.NS",
+    "price": 726.6,
+    "chg_pct": -2.14,
+    "vol": 131591.0,
+    "pe": 19.79,
+    "mcap_cr": 4884.75
+  },
+  {
+    "name": "Fineotex Chemical",
+    "symbol": "FCL.NS",
+    "price": 41.75,
+    "chg_pct": 8.02,
+    "vol": 25011385.0,
+    "pe": 30.42,
+    "mcap_cr": 4861.79
+  },
+  {
+    "name": "Steel Strips Wheels",
+    "symbol": "SSWL.NS",
+    "price": 309.2,
+    "chg_pct": -3.36,
+    "vol": 722236.0,
+    "pe": 23.68,
+    "mcap_cr": 4860.02
+  },
+  {
+    "name": "LG Balakrishnan & Bros",
+    "symbol": "LGBBROTHERS.NS",
+    "price": 1520.4,
+    "chg_pct": 0.38,
+    "vol": 9092.0,
+    "pe": 15.14,
+    "mcap_cr": 4848.92
+  },
+  {
+    "name": "Keystone Realtors",
+    "symbol": "KEYSTONE.NS",
+    "price": 383.9,
+    "chg_pct": -1.13,
+    "vol": 492346.0,
+    "pe": 37.41,
+    "mcap_cr": 4846.37
+  },
+  {
+    "name": "Sterling & Wilson Renewable Energy",
+    "symbol": "SWSOLAR.NS",
+    "price": 206.92,
+    "chg_pct": -1.18,
+    "vol": 484387.0,
+    "pe": -17.37,
+    "mcap_cr": 4832.24
+  },
+  {
+    "name": "V Marc",
+    "symbol": "VMARC.NS",
+    "price": 328.95,
+    "chg_pct": 10.89,
+    "vol": 895500.0,
+    "pe": 43.43,
+    "mcap_cr": 4819.91
+  },
+  {
+    "name": "IOL Chemicals & Pharmaceuticals",
+    "symbol": "IOLCP.NS",
+    "price": 163.18,
+    "chg_pct": -0.14,
+    "vol": 2373584.0,
+    "pe": 34.87,
+    "mcap_cr": 4789.78
+  },
+  {
+    "name": "Pilani Investment & Industries",
+    "symbol": "PILANIINVESTMENTINDUSTRIES.NS",
+    "price": 4315.0,
+    "chg_pct": -0.54,
+    "vol": 1259.0,
+    "pe": 154.47,
+    "mcap_cr": 4777.68
+  },
+  {
+    "name": "MPS",
+    "symbol": "MPSLTD.NS",
+    "price": 2763.9,
+    "chg_pct": -3.82,
+    "vol": 56267.0,
+    "pe": 26.11,
+    "mcap_cr": 4727.88
+  },
+  {
+    "name": "Epigral",
+    "symbol": "EPIGRAL.NS",
+    "price": 1095.8,
+    "chg_pct": -2.09,
+    "vol": 43941.0,
+    "pe": 17.79,
+    "mcap_cr": 4727.43
+  },
+  {
+    "name": "RattanIndia Power",
+    "symbol": "RTNPOWER.NS",
+    "price": 8.77,
+    "chg_pct": 0.11,
+    "vol": 12132090.0,
+    "pe": 41.57,
+    "mcap_cr": 4709.58
+  },
+  {
+    "name": "Quess Corp",
+    "symbol": "QUESS.NS",
+    "price": 315.25,
+    "chg_pct": 0.24,
+    "vol": 341665.0,
+    "pe": 18.38,
+    "mcap_cr": 4708.57
+  },
+  {
+    "name": "Shree Renuka Sugars",
+    "symbol": "RENUKA.NS",
+    "price": 22.12,
+    "chg_pct": -0.94,
+    "vol": 5113131.0,
+    "pe": -6.0,
+    "mcap_cr": 4708.22
+  },
+  {
+    "name": "Greaves Cotton",
+    "symbol": "GREAVESCOT.NS",
+    "price": 201.55,
+    "chg_pct": 2.87,
+    "vol": 2270377.0,
+    "pe": 222.84,
+    "mcap_cr": 4695.14
+  },
+  {
+    "name": "John Cockerill",
+    "symbol": "JOHNCOCKERILL.NS",
+    "price": 9462.0,
+    "chg_pct": 6.35,
+    "vol": 13096.0,
+    "pe": -151.31,
+    "mcap_cr": 4672.16
+  },
+  {
+    "name": "Mahindra Holidays",
+    "symbol": "MHRIL.NS",
+    "price": 230.98,
+    "chg_pct": -0.97,
+    "vol": 95828.0,
+    "pe": 92.05,
+    "mcap_cr": 4667.09
+  },
+  {
+    "name": "Dhanuka Agritech",
+    "symbol": "DHANUKA.NS",
+    "price": 1026.6,
+    "chg_pct": 2.1,
+    "vol": 41872.0,
+    "pe": 15.1,
+    "mcap_cr": 4627.74
+  },
+  {
+    "name": "Shoppers Stop",
+    "symbol": "SHOPERSTOP.NS",
+    "price": 419.5,
+    "chg_pct": 3.31,
+    "vol": 64354.0,
+    "pe": -129.59,
+    "mcap_cr": 4619.73
+  },
+  {
+    "name": "Capillary Technologies",
+    "symbol": "CAPILLARYTECHNOLOGIES.NS",
+    "price": 580.6,
+    "chg_pct": 0.74,
+    "vol": 666934.0,
+    "pe": 108.78,
+    "mcap_cr": 4614.14
+  },
+  {
+    "name": "Network18 Media & Investments",
+    "symbol": "NETWORK18MEDIAINVESTMENTS.NS",
+    "price": 29.91,
+    "chg_pct": 1.05,
+    "vol": 2837897.0,
+    "pe": -141.05,
+    "mcap_cr": 4612.12
+  },
+  {
+    "name": "AGI Greenpac",
+    "symbol": "AGIGREENPAC.NS",
+    "price": 710.55,
+    "chg_pct": -1.13,
+    "vol": 36879.0,
+    "pe": 12.85,
+    "mcap_cr": 4597.07
+  },
+  {
+    "name": "Raymond Realty",
+    "symbol": "RAYMONDREALTY.NS",
+    "price": 688.2,
+    "chg_pct": -0.63,
+    "vol": 273345.0,
+    "pe": 15.15,
+    "mcap_cr": 4581.6
+  },
+  {
+    "name": "Responsive Industries",
+    "symbol": "RESPONSIVEINDUSTRIES.NS",
+    "price": 171.43,
+    "chg_pct": -0.98,
+    "vol": 61225.0,
+    "pe": 30.98,
+    "mcap_cr": 4570.47
+  },
+  {
+    "name": "CMS Info Systems",
+    "symbol": "CMSINFOSYSTEMS.NS",
+    "price": 277.55,
+    "chg_pct": 1.33,
+    "vol": 350373.0,
+    "pe": 14.91,
+    "mcap_cr": 4569.51
+  },
+  {
+    "name": "KDDL",
+    "symbol": "KDDL.NS",
+    "price": 3706.1,
+    "chg_pct": 0.05,
+    "vol": 57633.0,
+    "pe": 30.34,
+    "mcap_cr": 4558.24
+  },
+  {
+    "name": "Ideaforge Technology",
+    "symbol": "IDEAFORGETECHNOLOGY.NS",
+    "price": 916.0,
+    "chg_pct": 5.0,
+    "vol": 114348.0,
+    "pe": -255.58,
+    "mcap_cr": 4551.2
+  },
+  {
+    "name": "Raymond Lifestyle",
+    "symbol": "RAYMONDLIFESTYLE.NS",
+    "price": 745.55,
+    "chg_pct": -1.04,
+    "vol": 69374.0,
+    "pe": 105.85,
+    "mcap_cr": 4542.16
+  },
+  {
+    "name": "Northern Arc Capital",
+    "symbol": "NORTHERNARCCAPITAL.NS",
+    "price": 280.4,
+    "chg_pct": -1.67,
+    "vol": 373329.0,
+    "pe": 10.48,
+    "mcap_cr": 4531.61
+  },
+  {
+    "name": "Universal Cables",
+    "symbol": "UNIVERSALCABLES.NS",
+    "price": 1416.3,
+    "chg_pct": -0.79,
+    "vol": 137452.0,
+    "pe": 30.42,
+    "mcap_cr": 4530.72
+  },
+  {
+    "name": "DEE Development Engineers",
+    "symbol": "DEEDEVELOPMENTENGINEERS.NS",
+    "price": 651.65,
+    "chg_pct": -2.14,
+    "vol": 137209.0,
+    "pe": 62.64,
+    "mcap_cr": 4513.55
+  },
+  {
+    "name": "Marine Electricals",
+    "symbol": "MARINEELECTRICALS.NS",
+    "price": 321.85,
+    "chg_pct": 5.35,
+    "vol": 2276706.0,
+    "pe": 72.91,
+    "mcap_cr": 4504.11
+  },
+  {
+    "name": "Symphony",
+    "symbol": "SYMPHONY.NS",
+    "price": 652.4,
+    "chg_pct": 1.19,
+    "vol": 127823.0,
+    "pe": -31.65,
+    "mcap_cr": 4480.12
+  },
+  {
+    "name": "Hawkins Cookers",
+    "symbol": "HAWKINSCOOKERS.NS",
+    "price": 8465.0,
+    "chg_pct": -0.72,
+    "vol": 1032.0,
+    "pe": 33.22,
+    "mcap_cr": 4476.14
+  },
+  {
+    "name": "eMudhra",
+    "symbol": "EMUDHRA.NS",
+    "price": 540.5,
+    "chg_pct": 3.32,
+    "vol": 420532.0,
+    "pe": 37.05,
+    "mcap_cr": 4475.97
+  },
+  {
+    "name": "Bosch Home Comfort",
+    "symbol": "BOSCHHOMECOMFORT.NS",
+    "price": 1645.2,
+    "chg_pct": 7.97,
+    "vol": 227724.0,
+    "pe": -1568.14,
+    "mcap_cr": 4473.44
+  },
+  {
+    "name": "VIP Industries",
+    "symbol": "VIPINDUSTRIES.NS",
+    "price": 314.5,
+    "chg_pct": 1.52,
+    "vol": 326301.0,
+    "pe": -13.02,
+    "mcap_cr": 4467.53
+  },
+  {
+    "name": "Electrosteel Castings",
+    "symbol": "ELECTROSTEELCASTINGS.NS",
+    "price": 72.26,
+    "chg_pct": 0.38,
+    "vol": 776569.0,
+    "pe": 27.54,
+    "mcap_cr": 4467.0
+  },
+  {
+    "name": "Deccan Gold Mines",
+    "symbol": "DECCANGOLDMINES.NS",
+    "price": 225.43,
+    "chg_pct": 13.26,
+    "vol": 21194506.0,
+    "pe": -61.42,
+    "mcap_cr": 4461.3
+  },
+  {
+    "name": "Hind Rectifiers",
+    "symbol": "HINDRECTIFIERS.NS",
+    "price": 1297.2,
+    "chg_pct": -2.5,
+    "vol": 88612.0,
+    "pe": 122.22,
+    "mcap_cr": 4458.77
+  },
+  {
+    "name": "Man Infraconstruction",
+    "symbol": "MANINFRACONSTRUCTION.NS",
+    "price": 110.41,
+    "chg_pct": -2.7,
+    "vol": 911356.0,
+    "pe": 21.59,
+    "mcap_cr": 4456.88
+  },
+  {
+    "name": "RPG Life Sciences",
+    "symbol": "RPGLIFESCIENCES.NS",
+    "price": 2688.9,
+    "chg_pct": -0.7,
+    "vol": 11038.0,
+    "pe": 37.47,
+    "mcap_cr": 4447.18
+  },
+  {
+    "name": "Sunteck Realty",
+    "symbol": "SUNTECKREALTY.NS",
+    "price": 301.65,
+    "chg_pct": -0.26,
+    "vol": 135234.0,
+    "pe": 21.04,
+    "mcap_cr": 4429.49
+  },
+  {
+    "name": "Shivalik Bimetal Controls",
+    "symbol": "SHIVALIKBIMETALCONTROLS.NS",
+    "price": 767.45,
+    "chg_pct": -0.65,
+    "vol": 489680.0,
+    "pe": 46.48,
+    "mcap_cr": 4420.83
+  },
+  {
+    "name": "Bajaj Electricals",
+    "symbol": "BAJAJELECTRICALS.NS",
+    "price": 382.5,
+    "chg_pct": 9.88,
+    "vol": 12003859.0,
+    "pe": -44.38,
+    "mcap_cr": 4413.77
+  },
+  {
+    "name": "Texmaco Rail & Engineering",
+    "symbol": "TEXMACORAILENGINEERING.NS",
+    "price": 108.33,
+    "chg_pct": 0.82,
+    "vol": 1075035.0,
+    "pe": 20.4,
+    "mcap_cr": 4407.56
+  },
+  {
+    "name": "Juniper Hotels",
+    "symbol": "JUNIPERHOTELS.NS",
+    "price": 198.05,
+    "chg_pct": -0.93,
+    "vol": 1746581.0,
+    "pe": 31.35,
+    "mcap_cr": 4406.66
+  },
+  {
+    "name": "GMM Pfaudler",
+    "symbol": "GMMPFAUDLER.NS",
+    "price": 979.85,
+    "chg_pct": 14.32,
+    "vol": 6204622.0,
+    "pe": 74.35,
+    "mcap_cr": 4405.13
+  },
+  {
+    "name": "Bannari Amman Sugars",
+    "symbol": "BANNARIAMMANSUGARS.NS",
+    "price": 3510.5,
+    "chg_pct": 1.02,
+    "vol": 1600.0,
+    "pe": 29.46,
+    "mcap_cr": 4402.06
+  },
+  {
+    "name": "Avantel",
+    "symbol": "AVANTEL.NS",
+    "price": 164.44,
+    "chg_pct": -0.3,
+    "vol": 950624.0,
+    "pe": 253.69,
+    "mcap_cr": 4369.35
+  },
+  {
+    "name": "Swaraj Engines",
+    "symbol": "SWARAJENGINES.NS",
+    "price": 3595.8,
+    "chg_pct": -0.36,
+    "vol": 6734.0,
+    "pe": 21.74,
+    "mcap_cr": 4368.85
+  },
+  {
+    "name": "Ram Ratna Wires",
+    "symbol": "RAMRATNAWIRES.NS",
+    "price": 467.15,
+    "chg_pct": 6.94,
+    "vol": 941695.0,
+    "pe": 31.88,
+    "mcap_cr": 4360.8
+  },
+  {
+    "name": "Midwest",
+    "symbol": "MIDWEST.NS",
+    "price": 1203.7,
+    "chg_pct": -0.08,
+    "vol": 9497.0,
+    "pe": 41.15,
+    "mcap_cr": 4352.68
+  },
+  {
+    "name": "Morepen Laboratories",
+    "symbol": "MOREPENLABORATORIES.NS",
+    "price": 79.42,
+    "chg_pct": 3.21,
+    "vol": 100581767.0,
+    "pe": 29.95,
+    "mcap_cr": 4351.85
+  },
+  {
+    "name": "Rattan India Enterprises",
+    "symbol": "RATTANINDIAENTERPRISES.NS",
+    "price": 31.47,
+    "chg_pct": -3.32,
+    "vol": 1793221.0,
+    "pe": -6.89,
+    "mcap_cr": 4350.0
+  },
+  {
+    "name": "NRB Bearings",
+    "symbol": "NRBBEARINGS.NS",
+    "price": 445.6,
+    "chg_pct": -2.64,
+    "vol": 715909.0,
+    "pe": 30.38,
+    "mcap_cr": 4318.87
+  },
+  {
+    "name": "Zota Healthcare",
+    "symbol": "ZOTAHEALTHCARE.NS",
+    "price": 1246.4,
+    "chg_pct": -0.42,
+    "vol": 16600.0,
+    "pe": -58.51,
+    "mcap_cr": 4316.61
+  },
+  {
+    "name": "WPIL",
+    "symbol": "WPIL.NS",
+    "price": 438.9,
+    "chg_pct": 0.54,
+    "vol": 17629.0,
+    "pe": 18.29,
+    "mcap_cr": 4286.77
+  },
+  {
+    "name": "MSTC",
+    "symbol": "MSTC.NS",
+    "price": 605.2,
+    "chg_pct": 0.55,
+    "vol": 114914.0,
+    "pe": 19.4,
+    "mcap_cr": 4260.61
+  },
+  {
+    "name": "Wakefit Innovations",
+    "symbol": "WAKEFITINNOVATIONS.NS",
+    "price": 127.9,
+    "chg_pct": -2.25,
+    "vol": 1011609.0,
+    "pe": 22.93,
+    "mcap_cr": 4237.73
+  },
+  {
+    "name": "Bajaj Hindusthan Sugar",
+    "symbol": "BAJAJHINDUSTHAN.NS",
+    "price": 17.53,
+    "chg_pct": -1.46,
+    "vol": 4374149.0,
+    "pe": 33.55,
+    "mcap_cr": 4190.84
+  },
+  {
+    "name": "Rallis",
+    "symbol": "RALLIS.NS",
+    "price": 214.86,
+    "chg_pct": -0.69,
+    "vol": 718016.0,
+    "pe": 31.33,
+    "mcap_cr": 4178.36
+  },
+  {
+    "name": "Raymond",
+    "symbol": "RAYMOND.NS",
+    "price": 627.6,
+    "chg_pct": -0.29,
+    "vol": 450599.0,
+    "pe": 0.78,
+    "mcap_cr": 4178.17
+  },
+  {
+    "name": "NACL Industries",
+    "symbol": "NACLINDUSTRIES.NS",
+    "price": 178.14,
+    "chg_pct": -1.49,
+    "vol": 450992.0,
+    "pe": 341.23,
+    "mcap_cr": 4172.81
+  },
+  {
+    "name": "Sanghvi Movers",
+    "symbol": "SANGHVIMOVERS.NS",
+    "price": 481.55,
+    "chg_pct": 1.55,
+    "vol": 645352.0,
+    "pe": 20.63,
+    "mcap_cr": 4169.07
+  },
+  {
+    "name": "Rolex Rings",
+    "symbol": "ROLEXRINGS.NS",
+    "price": 152.8,
+    "chg_pct": 5.51,
+    "vol": 15721968.0,
+    "pe": 25.01,
+    "mcap_cr": 4161.25
+  },
+  {
+    "name": "Man Industries",
+    "symbol": "MANINDUSTRIES.NS",
+    "price": 552.2,
+    "chg_pct": 3.57,
+    "vol": 247747.0,
+    "pe": 23.46,
+    "mcap_cr": 4142.03
+  },
+  {
+    "name": "Aye Finance",
+    "symbol": "AYEFINANCE.NS",
+    "price": 166.55,
+    "chg_pct": 0.39,
+    "vol": 370391.0,
+    "pe": 17.17,
+    "mcap_cr": 4110.19
+  },
+  {
+    "name": "Rossell Techsys",
+    "symbol": "ROSSELLTECHSYS.NS",
+    "price": 1090.2,
+    "chg_pct": 2.4,
+    "vol": 275629.0,
+    "pe": 155.89,
+    "mcap_cr": 4109.67
+  },
+  {
+    "name": "Mahindra Logistic",
+    "symbol": "MAHINDRALOGISTIC.NS",
+    "price": 413.9,
+    "chg_pct": 0.1,
+    "vol": 177015.0,
+    "pe": 85.52,
+    "mcap_cr": 4106.82
+  },
+  {
+    "name": "Laser Power & Infra",
+    "symbol": "LASERPOWERINFRA.NS",
+    "price": 292.0,
+    "chg_pct": 0.62,
+    "vol": 1654581.0,
+    "pe": 26.94,
+    "mcap_cr": 4098.76
+  },
+  {
+    "name": "Refex Industries",
+    "symbol": "REFEXINDUSTRIES.NS",
+    "price": 298.65,
+    "chg_pct": -0.78,
+    "vol": 303703.0,
+    "pe": 16.67,
+    "mcap_cr": 4098.06
+  },
+  {
+    "name": "Kernex Microsystems",
+    "symbol": "KERNEXMICROSYSTEMS.NS",
+    "price": 2432.5,
+    "chg_pct": -4.58,
+    "vol": 227314.0,
+    "pe": 48.69,
+    "mcap_cr": 4087.19
+  },
+  {
+    "name": "Foseco",
+    "symbol": "FOSECO.NS",
+    "price": 5409.0,
+    "chg_pct": 1.17,
+    "vol": 6133.0,
+    "pe": 46.58,
+    "mcap_cr": 4076.9
+  },
+  {
+    "name": "Websol Energy System",
+    "symbol": "WEBSOLENERGYSYSTEM.NS",
+    "price": 93.61,
+    "chg_pct": -1.92,
+    "vol": 2297748.0,
+    "pe": 13.67,
+    "mcap_cr": 4064.2
+  },
+  {
+    "name": "Moschip Technologies",
+    "symbol": "MOSCHIPTECHNOLOGIES.NS",
+    "price": 209.21,
+    "chg_pct": 0.31,
+    "vol": 1091769.0,
+    "pe": 150.98,
+    "mcap_cr": 4063.26
+  },
+  {
+    "name": "Vaibhav Global",
+    "symbol": "VAIBHAVGLOBAL.NS",
+    "price": 242.6,
+    "chg_pct": -3.02,
+    "vol": 729862.0,
+    "pe": 14.7,
+    "mcap_cr": 4059.96
+  },
+  {
+    "name": "Gufic BioSciences",
+    "symbol": "GUFICBIOSCIENCES.NS",
+    "price": 404.35,
+    "chg_pct": 2.54,
+    "vol": 102721.0,
+    "pe": 61.51,
+    "mcap_cr": 4054.92
+  },
+  {
+    "name": "Tatva Chintan Pharma",
+    "symbol": "TATVACHINTANPHARMA.NS",
+    "price": 1731.1,
+    "chg_pct": 0.6,
+    "vol": 33841.0,
+    "pe": 78.44,
+    "mcap_cr": 4049.4
+  },
+  {
+    "name": "GHCL",
+    "symbol": "GHCL.NS",
+    "price": 438.0,
+    "chg_pct": -0.03,
+    "vol": 68657.0,
+    "pe": 8.53,
+    "mcap_cr": 4035.32
+  },
+  {
+    "name": "Spectrum Electrical Industries",
+    "symbol": "SPECTRUMELECTRICALINDUSTRIES.NS",
+    "price": 2568.0,
+    "chg_pct": 2.14,
+    "vol": 23515.0,
+    "pe": 89.21,
+    "mcap_cr": 4035.31
+  },
+  {
+    "name": "Pace Digitek",
+    "symbol": "PACEDIGITEK.NS",
+    "price": 186.92,
+    "chg_pct": -6.92,
+    "vol": 4403814.0,
+    "pe": 14.17,
+    "mcap_cr": 4034.69
+  },
+  {
+    "name": "Aurionpro Solutions",
+    "symbol": "AURIONPROSOLUTIONS.NS",
+    "price": 730.0,
+    "chg_pct": 0.14,
+    "vol": 192815.0,
+    "pe": 19.52,
+    "mcap_cr": 4034.1
+  },
+  {
+    "name": "Indo Tech Transformers",
+    "symbol": "INDOTECHTRANSFORMERS.NS",
+    "price": 3787.5,
+    "chg_pct": 5.0,
+    "vol": 22967.0,
+    "pe": 41.33,
+    "mcap_cr": 4022.33
+  },
+  {
+    "name": "Deep Industries",
+    "symbol": "DEEPINDUSTRIES.NS",
+    "price": 627.0,
+    "chg_pct": -2.58,
+    "vol": 526380.0,
+    "pe": 18.32,
+    "mcap_cr": 4012.8
+  },
+  {
+    "name": "Styrenix Performance Materials",
+    "symbol": "STYRENIXPERFORMANCEMATERIALS.NS",
+    "price": 2279.0,
+    "chg_pct": -8.04,
+    "vol": 275640.0,
+    "pe": 15.98,
+    "mcap_cr": 4007.76
+  },
+  {
+    "name": "Sanathan Textiles",
+    "symbol": "SANATHANTEXTILES.NS",
+    "price": 474.7,
+    "chg_pct": -0.43,
+    "vol": 21789.0,
+    "pe": 66.21,
+    "mcap_cr": 4006.66
+  },
+  {
+    "name": "Vishnu Chemicals",
+    "symbol": "VISHNUCHEMICALS.NS",
+    "price": 594.8,
+    "chg_pct": 1.02,
+    "vol": 89080.0,
+    "pe": 26.51,
+    "mcap_cr": 4003.91
+  },
+  {
+    "name": "TARC",
+    "symbol": "TARC.NS",
+    "price": 135.51,
+    "chg_pct": -0.41,
+    "vol": 201489.0,
+    "pe": 212.89,
+    "mcap_cr": 3998.85
+  },
+  {
+    "name": "The Anup Engineering",
+    "symbol": "THEANUPENGINEERING.NS",
+    "price": 1993.3,
+    "chg_pct": -9.97,
+    "vol": 678945.0,
+    "pe": 40.21,
+    "mcap_cr": 3992.87
+  },
+  {
+    "name": "Trualt Bioenergy",
+    "symbol": "TRUALTBIOENERGY.NS",
+    "price": 464.3,
+    "chg_pct": 0.6,
+    "vol": 275309.0,
+    "pe": 24.79,
+    "mcap_cr": 3981.49
+  },
+  {
+    "name": "Novartis",
+    "symbol": "NOVARTIS.NS",
+    "price": 1609.7,
+    "chg_pct": -1.54,
+    "vol": 27545.0,
+    "pe": 41.23,
+    "mcap_cr": 3974.48
+  },
+  {
+    "name": "SG Finserv",
+    "symbol": "SGFINSERV.NS",
+    "price": 709.85,
+    "chg_pct": 2.25,
+    "vol": 232377.0,
+    "pe": 29.21,
+    "mcap_cr": 3967.71
+  },
+  {
+    "name": "Kaveri Seed Company",
+    "symbol": "KAVERISEEDCOMPANY.NS",
+    "price": 770.85,
+    "chg_pct": -1.36,
+    "vol": 94653.0,
+    "pe": 13.59,
+    "mcap_cr": 3965.18
+  },
+  {
+    "name": "Ellenbarrie Industrial Gases",
+    "symbol": "ELLENBARRIEINDUSTRIALGASES.NS",
+    "price": 281.3,
+    "chg_pct": 0.12,
+    "vol": 167719.0,
+    "pe": 37.97,
+    "mcap_cr": 3964.52
+  },
+  {
+    "name": "Kirloskar Industries",
+    "symbol": "KIRLOSKARINDUSTRIES.NS",
+    "price": 3767.2,
+    "chg_pct": -0.96,
+    "vol": 7482.0,
+    "pe": 7.94,
+    "mcap_cr": 3959.09
+  },
+  {
+    "name": "63 Moons Technologies",
+    "symbol": "63MOONSTECHNOLOGIES.NS",
+    "price": 858.2,
+    "chg_pct": -0.55,
+    "vol": 223129.0,
+    "pe": -73.8,
+    "mcap_cr": 3954.46
+  },
+  {
+    "name": "Sandhar Technologies",
+    "symbol": "SANDHARTECHNOLOGIES.NS",
+    "price": 656.35,
+    "chg_pct": 0.24,
+    "vol": 145611.0,
+    "pe": 19.83,
+    "mcap_cr": 3950.62
+  },
+  {
+    "name": "KNR Constructions",
+    "symbol": "KNRCONSTRUCTIONS.NS",
+    "price": 140.35,
+    "chg_pct": 5.56,
+    "vol": 5496409.0,
+    "pe": 8.51,
+    "mcap_cr": 3947.13
+  },
+  {
+    "name": "Gujarat Themis Biosyn",
+    "symbol": "GUJARATTHEMISBIOSYN.NS",
+    "price": 361.9,
+    "chg_pct": 1.67,
+    "vol": 32491.0,
+    "pe": 83.39,
+    "mcap_cr": 3943.45
+  },
+  {
+    "name": "VST Tillers Tractors",
+    "symbol": "VSTTILLERSTRACTORS.NS",
+    "price": 4545.1,
+    "chg_pct": 1.39,
+    "vol": 52403.0,
+    "pe": 37.13,
+    "mcap_cr": 3932.76
+  },
+  {
+    "name": "Hemisphere Properties",
+    "symbol": "HEMISPHEREPROPERTIES.NS",
+    "price": 137.93,
+    "chg_pct": -0.21,
+    "vol": 136917.0,
+    "pe": -354.1,
+    "mcap_cr": 3931.01
+  },
+  {
+    "name": "West Coast Paper Mills",
+    "symbol": "WESTCOASTPAPERMILLS.NS",
+    "price": 594.35,
+    "chg_pct": 0.67,
+    "vol": 130485.0,
+    "pe": 25.02,
+    "mcap_cr": 3925.62
+  },
+  {
+    "name": "Jtekt",
+    "symbol": "JTEKT.NS",
+    "price": 141.16,
+    "chg_pct": 0.24,
+    "vol": 71584.0,
+    "pe": 40.63,
+    "mcap_cr": 3915.73
+  },
+  {
+    "name": "Samhi Hotels",
+    "symbol": "SAMHIHOTELS.NS",
+    "price": 176.24,
+    "chg_pct": 1.49,
+    "vol": 837173.0,
+    "pe": 6.78,
+    "mcap_cr": 3914.9
+  },
+  {
+    "name": "Harsha Engineers",
+    "symbol": "HARSHAENGINEERS.NS",
+    "price": 425.0,
+    "chg_pct": 1.25,
+    "vol": 110076.0,
+    "pe": 24.67,
+    "mcap_cr": 3869.37
+  },
+  {
+    "name": "PSP Projects",
+    "symbol": "PSPPROJECTS.NS",
+    "price": 973.95,
+    "chg_pct": 3.09,
+    "vol": 81091.0,
+    "pe": 51.08,
+    "mcap_cr": 3860.91
+  },
+  {
+    "name": "Jindal Worldwide",
+    "symbol": "JINDALWORLDWIDE.NS",
+    "price": 38.5,
+    "chg_pct": -1.66,
+    "vol": 5231452.0,
+    "pe": 46.47,
+    "mcap_cr": 3860.02
+  },
+  {
+    "name": "Indiqube Spaces",
+    "symbol": "INDIQUBESPACES.NS",
+    "price": 181.75,
+    "chg_pct": 4.63,
+    "vol": 66036.0,
+    "pe": -34.46,
+    "mcap_cr": 3853.06
+  },
+  {
+    "name": "Kalyani Steels",
+    "symbol": "KALYANISTEELS.NS",
+    "price": 882.25,
+    "chg_pct": -0.02,
+    "vol": 22097.0,
+    "pe": 14.96,
+    "mcap_cr": 3851.29
+  },
+  {
+    "name": "Ashiana Housing",
+    "symbol": "ASHIANAHOUSING.NS",
+    "price": 381.8,
+    "chg_pct": -1.09,
+    "vol": 36743.0,
+    "pe": 32.83,
+    "mcap_cr": 3838.04
+  },
+  {
+    "name": "Lux Industries",
+    "symbol": "LUXINDUSTRIES.NS",
+    "price": 1266.4,
+    "chg_pct": -1.62,
+    "vol": 21937.0,
+    "pe": 36.44,
+    "mcap_cr": 3808.28
+  },
+  {
+    "name": "Kolte Patil Developers",
+    "symbol": "KOLTEPATILDEVELOPERS.NS",
+    "price": 429.3,
+    "chg_pct": 9.35,
+    "vol": 1221264.0,
+    "pe": -90.85,
+    "mcap_cr": 3807.04
+  },
+  {
+    "name": "AGI Infra",
+    "symbol": "AGIINFRA.NS",
+    "price": 304.35,
+    "chg_pct": 0.78,
+    "vol": 1406107.0,
+    "pe": 39.82,
+    "mcap_cr": 3804.3
+  },
+  {
+    "name": "Orient Electric",
+    "symbol": "ORIENTELECTRIC.NS",
+    "price": 178.23,
+    "chg_pct": -0.88,
+    "vol": 3641753.0,
+    "pe": 34.95,
+    "mcap_cr": 3802.82
+  },
+  {
+    "name": "Seamec",
+    "symbol": "SEAMEC.NS",
+    "price": 1495.5,
+    "chg_pct": -0.94,
+    "vol": 20316.0,
+    "pe": 15.14,
+    "mcap_cr": 3802.31
+  },
+  {
+    "name": "Caliber Mining & Logistics",
+    "symbol": "CALIBERMININGLOGISTICS.NS",
+    "price": 579.95,
+    "chg_pct": 3.57,
+    "vol": 2270882.0,
+    "pe": 23.19,
+    "mcap_cr": 3791.47
+  },
+  {
+    "name": "Muthoot Microfin",
+    "symbol": "MUTHOOTMICROFIN.NS",
+    "price": 221.94,
+    "chg_pct": -3.57,
+    "vol": 1069666.0,
+    "pe": 23.01,
+    "mcap_cr": 3783.9
+  },
+  {
+    "name": "Enviro Infra Engineers",
+    "symbol": "ENVIROINFRAENGINEERS.NS",
+    "price": 215.5,
+    "chg_pct": -1.17,
+    "vol": 644558.0,
+    "pe": 20.31,
+    "mcap_cr": 3782.67
+  },
+  {
+    "name": "Share India Securities",
+    "symbol": "SHAREINDIASECURITIES.NS",
+    "price": 173.7,
+    "chg_pct": -1.9,
+    "vol": 462715.0,
+    "pe": 10.64,
+    "mcap_cr": 3777.84
+  },
+  {
+    "name": "IndoStar Capital Finance",
+    "symbol": "INDOSTARCAPITALFINANCE.NS",
+    "price": 233.4,
+    "chg_pct": -0.13,
+    "vol": 209403.0,
+    "pe": -9.59,
+    "mcap_cr": 3772.12
+  },
+  {
+    "name": "DB Corp",
+    "symbol": "DBCORP.NS",
+    "price": 210.65,
+    "chg_pct": 0.22,
+    "vol": 137968.0,
+    "pe": 10.61,
+    "mcap_cr": 3754.93
+  },
+  {
+    "name": "Aarti Drugs",
+    "symbol": "AARTIDRUGS.NS",
+    "price": 410.85,
+    "chg_pct": -0.38,
+    "vol": 98981.0,
+    "pe": 19.68,
+    "mcap_cr": 3749.83
+  },
+  {
+    "name": "Sindhu Trade Links",
+    "symbol": "SINDHUTRADELINKS.NS",
+    "price": 24.19,
+    "chg_pct": -1.83,
+    "vol": 259203.0,
+    "pe": 66.57,
+    "mcap_cr": 3729.93
+  },
+  {
+    "name": "VST Industries",
+    "symbol": "VSTINDUSTRIES.NS",
+    "price": 219.56,
+    "chg_pct": -0.84,
+    "vol": 156097.0,
+    "pe": 13.51,
+    "mcap_cr": 3729.47
+  },
+  {
+    "name": "J Kumar Infraprojects",
+    "symbol": "JKUMARINFRAPROJECTS.NS",
+    "price": 491.75,
+    "chg_pct": 0.34,
+    "vol": 359777.0,
+    "pe": 9.59,
+    "mcap_cr": 3720.85
+  },
+  {
+    "name": "Pondy Oxides & Chemical",
+    "symbol": "PONDYOXIDESCHEMICAL.NS",
+    "price": 487.65,
+    "chg_pct": -4.85,
+    "vol": 1597345.0,
+    "pe": 27.36,
+    "mcap_cr": 3719.71
+  },
+  {
+    "name": "Advanced Enzyme Tech",
+    "symbol": "ADVANCEDENZYMETECH.NS",
+    "price": 329.8,
+    "chg_pct": -0.89,
+    "vol": 167539.0,
+    "pe": 21.45,
+    "mcap_cr": 3692.97
+  },
+  {
+    "name": "Oswal Pumps",
+    "symbol": "OSWALPUMPS.NS",
+    "price": 322.95,
+    "chg_pct": -1.01,
+    "vol": 598566.0,
+    "pe": 9.87,
+    "mcap_cr": 3681.79
+  },
+  {
+    "name": "Filatex India",
+    "symbol": "FILATEXINDIA.NS",
+    "price": 81.81,
+    "chg_pct": 0.55,
+    "vol": 4655530.0,
+    "pe": 18.91,
+    "mcap_cr": 3632.84
+  },
+  {
+    "name": "HG Infra Engineering",
+    "symbol": "HGINFRAENGINEERING.NS",
+    "price": 552.3,
+    "chg_pct": 1.73,
+    "vol": 110578.0,
+    "pe": 10.73,
+    "mcap_cr": 3599.4
+  },
+  {
+    "name": "Greenply Industries",
+    "symbol": "GREENPLYINDUSTRIES.NS",
+    "price": 286.85,
+    "chg_pct": -2.2,
+    "vol": 377490.0,
+    "pe": 37.05,
+    "mcap_cr": 3582.82
+  },
+  {
+    "name": "Premier Explosives",
+    "symbol": "PREMIEREXPLOSIVES.NS",
+    "price": 664.65,
+    "chg_pct": 0.58,
+    "vol": 245352.0,
+    "pe": 77.51,
+    "mcap_cr": 3573.24
+  },
+  {
+    "name": "Bhagiradha Chemicals & Industries",
+    "symbol": "BHAGIRADHACHEMICALSINDUSTRIES.NS",
+    "price": 275.4,
+    "chg_pct": -2.39,
+    "vol": 109660.0,
+    "pe": 132.9,
+    "mcap_cr": 3571.09
+  },
+  {
+    "name": "Heidelberg Cement",
+    "symbol": "HEIDELBERGCEMENT.NS",
+    "price": 157.17,
+    "chg_pct": 0.43,
+    "vol": 34254.0,
+    "pe": 30.5,
+    "mcap_cr": 3561.68
+  },
+  {
+    "name": "National Fertilizers",
+    "symbol": "NATIONALFERTILIZERS.NS",
+    "price": 72.5,
+    "chg_pct": 0.28,
+    "vol": 379736.0,
+    "pe": 16.77,
+    "mcap_cr": 3556.69
+  },
+  {
+    "name": "Pitti Engineering",
+    "symbol": "PITTIENGINEERING.NS",
+    "price": 940.8,
+    "chg_pct": -0.97,
+    "vol": 16748.0,
+    "pe": 30.4,
+    "mcap_cr": 3542.45
+  },
+  {
+    "name": "Uniparts",
+    "symbol": "UNIPARTS.NS",
+    "price": 781.5,
+    "chg_pct": -2.51,
+    "vol": 283602.0,
+    "pe": 20.05,
+    "mcap_cr": 3527.93
+  },
+  {
+    "name": "Unichem Laboratories",
+    "symbol": "UNICHEMLABORATORIES.NS",
+    "price": 497.4,
+    "chg_pct": 0.0,
+    "vol": 94960.0,
+    "pe": 13.82,
+    "mcap_cr": 3501.98
+  },
+  {
+    "name": "Polyplex Corporation",
+    "symbol": "POLYPLEXCORPORATION.NS",
+    "price": 1115.1,
+    "chg_pct": -0.33,
+    "vol": 19280.0,
+    "pe": 85.59,
+    "mcap_cr": 3500.57
+  },
+  {
+    "name": "Sambhv Steel Tubes",
+    "symbol": "SAMBHVSTEELTUBES.NS",
+    "price": 118.59,
+    "chg_pct": -2.12,
+    "vol": 1127963.0,
+    "pe": 21.63,
+    "mcap_cr": 3494.51
+  },
+  {
+    "name": "UFLEX",
+    "symbol": "UFLEX.NS",
+    "price": 483.9,
+    "chg_pct": 1.67,
+    "vol": 88565.0,
+    "pe": 10.83,
+    "mcap_cr": 3494.31
+  },
+  {
+    "name": "Fusion Finance",
+    "symbol": "FUSIONFINANCE.NS",
+    "price": 214.99,
+    "chg_pct": 2.51,
+    "vol": 1077905.0,
+    "pe": 244.13,
+    "mcap_cr": 3476.04
+  },
+  {
+    "name": "CARYSIL",
+    "symbol": "CARYSIL.NS",
+    "price": 1213.9,
+    "chg_pct": 1.91,
+    "vol": 87856.0,
+    "pe": 34.34,
+    "mcap_cr": 3452.65
+  },
+  {
+    "name": "Wheels",
+    "symbol": "WHEELS.NS",
+    "price": 1404.3,
+    "chg_pct": -1.77,
+    "vol": 74022.0,
+    "pe": 21.0,
+    "mcap_cr": 3431.13
+  },
+  {
+    "name": "Steelcast",
+    "symbol": "STEELCAST.NS",
+    "price": 337.75,
+    "chg_pct": 0.22,
+    "vol": 52728.0,
+    "pe": 37.7,
+    "mcap_cr": 3418.03
+  },
+  {
+    "name": "Gopal Snacks",
+    "symbol": "GOPALSNACKS.NS",
+    "price": 273.9,
+    "chg_pct": -0.24,
+    "vol": 152522.0,
+    "pe": 46.57,
+    "mcap_cr": 3414.62
+  },
+  {
+    "name": "Ravindra Energy",
+    "symbol": "RAVINDRAENERGY.NS",
+    "price": 170.14,
+    "chg_pct": -0.89,
+    "vol": 158018.0,
+    "pe": 42.15,
+    "mcap_cr": 3378.12
+  },
+  {
+    "name": "Ashoka Buildcon",
+    "symbol": "ASHOKABUILDCON.NS",
+    "price": 119.83,
+    "chg_pct": -0.05,
+    "vol": 542817.0,
+    "pe": 1.31,
+    "mcap_cr": 3363.91
+  },
+  {
+    "name": "Aimtron Electronics",
+    "symbol": "AIMTRONELECTRONICS.NS",
+    "price": 1631.95,
+    "chg_pct": 1.23,
+    "vol": 42800.0,
+    "pe": 73.08,
+    "mcap_cr": 3363.31
+  },
+  {
+    "name": "Mayur Uniquoters",
+    "symbol": "MAYURUNIQUOTERS.NS",
+    "price": 773.85,
+    "chg_pct": 0.64,
+    "vol": 656145.0,
+    "pe": 17.41,
+    "mcap_cr": 3362.58
+  },
+  {
+    "name": "Route Mobile",
+    "symbol": "ROUTEMOBILE.NS",
+    "price": 533.5,
+    "chg_pct": 0.23,
+    "vol": 124345.0,
+    "pe": 12.56,
+    "mcap_cr": 3361.21
+  },
+  {
+    "name": "NIIT Learning Systems",
+    "symbol": "NIITLEARNINGSYSTEMS.NS",
+    "price": 243.55,
+    "chg_pct": -1.64,
+    "vol": 444326.0,
+    "pe": 13.34,
+    "mcap_cr": 3352.99
+  },
+  {
+    "name": "SMS Pharmaceuticals",
+    "symbol": "SMSPHARMACEUTICALS.NS",
+    "price": 357.2,
+    "chg_pct": -2.02,
+    "vol": 179849.0,
+    "pe": 33.36,
+    "mcap_cr": 3345.25
+  },
+  {
+    "name": "TechNVision Ventures",
+    "symbol": "TECHNVISIONVENTURES.NS",
+    "price": 5307.1,
+    "chg_pct": 9.98,
+    "vol": 2711.0,
+    "pe": 14211.8,
+    "mcap_cr": 3330.21
+  },
+  {
+    "name": "D P Abhushan",
+    "symbol": "DPABHUSHAN.NS",
+    "price": 1458.8,
+    "chg_pct": -2.43,
+    "vol": 18502.0,
+    "pe": 31.21,
+    "mcap_cr": 3330.14
+  },
+  {
+    "name": "Heritage Foods",
+    "symbol": "HERITAGEFOODS.NS",
+    "price": 358.55,
+    "chg_pct": 6.11,
+    "vol": 1597774.0,
+    "pe": 23.34,
+    "mcap_cr": 3327.2
+  },
+  {
+    "name": "Turtlemint Fintech Solutions",
+    "symbol": "TURTLEMINTFINTECHSOLUTIONS.NS",
+    "price": 112.75,
+    "chg_pct": -2.05,
+    "vol": 242966.0,
+    "pe": -18.39,
+    "mcap_cr": 3320.25
+  },
+  {
+    "name": "Indraprastha Medical Corporation",
+    "symbol": "INDRAPRASTHAMEDICALCORPORATION.NS",
+    "price": 361.85,
+    "chg_pct": -1.75,
+    "vol": 220817.0,
+    "pe": 18.39,
+    "mcap_cr": 3317.19
+  },
+  {
+    "name": "Welspun Specialty Solution",
+    "symbol": "WELSPUNSPECIALTYSOLUTION.NS",
+    "price": 50.02,
+    "chg_pct": -1.3,
+    "vol": 530330.0,
+    "pe": 117.79,
+    "mcap_cr": 3314.38
+  },
+  {
+    "name": "Venus Pipes & Tubes",
+    "symbol": "VENUSPIPESTUBES.NS",
+    "price": 1589.9,
+    "chg_pct": -2.4,
+    "vol": 40022.0,
+    "pe": 33.07,
+    "mcap_cr": 3293.65
+  },
+  {
+    "name": "Shanti Educational Initiatives",
+    "symbol": "SHANTIEDUCATIONALINITIATIVES.NS",
+    "price": 202.6,
+    "chg_pct": 0.11,
+    "vol": 256525.0,
+    "pe": 547.84,
+    "mcap_cr": 3261.86
+  },
+  {
+    "name": "Crizac",
+    "symbol": "CRIZAC.NS",
+    "price": 185.12,
+    "chg_pct": 1.04,
+    "vol": 470782.0,
+    "pe": 14.6,
+    "mcap_cr": 3239.28
+  },
+  {
+    "name": "Shankara Buildpro",
+    "symbol": "SHANKARABUILDPRO.NS",
+    "price": 1335.2,
+    "chg_pct": -0.93,
+    "vol": 485451.0,
+    "pe": 25.56,
+    "mcap_cr": 3237.77
+  },
+  {
+    "name": "Vardhman Special Steels",
+    "symbol": "VARDHMANSPECIALSTEELS.NS",
+    "price": 333.85,
+    "chg_pct": 1.37,
+    "vol": 1000790.0,
+    "pe": 34.32,
+    "mcap_cr": 3227.85
+  },
+  {
+    "name": "Kewal Kiran Clothing",
+    "symbol": "KEWALKIRANCLOTHING.NS",
+    "price": 522.5,
+    "chg_pct": -4.39,
+    "vol": 95132.0,
+    "pe": 22.16,
+    "mcap_cr": 3219.92
+  },
+  {
+    "name": "Anand Rathi Share & Stock Brokers",
+    "symbol": "ANANDRATHISHARESTOCKBROKERS.NS",
+    "price": 510.8,
+    "chg_pct": -0.88,
+    "vol": 66329.0,
+    "pe": 25.06,
+    "mcap_cr": 3219.38
+  },
+  {
+    "name": "Nitin Spinners",
+    "symbol": "NITINSPINNERS.NS",
+    "price": 572.35,
+    "chg_pct": -1.07,
+    "vol": 77582.0,
+    "pe": 18.32,
+    "mcap_cr": 3217.75
+  },
+  {
+    "name": "Apcotex Industries",
+    "symbol": "APCOTEXINDUSTRIES.NS",
+    "price": 620.6,
+    "chg_pct": -1.41,
+    "vol": 192331.0,
+    "pe": 20.23,
+    "mcap_cr": 3217.5
+  },
+  {
+    "name": "Ddev Plastiks Industries",
+    "symbol": "DDEVPLASTIKSINDUSTRIES.NS",
+    "price": 310.6,
+    "chg_pct": 7.7,
+    "vol": 748894.0,
+    "pe": 14.79,
+    "mcap_cr": 3213.99
+  },
+  {
+    "name": "Dalmia Bharat Sugar & Industries",
+    "symbol": "DALMIABHARATSUGARINDUSTRIES.NS",
+    "price": 395.8,
+    "chg_pct": 0.64,
+    "vol": 300066.0,
+    "pe": 13.51,
+    "mcap_cr": 3203.58
+  },
+  {
+    "name": "Euro Pratik Sales",
+    "symbol": "EUROPRATIKSALES.NS",
+    "price": 309.35,
+    "chg_pct": -0.83,
+    "vol": 117492.0,
+    "pe": 41.3,
+    "mcap_cr": 3161.56
+  },
+  {
+    "name": "HLE Glascoat",
+    "symbol": "HLEGLASCOAT.NS",
+    "price": 454.4,
+    "chg_pct": 6.07,
+    "vol": 1064006.0,
+    "pe": 52.56,
+    "mcap_cr": 3156.02
+  },
+  {
+    "name": "Network People Services Tech",
+    "symbol": "NETWORKPEOPLESERVICESTECH.NS",
+    "price": 1511.0,
+    "chg_pct": -1.86,
+    "vol": 12218.0,
+    "pe": 78.95,
+    "mcap_cr": 3150.53
+  },
+  {
+    "name": "United Foodbrands",
+    "symbol": "UNITEDFOODBRANDS.NS",
+    "price": 804.3,
+    "chg_pct": 4.2,
+    "vol": 274202.0,
+    "pe": -70.37,
+    "mcap_cr": 3143.72
+  },
+  {
+    "name": "Grauer & Weil",
+    "symbol": "GRAUERWEIL.NS",
+    "price": 69.24,
+    "chg_pct": 0.67,
+    "vol": 571504.0,
+    "pe": 19.48,
+    "mcap_cr": 3139.42
+  },
+  {
+    "name": "Stallion India Fluorochemicals",
+    "symbol": "STALLIONINDIAFLUOROCHEMICALS.NS",
+    "price": 270.2,
+    "chg_pct": 0.84,
+    "vol": 2104762.0,
+    "pe": 0.0,
+    "mcap_cr": 3136.64
+  },
+  {
+    "name": "Shanthi Gears",
+    "symbol": "SHANTHIGEARS.NS",
+    "price": 408.2,
+    "chg_pct": -2.47,
+    "vol": 17592.0,
+    "pe": 49.98,
+    "mcap_cr": 3131.54
+  },
+  {
+    "name": "Interarch Building Solutions",
+    "symbol": "INTERARCHBUILDINGSOLUTIONS.NS",
+    "price": 1860.4,
+    "chg_pct": 0.78,
+    "vol": 66069.0,
+    "pe": 22.95,
+    "mcap_cr": 3120.24
+  },
+  {
+    "name": "Jash Engineering",
+    "symbol": "JASHENGINEERING.NS",
+    "price": 493.0,
+    "chg_pct": -0.25,
+    "vol": 58844.0,
+    "pe": 41.3,
+    "mcap_cr": 3115.45
+  },
+  {
+    "name": "Sangam",
+    "symbol": "SANGAM.NS",
+    "price": 615.5,
+    "chg_pct": 0.48,
+    "vol": 43200.0,
+    "pe": 25.37,
+    "mcap_cr": 3092.68
+  },
+  {
+    "name": "Wonderla Holidays",
+    "symbol": "WONDERLAHOLIDAYS.NS",
+    "price": 485.8,
+    "chg_pct": -3.43,
+    "vol": 378148.0,
+    "pe": 31.24,
+    "mcap_cr": 3082.4
+  },
+  {
+    "name": "Carraro",
+    "symbol": "CARRARO.NS",
+    "price": 542.15,
+    "chg_pct": 1.16,
+    "vol": 305063.0,
+    "pe": 23.33,
+    "mcap_cr": 3082.21
+  },
+  {
+    "name": "Chemplast Sanmar",
+    "symbol": "CHEMPLASTSANMAR.NS",
+    "price": 194.61,
+    "chg_pct": -0.33,
+    "vol": 672129.0,
+    "pe": -11.06,
+    "mcap_cr": 3076.97
+  },
+  {
+    "name": "Dredging Corporation of India",
+    "symbol": "DREDGINGCORPORATIONOFINDIA.NS",
+    "price": 1094.4,
+    "chg_pct": -2.53,
+    "vol": 142291.0,
+    "pe": 79.91,
+    "mcap_cr": 3064.32
+  },
+  {
+    "name": "Dishman Carbogen Amcis",
+    "symbol": "DISHMANCARBOGENAMCIS.NS",
+    "price": 194.66,
+    "chg_pct": -0.39,
+    "vol": 222101.0,
+    "pe": 31.38,
+    "mcap_cr": 3051.94
+  },
+  {
+    "name": "RPSG Ventures",
+    "symbol": "RPSGVENTURES.NS",
+    "price": 921.05,
+    "chg_pct": -4.1,
+    "vol": 34573.0,
+    "pe": 1914.4,
+    "mcap_cr": 3047.42
+  },
+  {
+    "name": "Bhansali Engineering Polymers",
+    "symbol": "BHANSALIENGINEERINGPOLYMERS.NS",
+    "price": 122.42,
+    "chg_pct": 0.77,
+    "vol": 1506377.0,
+    "pe": 15.13,
+    "mcap_cr": 3046.53
+  },
+  {
+    "name": "TVS Srichakra",
+    "symbol": "TVSSRICHAKRA.NS",
+    "price": 3971.2,
+    "chg_pct": -0.29,
+    "vol": 1295.0,
+    "pe": 42.93,
+    "mcap_cr": 3040.77
+  },
+  {
+    "name": "Prince Pipes & Fittings",
+    "symbol": "PRINCEPIPESFITTINGS.NS",
+    "price": 274.35,
+    "chg_pct": -0.11,
+    "vol": 233594.0,
+    "pe": 29.71,
+    "mcap_cr": 3033.24
+  },
+  {
+    "name": "R Systems International",
+    "symbol": "RSYSTEMSINTERNATIONAL.NS",
+    "price": 255.95,
+    "chg_pct": 0.23,
+    "vol": 452802.0,
+    "pe": 15.71,
+    "mcap_cr": 3032.66
+  },
+  {
+    "name": "Antelopus Selan Energy",
+    "symbol": "ANTELOPUSSELANENERGY.NS",
+    "price": 860.4,
+    "chg_pct": -1.52,
+    "vol": 138558.0,
+    "pe": 23.16,
+    "mcap_cr": 3025.37
+  },
+  {
+    "name": "Divgi Torqtransfer Systems",
+    "symbol": "DIVGITORQTRANSFERSYSTEMS.NS",
+    "price": 988.6,
+    "chg_pct": -1.36,
+    "vol": 40463.0,
+    "pe": 65.37,
+    "mcap_cr": 3023.43
+  },
+  {
+    "name": "Balmer Lawrie & Co",
+    "symbol": "BALMERLAWRIECO.NS",
+    "price": 176.74,
+    "chg_pct": 0.56,
+    "vol": 70934.0,
+    "pe": 10.96,
+    "mcap_cr": 3022.32
+  },
+  {
+    "name": "JTL Industries",
+    "symbol": "JTLINDUSTRIES.NS",
+    "price": 76.81,
+    "chg_pct": -1.69,
+    "vol": 3275518.0,
+    "pe": 24.52,
+    "mcap_cr": 3019.26
+  },
+  {
+    "name": "Elpro International",
+    "symbol": "ELPROINTERNATIONAL.NS",
+    "price": 177.98,
+    "chg_pct": -0.34,
+    "vol": 76236.0,
+    "pe": 34.59,
+    "mcap_cr": 3016.39
+  },
+  {
+    "name": "Pokarna",
+    "symbol": "POKARNA.NS",
+    "price": 967.15,
+    "chg_pct": 0.17,
+    "vol": 179364.0,
+    "pe": 36.99,
+    "mcap_cr": 2998.55
+  },
+  {
+    "name": "Panama Petrochem",
+    "symbol": "PANAMAPETROCHEM.NS",
+    "price": 494.95,
+    "chg_pct": 8.73,
+    "vol": 1103047.0,
+    "pe": 12.98,
+    "mcap_cr": 2994.13
+  },
+  {
+    "name": "Oriana Power",
+    "symbol": "ORIANAPOWER.NS",
+    "price": 1468.15,
+    "chg_pct": 2.62,
+    "vol": 121800.0,
+    "pe": 11.53,
+    "mcap_cr": 2983.16
+  },
+  {
+    "name": "Reliance Infrastructure",
+    "symbol": "RELIANCEINFRASTRUCTURE.NS",
+    "price": 72.96,
+    "chg_pct": 4.99,
+    "vol": 2262371.0,
+    "pe": 0.59,
+    "mcap_cr": 2981.37
+  },
+  {
+    "name": "Elitecon International",
+    "symbol": "ELITECONINTERNATIONAL.NS",
+    "price": 18.59,
+    "chg_pct": -2.16,
+    "vol": 2523843.0,
+    "pe": 9.05,
+    "mcap_cr": 2971.61
+  },
+  {
+    "name": "Borosil",
+    "symbol": "BOROSIL.NS",
+    "price": 247.99,
+    "chg_pct": 1.96,
+    "vol": 155623.0,
+    "pe": 39.04,
+    "mcap_cr": 2965.65
+  },
+  {
+    "name": "Nalwa Sons Investments",
+    "symbol": "NALWASONSINVESTMENTS.NS",
+    "price": 5711.5,
+    "chg_pct": -0.06,
+    "vol": 2315.0,
+    "pe": 51.63,
+    "mcap_cr": 2933.52
+  },
+  {
+    "name": "MM Forgings",
+    "symbol": "MMFORGINGS.NS",
+    "price": 603.55,
+    "chg_pct": 5.78,
+    "vol": 468380.0,
+    "pe": 27.94,
+    "mcap_cr": 2914.04
+  },
+  {
+    "name": "Rossari Biotech",
+    "symbol": "ROSSARIBIOTECH.NS",
+    "price": 525.95,
+    "chg_pct": 0.2,
+    "vol": 117427.0,
+    "pe": 19.31,
+    "mcap_cr": 2913.32
+  },
+  {
+    "name": "Sasken Technologies",
+    "symbol": "SASKENTECHNOLOGIES.NS",
+    "price": 1917.1,
+    "chg_pct": -2.79,
+    "vol": 29486.0,
+    "pe": 41.45,
+    "mcap_cr": 2911.4
+  },
+  {
+    "name": "Ramco Industries",
+    "symbol": "RAMCOINDUSTRIES.NS",
+    "price": 333.75,
+    "chg_pct": 0.94,
+    "vol": 146879.0,
+    "pe": 9.36,
+    "mcap_cr": 2898.34
+  },
+  {
+    "name": "Imagicaaworld Entertainment",
+    "symbol": "IMAGICAAWORLDENTERTAINMENT.NS",
+    "price": 51.1,
+    "chg_pct": 3.0,
+    "vol": 1434634.0,
+    "pe": 4992.0,
+    "mcap_cr": 2891.55
+  },
+  {
+    "name": "Kitex Garments",
+    "symbol": "KITEXGARMENTS.NS",
+    "price": 144.74,
+    "chg_pct": -0.28,
+    "vol": 257914.0,
+    "pe": -219.85,
+    "mcap_cr": 2887.56
+  },
+  {
+    "name": "BLS E-Services",
+    "symbol": "BLSESERVICES.NS",
+    "price": 317.65,
+    "chg_pct": -0.47,
+    "vol": 637488.0,
+    "pe": 41.83,
+    "mcap_cr": 2886.06
+  },
+  {
+    "name": "Ganesha Ecosphere",
+    "symbol": "GANESHAECOSPHERE.NS",
+    "price": 1076.0,
+    "chg_pct": -1.73,
+    "vol": 100263.0,
+    "pe": 51.7,
+    "mcap_cr": 2883.25
+  },
+  {
+    "name": "HMT",
+    "symbol": "HMT.NS",
+    "price": 61.16,
+    "chg_pct": -0.52,
+    "vol": 4782.0,
+    "pe": -16.55,
+    "mcap_cr": 2878.62
+  },
+  {
+    "name": "Rane Madras",
+    "symbol": "RANEMADRAS.NS",
+    "price": 1041.4,
+    "chg_pct": -6.57,
+    "vol": 140551.0,
+    "pe": 25.87,
+    "mcap_cr": 2878.13
+  },
+  {
+    "name": "Monarch Networth Capital",
+    "symbol": "MONARCHNETWORTHCAPITAL.NS",
+    "price": 388.6,
+    "chg_pct": -0.5,
+    "vol": 62306.0,
+    "pe": 17.09,
+    "mcap_cr": 2873.6
+  },
+  {
+    "name": "ADF Foods",
+    "symbol": "ADFFOODS.NS",
+    "price": 261.4,
+    "chg_pct": -2.9,
+    "vol": 374343.0,
+    "pe": 32.19,
+    "mcap_cr": 2871.83
+  },
+  {
+    "name": "Vimta Labs",
+    "symbol": "VIMTALABS.NS",
+    "price": 641.95,
+    "chg_pct": -2.26,
+    "vol": 298786.0,
+    "pe": 35.09,
+    "mcap_cr": 2867.55
+  },
+  {
+    "name": "Jubilant Agri & Consumer Products",
+    "symbol": "JUBILANTAGRICONSUMERPRODUCTS.NS",
+    "price": 1890.3,
+    "chg_pct": -0.18,
+    "vol": 1896.0,
+    "pe": 22.44,
+    "mcap_cr": 2864.28
+  },
+  {
+    "name": "Patel Engineering",
+    "symbol": "PATELENGINEERING.NS",
+    "price": 28.79,
+    "chg_pct": 0.07,
+    "vol": 2421806.0,
+    "pe": 10.61,
+    "mcap_cr": 2856.38
+  },
+  {
+    "name": "NOCIL",
+    "symbol": "NOCIL.NS",
+    "price": 170.71,
+    "chg_pct": -1.32,
+    "vol": 603320.0,
+    "pe": 43.61,
+    "mcap_cr": 2851.28
+  },
+  {
+    "name": "Siyaram Silk Mills",
+    "symbol": "SIYARAMSILKMILLS.NS",
+    "price": 628.15,
+    "chg_pct": 0.02,
+    "vol": 18900.0,
+    "pe": 12.02,
+    "mcap_cr": 2849.92
+  },
+  {
+    "name": "TCPL Packaging",
+    "symbol": "TCPLPACKAGING.NS",
+    "price": 3131.4,
+    "chg_pct": -1.05,
+    "vol": 2137.0,
+    "pe": 29.45,
+    "mcap_cr": 2849.57
+  },
+  {
+    "name": "Kiri Industries",
+    "symbol": "KIRIINDUSTRIES.NS",
+    "price": 436.55,
+    "chg_pct": 4.14,
+    "vol": 900788.0,
+    "pe": 0.49,
+    "mcap_cr": 2844.91
+  },
+  {
+    "name": "Orient Cement",
+    "symbol": "ORIENTCEMENT.NS",
+    "price": 138.17,
+    "chg_pct": -1.56,
+    "vol": 163893.0,
+    "pe": 13.76,
+    "mcap_cr": 2838.84
+  },
+  {
+    "name": "Parag Milk Foods",
+    "symbol": "PARAGMILKFOODS.NS",
+    "price": 225.99,
+    "chg_pct": -0.68,
+    "vol": 504483.0,
+    "pe": 21.17,
+    "mcap_cr": 2838.65
+  },
+  {
+    "name": "Gateway Distriparks",
+    "symbol": "GATEWAYDISTRIPARKS.NS",
+    "price": 56.79,
+    "chg_pct": 1.57,
+    "vol": 4579049.0,
+    "pe": 11.26,
+    "mcap_cr": 2837.48
+  },
+  {
+    "name": "Navneet Education",
+    "symbol": "NAVNEETEDUCATION.NS",
+    "price": 127.93,
+    "chg_pct": 0.45,
+    "vol": 352474.0,
+    "pe": 7.99,
+    "mcap_cr": 2829.98
+  },
+  {
+    "name": "Maithan Alloys",
+    "symbol": "MAITHANALLOYS.NS",
+    "price": 967.7,
+    "chg_pct": -0.09,
+    "vol": 25353.0,
+    "pe": 6.4,
+    "mcap_cr": 2817.12
+  },
+  {
+    "name": "Ramky Infrastructure",
+    "symbol": "RAMKYINFRASTRUCTURE.NS",
+    "price": 405.3,
+    "chg_pct": 3.0,
+    "vol": 64332.0,
+    "pe": 9.61,
+    "mcap_cr": 2804.59
+  },
+  {
+    "name": "Sundaram Clayton",
+    "symbol": "SUNDARAMCLAYTON.NS",
+    "price": 1269.4,
+    "chg_pct": -0.2,
+    "vol": 4177.0,
+    "pe": 11.26,
+    "mcap_cr": 2798.54
+  },
+  {
+    "name": "Automotive Axles",
+    "symbol": "AUTOMOTIVEAXLES.NS",
+    "price": 1848.9,
+    "chg_pct": -4.66,
+    "vol": 33724.0,
+    "pe": 17.76,
+    "mcap_cr": 2794.05
+  },
+  {
+    "name": "EFC",
+    "symbol": "EFC.NS",
+    "price": 188.61,
+    "chg_pct": -0.73,
+    "vol": 231349.0,
+    "pe": 10.94,
+    "mcap_cr": 2790.41
+  },
+  {
+    "name": "Prataap Snacks",
+    "symbol": "PRATAAPSNACKS.NS",
+    "price": 1166.2,
+    "chg_pct": -0.68,
+    "vol": 14509.0,
+    "pe": 122.35,
+    "mcap_cr": 2788.45
+  },
+  {
+    "name": "Zaggle Prepaid Ocean Services",
+    "symbol": "ZAGGLEPREPAIDOCEANSERVICES.NS",
+    "price": 206.13,
+    "chg_pct": -1.49,
+    "vol": 425021.0,
+    "pe": 20.27,
+    "mcap_cr": 2771.59
+  },
+  {
+    "name": "Jindal Poly Films",
+    "symbol": "JINDALPOLYFILMS.NS",
+    "price": 632.75,
+    "chg_pct": 1.01,
+    "vol": 19802.0,
+    "pe": -10.8,
+    "mcap_cr": 2770.59
+  },
+  {
+    "name": "Arvind SmartSpaces",
+    "symbol": "ARVINDSMARTSPACES.NS",
+    "price": 603.3,
+    "chg_pct": 1.17,
+    "vol": 29048.0,
+    "pe": 26.4,
+    "mcap_cr": 2767.15
+  },
+  {
+    "name": "GSP Crop Science",
+    "symbol": "GSPCROPSCIENCE.NS",
+    "price": 592.35,
+    "chg_pct": -0.16,
+    "vol": 383694.0,
+    "pe": 29.12,
+    "mcap_cr": 2755.54
+  },
+  {
+    "name": "Kwality Pharmaceuticals",
+    "symbol": "KWALITYPHARMACEUTICALS.NS",
+    "price": 2652.1,
+    "chg_pct": 3.63,
+    "vol": 30735.0,
+    "pe": 39.39,
+    "mcap_cr": 2751.87
+  },
+  {
+    "name": "Sportking",
+    "symbol": "SPORTKING.NS",
+    "price": 206.66,
+    "chg_pct": -1.7,
+    "vol": 810326.0,
+    "pe": 16.57,
+    "mcap_cr": 2745.93
+  },
+  {
+    "name": "Medi Assist Healthcare",
+    "symbol": "MEDIASSISTHEALTHCARE.NS",
+    "price": 367.15,
+    "chg_pct": 1.32,
+    "vol": 88988.0,
+    "pe": 30.33,
+    "mcap_cr": 2742.68
+  },
+  {
+    "name": "Hikal",
+    "symbol": "HIKAL.NS",
+    "price": 221.43,
+    "chg_pct": -4.79,
+    "vol": 3163619.0,
+    "pe": -58.62,
+    "mcap_cr": 2730.25
+  },
+  {
+    "name": "Vindhya Telelinks",
+    "symbol": "VINDHYATELELINKS.NS",
+    "price": 2286.9,
+    "chg_pct": -2.99,
+    "vol": 95466.0,
+    "pe": 12.66,
+    "mcap_cr": 2710.17
+  },
+  {
+    "name": "Federal Mogul Goetze",
+    "symbol": "FEDERALMOGULGOETZE.NS",
+    "price": 485.8,
+    "chg_pct": -0.2,
+    "vol": 51348.0,
+    "pe": 15.09,
+    "mcap_cr": 2702.61
+  },
+  {
+    "name": "Talbros Automotive Components",
+    "symbol": "TALBROSAUTOMOTIVECOMPONENTS.NS",
+    "price": 437.0,
+    "chg_pct": -0.3,
+    "vol": 343827.0,
+    "pe": 26.0,
+    "mcap_cr": 2697.52
+  },
+  {
+    "name": "BN Agrochem",
+    "symbol": "BNAGROCHEM.NS",
+    "price": 273.0,
+    "chg_pct": 1.13,
+    "vol": 31952.0,
+    "pe": 77.26,
+    "mcap_cr": 2669.2
+  },
+  {
+    "name": "Mufin Green Finance",
+    "symbol": "MUFINGREENFINANCE.NS",
+    "price": 134.07,
+    "chg_pct": -0.28,
+    "vol": 871081.0,
+    "pe": 94.13,
+    "mcap_cr": 2656.76
+  },
+  {
+    "name": "Bharat Bijlee",
+    "symbol": "BHARATBIJLEE.NS",
+    "price": 2345.8,
+    "chg_pct": 1.11,
+    "vol": 34358.0,
+    "pe": 23.45,
+    "mcap_cr": 2651.49
+  },
+  {
+    "name": "Nilkamal",
+    "symbol": "NILKAMAL.NS",
+    "price": 1776.7,
+    "chg_pct": -1.37,
+    "vol": 31568.0,
+    "pe": 21.34,
+    "mcap_cr": 2651.29
+  },
+  {
+    "name": "Rajratan Global Wire",
+    "symbol": "RAJRATANGLOBALWIRE.NS",
+    "price": 521.95,
+    "chg_pct": -2.75,
+    "vol": 168860.0,
+    "pe": 34.21,
+    "mcap_cr": 2649.99
+  },
+  {
+    "name": "Stove Kraft",
+    "symbol": "STOVEKRAFT.NS",
+    "price": 800.2,
+    "chg_pct": 5.85,
+    "vol": 3348885.0,
+    "pe": 22.35,
+    "mcap_cr": 2649.25
+  },
+  {
+    "name": "Flair Writing Industries",
+    "symbol": "FLAIRWRITINGINDUSTRIES.NS",
+    "price": 250.55,
+    "chg_pct": -0.61,
+    "vol": 293419.0,
+    "pe": 18.8,
+    "mcap_cr": 2640.68
+  },
+  {
+    "name": "GK Energy",
+    "symbol": "GKENERGY.NS",
+    "price": 130.15,
+    "chg_pct": -1.2,
+    "vol": 323708.0,
+    "pe": 13.09,
+    "mcap_cr": 2639.67
+  },
+  {
+    "name": "Confidence Petroleum",
+    "symbol": "CONFIDENCEPETROLEUM.NS",
+    "price": 79.39,
+    "chg_pct": -2.95,
+    "vol": 1931883.0,
+    "pe": 28.13,
+    "mcap_cr": 2637.66
+  },
+  {
+    "name": "Easy Trip Planners",
+    "symbol": "EASYTRIPPLANNERS.NS",
+    "price": 6.61,
+    "chg_pct": 0.76,
+    "vol": 7198149.0,
+    "pe": -54.67,
+    "mcap_cr": 2633.85
+  },
+  {
+    "name": "Globus Spirits",
+    "symbol": "GLOBUSSPIRITS.NS",
+    "price": 903.75,
+    "chg_pct": 1.37,
+    "vol": 263446.0,
+    "pe": 26.01,
+    "mcap_cr": 2628.14
+  },
+  {
+    "name": "Rhetan TMT",
+    "symbol": "RHETANTMT.NS",
+    "price": 32.85,
+    "chg_pct": 1.73,
+    "vol": 22355131.0,
+    "pe": 248.31,
+    "mcap_cr": 2617.73
+  },
+  {
+    "name": "Xpro",
+    "symbol": "XPRO.NS",
+    "price": 1115.2,
+    "chg_pct": 0.31,
+    "vol": 146814.0,
+    "pe": 79.77,
+    "mcap_cr": 2617.42
+  },
+  {
+    "name": "India Nippon Electricals",
+    "symbol": "INDIANIPPONELECTRICALS.NS",
+    "price": 1152.5,
+    "chg_pct": 1.4,
+    "vol": 31621.0,
+    "pe": 23.38,
+    "mcap_cr": 2607.12
+  },
+  {
+    "name": "Marathon NextGen Realty",
+    "symbol": "MARATHONNEXTGENREALTY.NS",
+    "price": 385.8,
+    "chg_pct": -0.36,
+    "vol": 46094.0,
+    "pe": 12.6,
+    "mcap_cr": 2601.08
+  },
+  {
+    "name": "Eveready Industries",
+    "symbol": "EVEREADYINDUSTRIES.NS",
+    "price": 357.3,
+    "chg_pct": -0.76,
+    "vol": 86932.0,
+    "pe": 15.22,
+    "mcap_cr": 2597.12
+  },
+  {
+    "name": "Veedol Corporation",
+    "symbol": "VEEDOLCORPORATION.NS",
+    "price": 1489.9,
+    "chg_pct": 3.26,
+    "vol": 65239.0,
+    "pe": 13.08,
+    "mcap_cr": 2596.0
+  },
+  {
+    "name": "Arkade Developers",
+    "symbol": "ARKADEDEVELOPERS.NS",
+    "price": 139.75,
+    "chg_pct": 0.44,
+    "vol": 193019.0,
+    "pe": 478.79,
+    "mcap_cr": 2594.65
+  },
+  {
+    "name": "Orissa Minerals Development Comp",
+    "symbol": "ORISSAMINERALSDEVELOPMENTCOMP.NS",
+    "price": 4320.2,
+    "chg_pct": -2.07,
+    "vol": 41906.0,
+    "pe": -908.0,
+    "mcap_cr": 2592.12
+  },
+  {
+    "name": "Mangalam Cement",
+    "symbol": "MANGALAMCEMENT.NS",
+    "price": 941.15,
+    "chg_pct": -0.83,
+    "vol": 38501.0,
+    "pe": 20.23,
+    "mcap_cr": 2587.91
+  },
+  {
+    "name": "Ador Welding",
+    "symbol": "ADORWELDING.NS",
+    "price": 1484.8,
+    "chg_pct": -1.54,
+    "vol": 22159.0,
+    "pe": 23.05,
+    "mcap_cr": 2583.97
+  },
+  {
+    "name": "Apeejay Surrendra Park Hotels",
+    "symbol": "APEEJAYSURRENDRAPARKHOTELS.NS",
+    "price": 120.93,
+    "chg_pct": -0.94,
+    "vol": 110296.0,
+    "pe": 39.59,
+    "mcap_cr": 2580.33
+  },
+  {
+    "name": "Satin Creditcare",
+    "symbol": "SATINCREDITCARE.NS",
+    "price": 232.89,
+    "chg_pct": 0.86,
+    "vol": 159851.0,
+    "pe": 6.23,
+    "mcap_cr": 2572.76
+  },
+  {
+    "name": "Panacea Biotec",
+    "symbol": "PANACEABIOTEC.NS",
+    "price": 418.65,
+    "chg_pct": -0.05,
+    "vol": 199352.0,
+    "pe": -358.89,
+    "mcap_cr": 2564.26
+  },
+  {
+    "name": "Utkarsh Small Finance Bank",
+    "symbol": "UTKARSHSMALLFINANCEBANK.NS",
+    "price": 14.37,
+    "chg_pct": -0.62,
+    "vol": 2923982.0,
+    "pe": -2.73,
+    "mcap_cr": 2557.18
+  },
+  {
+    "name": "Sirca Paints",
+    "symbol": "SIRCAPAINTS.NS",
+    "price": 449.95,
+    "chg_pct": 1.49,
+    "vol": 559902.0,
+    "pe": 37.6,
+    "mcap_cr": 2555.39
+  },
+  {
+    "name": "Hubtown",
+    "symbol": "HUBTOWN.NS",
+    "price": 179.7,
+    "chg_pct": -0.98,
+    "vol": 295581.0,
+    "pe": 23.93,
+    "mcap_cr": 2553.55
+  },
+  {
+    "name": "Beta Drugs",
+    "symbol": "BETADRUGS.NS",
+    "price": 2518.9,
+    "chg_pct": 6.42,
+    "vol": 66076.0,
+    "pe": 56.71,
+    "mcap_cr": 2553.38
+  },
+  {
+    "name": "SP Apparels",
+    "symbol": "SPAPPARELS.NS",
+    "price": 1014.5,
+    "chg_pct": -3.58,
+    "vol": 63563.0,
+    "pe": 26.22,
+    "mcap_cr": 2550.34
+  },
+  {
+    "name": "Knack Packaging",
+    "symbol": "KNACKPACKAGING.NS",
+    "price": 207.71,
+    "chg_pct": -2.64,
+    "vol": 1880069.0,
+    "pe": 28.13,
+    "mcap_cr": 2541.65
+  },
+  {
+    "name": "Dr. Agrawals Eye Hospital",
+    "symbol": "DRAGRAWALSEYEHOSPITAL.NS",
+    "price": 5253.0,
+    "chg_pct": 1.08,
+    "vol": 1730.0,
+    "pe": 32.96,
+    "mcap_cr": 2538.68
+  },
+  {
+    "name": "Advait Energy Transitions",
+    "symbol": "ADVAITENERGYTRANSITIONS.NS",
+    "price": 2313.1,
+    "chg_pct": 1.21,
+    "vol": 49255.0,
+    "pe": 45.41,
+    "mcap_cr": 2531.23
+  },
+  {
+    "name": "Windsor Machines",
+    "symbol": "WINDSORMACHINES.NS",
+    "price": 276.5,
+    "chg_pct": -1.18,
+    "vol": 473427.0,
+    "pe": 4675.0,
+    "mcap_cr": 2524.51
+  },
+  {
+    "name": "Rane Holdings",
+    "symbol": "RANEHOLDINGS.NS",
+    "price": 1761.6,
+    "chg_pct": -1.81,
+    "vol": 21841.0,
+    "pe": 19.2,
+    "mcap_cr": 2515.18
+  },
+  {
+    "name": "Sundrop Brands",
+    "symbol": "SUNDROPBRANDS.NS",
+    "price": 664.8,
+    "chg_pct": -0.11,
+    "vol": 18026.0,
+    "pe": 124.23,
+    "mcap_cr": 2506.09
+  },
+  {
+    "name": "Rishabh Instruments",
+    "symbol": "RISHABHINSTRUMENTS.NS",
+    "price": 647.05,
+    "chg_pct": -0.02,
+    "vol": 73004.0,
+    "pe": 30.41,
+    "mcap_cr": 2499.13
+  },
+  {
+    "name": "EPack Prefab Technologies",
+    "symbol": "EPACKPREFABTECHNOLOGIES.NS",
+    "price": 248.35,
+    "chg_pct": -2.89,
+    "vol": 1047634.0,
+    "pe": 27.15,
+    "mcap_cr": 2499.12
+  },
+  {
+    "name": "Rajesh Exports",
+    "symbol": "RAJESHEXPORTS.NS",
+    "price": 84.54,
+    "chg_pct": -0.9,
+    "vol": 134189.0,
+    "pe": 22.26,
+    "mcap_cr": 2496.13
+  },
+  {
+    "name": "Bombay Dyeing",
+    "symbol": "BOMBAYDYEING.NS",
+    "price": 120.48,
+    "chg_pct": 0.37,
+    "vol": 1709754.0,
+    "pe": 92.38,
+    "mcap_cr": 2488.33
+  },
+  {
+    "name": "Veranda Learning Solutions",
+    "symbol": "VERANDALEARNINGSOLUTIONS.NS",
+    "price": 258.3,
+    "chg_pct": 0.27,
+    "vol": 270948.0,
+    "pe": 19.15,
+    "mcap_cr": 2487.96
+  },
+  {
+    "name": "Greenpanel Industries",
+    "symbol": "GREENPANELINDUSTRIES.NS",
+    "price": 202.27,
+    "chg_pct": 1.44,
+    "vol": 89880.0,
+    "pe": 17.2,
+    "mcap_cr": 2480.38
+  },
+  {
+    "name": "Insolation Energy",
+    "symbol": "INSOLATIONENERGY.NS",
+    "price": 112.44,
+    "chg_pct": -0.79,
+    "vol": 197108.0,
+    "pe": 12.49,
+    "mcap_cr": 2478.12
+  },
+  {
+    "name": "Gujarat Industries Power Company",
+    "symbol": "GUJARATINDUSTRIESPOWERCOMPANY.NS",
+    "price": 159.21,
+    "chg_pct": -0.98,
+    "vol": 340905.0,
+    "pe": 6.2,
+    "mcap_cr": 2471.19
+  },
+  {
+    "name": "Camlin Fine Sciences",
+    "symbol": "CAMLINFINESCIENCES.NS",
+    "price": 127.83,
+    "chg_pct": -1.23,
+    "vol": 303863.0,
+    "pe": 105.41,
+    "mcap_cr": 2455.57
+  },
+  {
+    "name": "Silver Touch Technologies",
+    "symbol": "SILVERTOUCHTECHNOLOGIES.NS",
+    "price": 193.6,
+    "chg_pct": 0.91,
+    "vol": 720934.0,
+    "pe": 58.5,
+    "mcap_cr": 2455.04
+  },
+  {
+    "name": "Nitco",
+    "symbol": "NITCO.NS",
+    "price": 101.96,
+    "chg_pct": -1.31,
+    "vol": 360396.0,
+    "pe": 86.85,
+    "mcap_cr": 2452.3
+  },
+  {
+    "name": "Repco Home Finance",
+    "symbol": "REPCOHOMEFINANCE.NS",
+    "price": 391.3,
+    "chg_pct": 1.39,
+    "vol": 201001.0,
+    "pe": 5.09,
+    "mcap_cr": 2448.03
+  },
+  {
+    "name": "Solara Active Pharma Sciences",
+    "symbol": "SOLARAACTIVEPHARMASCIENCES.NS",
+    "price": 511.1,
+    "chg_pct": -0.69,
+    "vol": 84257.0,
+    "pe": -1512.65,
+    "mcap_cr": 2438.55
+  },
+  {
+    "name": "Ajmera Realty & Infra",
+    "symbol": "AJMERAREALTYINFRA.NS",
+    "price": 123.47,
+    "chg_pct": -0.43,
+    "vol": 184197.0,
+    "pe": 15.0,
+    "mcap_cr": 2429.84
+  },
+  {
+    "name": "Fischer Medical Ventures",
+    "symbol": "FISCHERMEDICALVENTURES.NS",
+    "price": 37.45,
+    "chg_pct": -0.58,
+    "vol": 1817741.0,
+    "pe": 80.09,
+    "mcap_cr": 2428.69
+  },
+  {
+    "name": "Kalyani Investment Company",
+    "symbol": "KALYANIINVESTMENTCOMPANY.NS",
+    "price": 5528.0,
+    "chg_pct": 0.11,
+    "vol": 2143.0,
+    "pe": 66.96,
+    "mcap_cr": 2413.14
+  },
+  {
+    "name": "Sai Parenteral's",
+    "symbol": "SAIPARENTERALS.NS",
+    "price": 541.15,
+    "chg_pct": 4.85,
+    "vol": 153119.0,
+    "pe": 160.51,
+    "mcap_cr": 2390.76
+  },
+  {
+    "name": "Gandhar Oil Refinery",
+    "symbol": "GANDHAROILREFINERY.NS",
+    "price": 242.95,
+    "chg_pct": 4.99,
+    "vol": 6759414.0,
+    "pe": 7.15,
+    "mcap_cr": 2377.98
+  },
+  {
+    "name": "Sika Interplant Systems",
+    "symbol": "SIKAINTERPLANTSYSTEMS.NS",
+    "price": 1113.7,
+    "chg_pct": 0.74,
+    "vol": 18131.0,
+    "pe": 64.43,
+    "mcap_cr": 2361.14
+  },
+  {
+    "name": "Exicom Tele-Systems",
+    "symbol": "EXICOMTELESYSTEMS.NS",
+    "price": 169.56,
+    "chg_pct": 1.81,
+    "vol": 1784213.0,
+    "pe": -8.42,
+    "mcap_cr": 2358.24
+  },
+  {
+    "name": "JNK India",
+    "symbol": "JNKINDIA.NS",
+    "price": 420.9,
+    "chg_pct": 0.5,
+    "vol": 199835.0,
+    "pe": 36.08,
+    "mcap_cr": 2355.1
+  },
+  {
+    "name": "Ramco Systems",
+    "symbol": "RAMCOSYSTEMS.NS",
+    "price": 626.5,
+    "chg_pct": 0.77,
+    "vol": 408857.0,
+    "pe": 56.3,
+    "mcap_cr": 2354.64
+  },
+  {
+    "name": "Tasty Bite Eatables",
+    "symbol": "TASTYBITEEATABLES.NS",
+    "price": 9175.0,
+    "chg_pct": -1.17,
+    "vol": 1149.0,
+    "pe": 67.52,
+    "mcap_cr": 2354.31
+  },
+  {
+    "name": "SH Kelkar & Company",
+    "symbol": "SHKELKARCOMPANY.NS",
+    "price": 170.06,
+    "chg_pct": 1.92,
+    "vol": 1297630.0,
+    "pe": 25.94,
+    "mcap_cr": 2353.98
+  },
+  {
+    "name": "Brigade Hotel Ventures",
+    "symbol": "BRIGADEHOTELVENTURES.NS",
+    "price": 61.74,
+    "chg_pct": 0.65,
+    "vol": 278819.0,
+    "pe": 36.3,
+    "mcap_cr": 2345.15
+  },
+  {
+    "name": "Thejo Engineering",
+    "symbol": "THEJOENGINEERING.NS",
+    "price": 2159.1,
+    "chg_pct": 2.8,
+    "vol": 6755.0,
+    "pe": 46.64,
+    "mcap_cr": 2342.07
+  },
+  {
+    "name": "Saksoft",
+    "symbol": "SAKSOFT.NS",
+    "price": 175.56,
+    "chg_pct": -0.93,
+    "vol": 347806.0,
+    "pe": 17.65,
+    "mcap_cr": 2327.07
+  },
+  {
+    "name": "Apollo Pipes",
+    "symbol": "APOLLOPIPES.NS",
+    "price": 527.25,
+    "chg_pct": -1.29,
+    "vol": 829287.0,
+    "pe": -159.97,
+    "mcap_cr": 2322.44
+  },
+  {
+    "name": "Taj GVK Hotels & Resorts",
+    "symbol": "TAJGVKHOTELSRESORTS.NS",
+    "price": 369.15,
+    "chg_pct": 1.22,
+    "vol": 89672.0,
+    "pe": 5.51,
+    "mcap_cr": 2314.63
+  },
+  {
+    "name": "Pix Transmissions",
+    "symbol": "PIXTRANSMISSIONS.NS",
+    "price": 1698.6,
+    "chg_pct": -1.39,
+    "vol": 11352.0,
+    "pe": 21.82,
+    "mcap_cr": 2314.38
+  },
+  {
+    "name": "Prakash Industries",
+    "symbol": "PRAKASHINDUSTRIES.NS",
+    "price": 128.72,
+    "chg_pct": 1.92,
+    "vol": 686026.0,
+    "pe": 6.79,
+    "mcap_cr": 2305.14
+  },
+  {
+    "name": "Oriental Hotels",
+    "symbol": "ORIENTALHOTELS.NS",
+    "price": 128.77,
+    "chg_pct": -1.93,
+    "vol": 370636.0,
+    "pe": 35.24,
+    "mcap_cr": 2299.82
+  },
+  {
+    "name": "Cosmo First",
+    "symbol": "COSMOFIRST.NS",
+    "price": 871.95,
+    "chg_pct": -4.79,
+    "vol": 176631.0,
+    "pe": 15.41,
+    "mcap_cr": 2288.84
+  },
+  {
+    "name": "Bharat Rasayan",
+    "symbol": "BHARATRASAYAN.NS",
+    "price": 1375.3,
+    "chg_pct": -0.72,
+    "vol": 9352.0,
+    "pe": 15.77,
+    "mcap_cr": 2285.9
+  },
+  {
+    "name": "Baazar Style Retail",
+    "symbol": "BAAZARSTYLERETAIL.NS",
+    "price": 305.4,
+    "chg_pct": 4.91,
+    "vol": 379067.0,
+    "pe": 47.27,
+    "mcap_cr": 2278.81
+  },
+  {
+    "name": "GNA Axles",
+    "symbol": "GNAAXLES.NS",
+    "price": 530.25,
+    "chg_pct": 0.1,
+    "vol": 298194.0,
+    "pe": 17.2,
+    "mcap_cr": 2276.41
+  },
+  {
+    "name": "Sanstar",
+    "symbol": "SANSTAR.NS",
+    "price": 113.63,
+    "chg_pct": -0.67,
+    "vol": 148274.0,
+    "pe": 34.32,
+    "mcap_cr": 2275.65
+  },
+  {
+    "name": "Sagar Cements",
+    "symbol": "SAGARCEMENTS.NS",
+    "price": 173.87,
+    "chg_pct": 0.56,
+    "vol": 21741.0,
+    "pe": -62.05,
+    "mcap_cr": 2272.61
+  },
+  {
+    "name": "Protean e-Gov Technologies",
+    "symbol": "PROTEANEGOVTECHNOLOGIES.NS",
+    "price": 558.65,
+    "chg_pct": -2.32,
+    "vol": 427150.0,
+    "pe": 28.13,
+    "mcap_cr": 2269.05
+  },
+  {
+    "name": "Landmark Cars",
+    "symbol": "LANDMARKCARS.NS",
+    "price": 546.9,
+    "chg_pct": -0.03,
+    "vol": 140202.0,
+    "pe": 59.71,
+    "mcap_cr": 2267.72
+  },
+  {
+    "name": "Mold-Tek Packaging",
+    "symbol": "MOLDTEKPACKAGING.NS",
+    "price": 683.5,
+    "chg_pct": -0.3,
+    "vol": 74729.0,
+    "pe": 24.82,
+    "mcap_cr": 2263.8
+  },
+  {
+    "name": "EMS",
+    "symbol": "EMS.NS",
+    "price": 406.1,
+    "chg_pct": -0.17,
+    "vol": 153004.0,
+    "pe": 24.78,
+    "mcap_cr": 2255.11
+  },
+  {
+    "name": "Bajel Projects",
+    "symbol": "BAJELPROJECTS.NS",
+    "price": 194.34,
+    "chg_pct": 5.73,
+    "vol": 1245603.0,
+    "pe": 105.06,
+    "mcap_cr": 2248.45
+  },
+  {
+    "name": "Jain Irrigation Systems",
+    "symbol": "JAINIRRIGATIONSYSTEMS.NS",
+    "price": 31.44,
+    "chg_pct": 0.61,
+    "vol": 1027555.0,
+    "pe": -55.86,
+    "mcap_cr": 2246.73
+  },
+  {
+    "name": "NELCO",
+    "symbol": "NELCO.NS",
+    "price": 983.8,
+    "chg_pct": -1.14,
+    "vol": 168096.0,
+    "pe": 590.5,
+    "mcap_cr": 2244.87
+  },
+  {
+    "name": "ELCID Investments",
+    "symbol": "ELCIDINVESTMENTS.NS",
+    "price": 112000.0,
+    "chg_pct": -0.76,
+    "vol": 67.0,
+    "pe": 21.01,
+    "mcap_cr": 2240.0
+  },
+  {
+    "name": "Shringar House of Mangalsutra",
+    "symbol": "SHRINGARHOUSEOFMANGALSUTRA.NS",
+    "price": 231.13,
+    "chg_pct": -0.15,
+    "vol": 421869.0,
+    "pe": 19.39,
+    "mcap_cr": 2228.83
+  },
+  {
+    "name": "TCI Express",
+    "symbol": "TCIEXPRESS.NS",
+    "price": 579.6,
+    "chg_pct": 0.77,
+    "vol": 1661821.0,
+    "pe": 27.13,
+    "mcap_cr": 2226.76
+  },
+  {
+    "name": "Alembic",
+    "symbol": "ALEMBIC.NS",
+    "price": 86.66,
+    "chg_pct": -0.55,
+    "vol": 272858.0,
+    "pe": 7.06,
+    "mcap_cr": 2225.27
+  },
+  {
+    "name": "HPL Electric & Power",
+    "symbol": "HPLELECTRICPOWER.NS",
+    "price": 344.4,
+    "chg_pct": -1.02,
+    "vol": 99090.0,
+    "pe": 24.53,
+    "mcap_cr": 2214.51
+  },
+  {
+    "name": "Venkys",
+    "symbol": "VENKYS.NS",
+    "price": 1565.1,
+    "chg_pct": -1.06,
+    "vol": 19180.0,
+    "pe": 16.03,
+    "mcap_cr": 2204.81
+  },
+  {
+    "name": "Pennar Industries",
+    "symbol": "PENNARINDUSTRIES.NS",
+    "price": 162.66,
+    "chg_pct": -1.83,
+    "vol": 438861.0,
+    "pe": 16.18,
+    "mcap_cr": 2195.04
+  },
+  {
+    "name": "ESAF Small Finance Bank",
+    "symbol": "ESAFSMALLFINANCEBANK.NS",
+    "price": 42.54,
+    "chg_pct": 1.97,
+    "vol": 3800131.0,
+    "pe": -417.9,
+    "mcap_cr": 2194.86
+  },
+  {
+    "name": "Geojit Financial Services",
+    "symbol": "GEOJITFINANCIALSERVICES.NS",
+    "price": 78.54,
+    "chg_pct": 2.07,
+    "vol": 345365.0,
+    "pe": 28.68,
+    "mcap_cr": 2192.23
+  },
+  {
+    "name": "Epack Durable",
+    "symbol": "EPACKDURABLE.NS",
+    "price": 227.61,
+    "chg_pct": -0.85,
+    "vol": 300119.0,
+    "pe": 675.59,
+    "mcap_cr": 2190.26
+  },
+  {
+    "name": "Huhtamaki PPL",
+    "symbol": "HUHTAMAKIPPL.NS",
+    "price": 289.95,
+    "chg_pct": 2.06,
+    "vol": 257774.0,
+    "pe": 15.74,
+    "mcap_cr": 2189.76
+  },
+  {
+    "name": "Vintage Coffee & Beverages",
+    "symbol": "VINTAGECOFFEEBEVERAGES.NS",
+    "price": 150.3,
+    "chg_pct": -3.24,
+    "vol": 1694199.0,
+    "pe": 28.72,
+    "mcap_cr": 2189.7
+  },
+  {
+    "name": "Sical Logistics",
+    "symbol": "SICALLOGISTICS.NS",
+    "price": 103.85,
+    "chg_pct": 4.09,
+    "vol": 51127.0,
+    "pe": 16.06,
+    "mcap_cr": 2168.36
+  },
+  {
+    "name": "Grand Oak Canyons Distillery",
+    "symbol": "GRANDOAKCANYONSDISTILLERY.NS",
+    "price": 41.75,
+    "chg_pct": 4.77,
+    "vol": 5804.0,
+    "pe": 0.0,
+    "mcap_cr": 2166.34
+  },
+  {
+    "name": "La Opala RG",
+    "symbol": "LAOPALARG.NS",
+    "price": 193.79,
+    "chg_pct": -1.18,
+    "vol": 689122.0,
+    "pe": 23.56,
+    "mcap_cr": 2151.07
+  },
+  {
+    "name": "Prabha Energy",
+    "symbol": "PRABHAENERGY.NS",
+    "price": 156.44,
+    "chg_pct": -0.16,
+    "vol": 34854.0,
+    "pe": 1952.5,
+    "mcap_cr": 2141.75
+  },
+  {
+    "name": "Arman Financial Services",
+    "symbol": "ARMANFINANCIALSERVICES.NS",
+    "price": 2031.5,
+    "chg_pct": -0.89,
+    "vol": 32572.0,
+    "pe": 38.07,
+    "mcap_cr": 2136.07
+  },
+  {
+    "name": "MSP Steel & Power",
+    "symbol": "MSPSTEELPOWER.NS",
+    "price": 37.55,
+    "chg_pct": 4.63,
+    "vol": 2320928.0,
+    "pe": 53.57,
+    "mcap_cr": 2128.32
+  },
+  {
+    "name": "NIBE",
+    "symbol": "NIBE.NS",
+    "price": 1420.9,
+    "chg_pct": 1.7,
+    "vol": 91687.0,
+    "pe": 34867.5,
+    "mcap_cr": 2123.01
+  },
+  {
+    "name": "Honda India Power Products",
+    "symbol": "HONDAINDIAPOWERPRODUCTS.NS",
+    "price": 2090.5,
+    "chg_pct": -0.43,
+    "vol": 5642.0,
+    "pe": 32.23,
+    "mcap_cr": 2120.41
+  },
+  {
+    "name": "Ashika Global Securities",
+    "symbol": "ASHIKAGLOBALSECURITIES.NS",
+    "price": 474.05,
+    "chg_pct": 2.76,
+    "vol": 420087.0,
+    "pe": 46.08,
+    "mcap_cr": 2120.19
+  },
+  {
+    "name": "NGL Fine Chem",
+    "symbol": "NGLFINECHEM.NS",
+    "price": 3428.5,
+    "chg_pct": 0.01,
+    "vol": 14595.0,
+    "pe": 44.23,
+    "mcap_cr": 2118.14
+  },
+  {
+    "name": "JG Chemicals",
+    "symbol": "JGCHEMICALS.NS",
+    "price": 539.5,
+    "chg_pct": -1.6,
+    "vol": 455971.0,
+    "pe": 31.29,
+    "mcap_cr": 2114.09
+  },
+  {
+    "name": "BF Utilities",
+    "symbol": "BFUTILITIES.NS",
+    "price": 560.15,
+    "chg_pct": -0.12,
+    "vol": 42520.0,
+    "pe": 5.54,
+    "mcap_cr": 2109.95
+  },
+  {
+    "name": "Teamlease Services",
+    "symbol": "TEAMLEASESERVICES.NS",
+    "price": 1253.5,
+    "chg_pct": 0.15,
+    "vol": 20052.0,
+    "pe": 12.69,
+    "mcap_cr": 2101.98
+  },
+  {
+    "name": "Hester Biosciences",
+    "symbol": "HESTERBIOSCIENCES.NS",
+    "price": 2458.5,
+    "chg_pct": 1.04,
+    "vol": 3165.0,
+    "pe": 15.14,
+    "mcap_cr": 2091.41
+  },
+  {
+    "name": "Venus Remedies",
+    "symbol": "VENUSREMEDIES.NS",
+    "price": 1562.7,
+    "chg_pct": 2.52,
+    "vol": 47240.0,
+    "pe": 17.53,
+    "mcap_cr": 2088.86
+  },
+  {
+    "name": "Kilburn Engineering",
+    "symbol": "KILBURNENGINEERING.NS",
+    "price": 399.05,
+    "chg_pct": 0.3,
+    "vol": 411822.0,
+    "pe": 22.99,
+    "mcap_cr": 2087.54
+  },
+  {
+    "name": "Hindustan Oil Exploration",
+    "symbol": "HINDUSTANOILEXPLORATION.NS",
+    "price": 157.41,
+    "chg_pct": -0.63,
+    "vol": 297314.0,
+    "pe": 33.44,
+    "mcap_cr": 2082.44
+  },
+  {
+    "name": "Alpex Solar",
+    "symbol": "ALPEXSOLAR.NS",
+    "price": 815.2,
+    "chg_pct": -0.21,
+    "vol": 36700.0,
+    "pe": 10.36,
+    "mcap_cr": 2082.27
+  },
+  {
+    "name": "GM Breweries",
+    "symbol": "GMBREWERIES.NS",
+    "price": 907.5,
+    "chg_pct": -0.08,
+    "vol": 18095.0,
+    "pe": 12.33,
+    "mcap_cr": 2073.36
+  },
+  {
+    "name": "Mukand",
+    "symbol": "MUKAND.NS",
+    "price": 143.29,
+    "chg_pct": 0.79,
+    "vol": 85719.0,
+    "pe": 3.4,
+    "mcap_cr": 2070.48
+  },
+  {
+    "name": "Somany Ceramics",
+    "symbol": "SOMANYCERAMICS.NS",
+    "price": 504.0,
+    "chg_pct": 0.74,
+    "vol": 67244.0,
+    "pe": 27.85,
+    "mcap_cr": 2067.05
+  },
+  {
+    "name": "KP Energy",
+    "symbol": "KPENERGY.NS",
+    "price": 304.2,
+    "chg_pct": -2.08,
+    "vol": 239296.0,
+    "pe": 11.62,
+    "mcap_cr": 2062.42
+  },
+  {
+    "name": "Rico Auto Industries",
+    "symbol": "RICOAUTOINDUSTRIES.NS",
+    "price": 152.38,
+    "chg_pct": -2.2,
+    "vol": 2844996.0,
+    "pe": 40.22,
+    "mcap_cr": 2061.47
+  },
+  {
+    "name": "Thirumalai Chemicals",
+    "symbol": "THIRUMALAICHEMICALS.NS",
+    "price": 170.0,
+    "chg_pct": -0.01,
+    "vol": 793889.0,
+    "pe": -13.51,
+    "mcap_cr": 2049.4
+  },
+  {
+    "name": "Indoco Remedies",
+    "symbol": "INDOCOREMEDIES.NS",
+    "price": 221.83,
+    "chg_pct": -0.4,
+    "vol": 68629.0,
+    "pe": 655.44,
+    "mcap_cr": 2047.57
+  },
+  {
+    "name": "Sakar Healthcare",
+    "symbol": "SAKARHEALTHCARE.NS",
+    "price": 919.7,
+    "chg_pct": 3.26,
+    "vol": 132037.0,
+    "pe": 54.91,
+    "mcap_cr": 2046.32
+  },
+  {
+    "name": "Indian Hume Pipe",
+    "symbol": "INDIANHUMEPIPE.NS",
+    "price": 387.8,
+    "chg_pct": -0.64,
+    "vol": 38937.0,
+    "pe": 14.54,
+    "mcap_cr": 2043.0
+  },
+  {
+    "name": "Jaykay Enterprises",
+    "symbol": "JAYKAYENTERPRISES.NS",
+    "price": 156.42,
+    "chg_pct": -0.31,
+    "vol": 245405.0,
+    "pe": 9.48,
+    "mcap_cr": 2037.95
+  },
+  {
+    "name": "Amir Chand Jagdish Kumar (Exports)",
+    "symbol": "AMIRCHANDJAGDISHKUMAREXPORTS.NS",
+    "price": 196.8,
+    "chg_pct": -1.89,
+    "vol": 350369.0,
+    "pe": 16.78,
+    "mcap_cr": 2037.89
+  },
+  {
+    "name": "GOCL Corporation",
+    "symbol": "GOCLCORPORATION.NS",
+    "price": 410.55,
+    "chg_pct": -0.44,
+    "vol": 22976.0,
+    "pe": 1.34,
+    "mcap_cr": 2035.2
+  },
+  {
+    "name": "DCX Systems",
+    "symbol": "DCXSYSTEMS.NS",
+    "price": 181.84,
+    "chg_pct": 0.93,
+    "vol": 549292.0,
+    "pe": -261.01,
+    "mcap_cr": 2025.45
+  },
+  {
+    "name": "TIL",
+    "symbol": "TIL.NS",
+    "price": 252.5,
+    "chg_pct": -2.88,
+    "vol": 482784.0,
+    "pe": -67.41,
+    "mcap_cr": 2022.31
+  },
+  {
+    "name": "Vidya Wires",
+    "symbol": "VIDYAWIRES.NS",
+    "price": 94.86,
+    "chg_pct": 2.6,
+    "vol": 847396.0,
+    "pe": 34.13,
+    "mcap_cr": 2017.6
+  },
+  {
+    "name": "Paramount Communications",
+    "symbol": "PARAMOUNTCOMMUNICATIONS.NS",
+    "price": 66.05,
+    "chg_pct": 2.63,
+    "vol": 1588245.0,
+    "pe": 35.2,
+    "mcap_cr": 2015.91
+  },
+  {
+    "name": "Monolithisch",
+    "symbol": "MONOLITHISCH.NS",
+    "price": 921.45,
+    "chg_pct": 2.59,
+    "vol": 28750.0,
+    "pe": 67.84,
+    "mcap_cr": 2002.86
+  },
+  {
+    "name": "Tinna Rubber and Infrastructure",
+    "symbol": "TINNARUBBERANDINFRASTRUCTURE.NS",
+    "price": 1100.6,
+    "chg_pct": -2.41,
+    "vol": 52591.0,
+    "pe": 32.92,
+    "mcap_cr": 1982.81
+  },
+  {
+    "name": "Hinduja Global Solutions",
+    "symbol": "HINDUJAGLOBALSOLUTIONS.NS",
+    "price": 423.05,
+    "chg_pct": -0.11,
+    "vol": 19812.0,
+    "pe": 399.72,
+    "mcap_cr": 1968.04
+  },
+  {
+    "name": "Ind Swift Laboratories",
+    "symbol": "INDSWIFTLABORATORIES.NS",
+    "price": 226.48,
+    "chg_pct": -1.71,
+    "vol": 324739.0,
+    "pe": 48.5,
+    "mcap_cr": 1966.67
+  },
+  {
+    "name": "Dynamic Cables",
+    "symbol": "DYNAMICCABLES.NS",
+    "price": 405.0,
+    "chg_pct": -0.15,
+    "vol": 231635.0,
+    "pe": 21.52,
+    "mcap_cr": 1962.57
+  },
+  {
+    "name": "SBC Exports",
+    "symbol": "SBCEXPORTS.NS",
+    "price": 41.18,
+    "chg_pct": -0.29,
+    "vol": 5493748.0,
+    "pe": 78.0,
+    "mcap_cr": 1960.95
+  },
+  {
+    "name": "Kody Technolab",
+    "symbol": "KODYTECHNOLAB.NS",
+    "price": 1371.45,
+    "chg_pct": -1.56,
+    "vol": 7000.0,
+    "pe": 118.77,
+    "mcap_cr": 1960.28
+  },
+  {
+    "name": "KCP",
+    "symbol": "KCP.NS",
+    "price": 151.35,
+    "chg_pct": -2.27,
+    "vol": 115647.0,
+    "pe": 8.24,
+    "mcap_cr": 1951.22
+  },
+  {
+    "name": "Awfis Space Solutions",
+    "symbol": "AWFISSPACESOLUTIONS.NS",
+    "price": 271.9,
+    "chg_pct": -1.2,
+    "vol": 180716.0,
+    "pe": 27.78,
+    "mcap_cr": 1945.8
+  },
+  {
+    "name": "NDR Auto Components",
+    "symbol": "NDRAUTOCOMPONENTS.NS",
+    "price": 814.15,
+    "chg_pct": -1.45,
+    "vol": 18292.0,
+    "pe": 31.82,
+    "mcap_cr": 1936.48
+  },
+  {
+    "name": "Servotech Renewable  Power",
+    "symbol": "SERVOTECHRENEWABLEPOWER.NS",
+    "price": 85.15,
+    "chg_pct": -1.3,
+    "vol": 512296.0,
+    "pe": 55.3,
+    "mcap_cr": 1923.07
+  },
+  {
+    "name": "Hathway Cable & Datacom",
+    "symbol": "HATHWAYCABLEDATACOM.NS",
+    "price": 10.83,
+    "chg_pct": -0.64,
+    "vol": 1055693.0,
+    "pe": 25.4,
+    "mcap_cr": 1917.02
+  },
+  {
+    "name": "SCI Land & Assets",
+    "symbol": "SCILANDASSETS.NS",
+    "price": 41.14,
+    "chg_pct": -0.05,
+    "vol": 209811.0,
+    "pe": 67.54,
+    "mcap_cr": 1916.3
+  },
+  {
+    "name": "Capacite Infraprojects",
+    "symbol": "CAPACITEINFRAPROJECTS.NS",
+    "price": 225.92,
+    "chg_pct": 1.84,
+    "vol": 533583.0,
+    "pe": 9.73,
+    "mcap_cr": 1911.37
+  },
+  {
+    "name": "Cantabil Retail",
+    "symbol": "CANTABILRETAIL.NS",
+    "price": 228.1,
+    "chg_pct": -7.2,
+    "vol": 674303.0,
+    "pe": 21.55,
+    "mcap_cr": 1907.78
+  },
+  {
+    "name": "Asian Energy Services",
+    "symbol": "ASIANENERGYSERVICES.NS",
+    "price": 391.65,
+    "chg_pct": -2.57,
+    "vol": 259676.0,
+    "pe": 37.79,
+    "mcap_cr": 1904.58
+  },
+  {
+    "name": "EIH Associated Hotels",
+    "symbol": "EIHASSOCIATEDHOTELS.NS",
+    "price": 311.0,
+    "chg_pct": 0.52,
+    "vol": 18592.0,
+    "pe": 21.68,
+    "mcap_cr": 1895.12
+  },
+  {
+    "name": "Insecticides",
+    "symbol": "INSECTICIDES.NS",
+    "price": 650.65,
+    "chg_pct": 0.25,
+    "vol": 11255.0,
+    "pe": 13.53,
+    "mcap_cr": 1893.25
+  },
+  {
+    "name": "OBSC Perfection",
+    "symbol": "OBSCPERFECTION.NS",
+    "price": 731.0,
+    "chg_pct": 5.67,
+    "vol": 175600.0,
+    "pe": 0.0,
+    "mcap_cr": 1889.31
+  },
+  {
+    "name": "Goodyear",
+    "symbol": "GOODYEAR.NS",
+    "price": 814.95,
+    "chg_pct": -1.44,
+    "vol": 43257.0,
+    "pe": 30.97,
+    "mcap_cr": 1879.8
+  },
+  {
+    "name": "Simplex Infrastructures",
+    "symbol": "SIMPLEXINFRASTRUCTURES.NS",
+    "price": 237.48,
+    "chg_pct": 2.29,
+    "vol": 53241.0,
+    "pe": 45.78,
+    "mcap_cr": 1878.36
+  },
+  {
+    "name": "GRM Overseas",
+    "symbol": "GRMOVERSEAS.NS",
+    "price": 90.09,
+    "chg_pct": -0.88,
+    "vol": 1342331.0,
+    "pe": 25.36,
+    "mcap_cr": 1866.75
+  },
+  {
+    "name": "Brightcom Group",
+    "symbol": "BRIGHTCOMGROUP.NS",
+    "price": 9.24,
+    "chg_pct": -1.49,
+    "vol": 5557161.0,
+    "pe": 1.97,
+    "mcap_cr": 1864.56
+  },
+  {
+    "name": "Algoquant Fintech",
+    "symbol": "ALGOQUANTFINTECH.NS",
+    "price": 66.15,
+    "chg_pct": -2.01,
+    "vol": 1568371.0,
+    "pe": 56.89,
+    "mcap_cr": 1859.45
+  },
+  {
+    "name": "Anondita Medicare",
+    "symbol": "ANONDITAMEDICARE.NS",
+    "price": 1027.4,
+    "chg_pct": -2.4,
+    "vol": 16200.0,
+    "pe": 55.52,
+    "mcap_cr": 1858.22
+  },
+  {
+    "name": "Marsons",
+    "symbol": "MARSONS.NS",
+    "price": 107.82,
+    "chg_pct": -0.07,
+    "vol": 1761268.0,
+    "pe": 40.11,
+    "mcap_cr": 1855.58
+  },
+  {
+    "name": "PTC India Financial Services",
+    "symbol": "PTCINDIAFINANCIALSERVICES.NS",
+    "price": 28.87,
+    "chg_pct": -0.14,
+    "vol": 457289.0,
+    "pe": 8.31,
+    "mcap_cr": 1854.27
+  },
+  {
+    "name": "Vikran Engineering",
+    "symbol": "VIKRANENGINEERING.NS",
+    "price": 71.71,
+    "chg_pct": -1.61,
+    "vol": 777429.0,
+    "pe": 20.47,
+    "mcap_cr": 1849.48
+  },
+  {
+    "name": "Nucleus Software",
+    "symbol": "NUCLEUSSOFTWARE.NS",
+    "price": 698.55,
+    "chg_pct": 1.26,
+    "vol": 27141.0,
+    "pe": 17.19,
+    "mcap_cr": 1838.95
+  },
+  {
+    "name": "BGR Energy Systems",
+    "symbol": "BGRENERGYSYSTEMS.NS",
+    "price": 254.1,
+    "chg_pct": -1.84,
+    "vol": 102680.0,
+    "pe": -1.5,
+    "mcap_cr": 1833.63
+  },
+  {
+    "name": "Spandana Sphoorty Financial",
+    "symbol": "SPANDANASPHOORTYFINANCIAL.NS",
+    "price": 256.75,
+    "chg_pct": -1.44,
+    "vol": 118798.0,
+    "pe": -5.67,
+    "mcap_cr": 1830.76
+  },
+  {
+    "name": "Hindware Home Innovation",
+    "symbol": "HINDWAREHOMEINNOVATION.NS",
+    "price": 218.59,
+    "chg_pct": 0.19,
+    "vol": 44036.0,
+    "pe": -46.62,
+    "mcap_cr": 1828.43
+  },
+  {
+    "name": "Jai Corp",
+    "symbol": "JAICORP.NS",
+    "price": 103.95,
+    "chg_pct": -0.36,
+    "vol": 341699.0,
+    "pe": 10.81,
+    "mcap_cr": 1824.37
+  },
+  {
+    "name": "Krsnaa Diagnostics",
+    "symbol": "KRSNAADIAGNOSTICS.NS",
+    "price": 559.9,
+    "chg_pct": -0.28,
+    "vol": 33332.0,
+    "pe": 17.9,
+    "mcap_cr": 1816.24
+  },
+  {
+    "name": "Tribhovandas Bhimji Zaveri",
+    "symbol": "TRIBHOVANDASBHIMJIZAVERI.NS",
+    "price": 271.0,
+    "chg_pct": -0.4,
+    "vol": 926047.0,
+    "pe": 8.97,
+    "mcap_cr": 1808.4
+  },
+  {
+    "name": "Windlas Biotech",
+    "symbol": "WINDLASBIOTECH.NS",
+    "price": 873.75,
+    "chg_pct": 1.97,
+    "vol": 29896.0,
+    "pe": 26.46,
+    "mcap_cr": 1803.09
+  },
+  {
+    "name": "Jindal Drilling & Industries",
+    "symbol": "JINDALDRILLINGINDUSTRIES.NS",
+    "price": 615.85,
+    "chg_pct": -0.73,
+    "vol": 203271.0,
+    "pe": 8.56,
+    "mcap_cr": 1784.8
+  },
+  {
+    "name": "BF Investment",
+    "symbol": "BFINVESTMENT.NS",
+    "price": 472.95,
+    "chg_pct": -0.93,
+    "vol": 35930.0,
+    "pe": 6.37,
+    "mcap_cr": 1781.49
+  },
+  {
+    "name": "Go Colors",
+    "symbol": "GOCOLORS.NS",
+    "price": 327.95,
+    "chg_pct": 1.11,
+    "vol": 228521.0,
+    "pe": 31.94,
+    "mcap_cr": 1771.22
+  },
+  {
+    "name": "Ceinsys Tech",
+    "symbol": "CEINSYSTECH.NS",
+    "price": 844.5,
+    "chg_pct": -1.58,
+    "vol": 23017.0,
+    "pe": 13.46,
+    "mcap_cr": 1768.19
+  },
+  {
+    "name": "Krishna Defence & Allied Industries",
+    "symbol": "KRISHNADEFENCEALLIEDINDUSTRIES.NS",
+    "price": 1176.9,
+    "chg_pct": 3.23,
+    "vol": 142262.0,
+    "pe": 41.25,
+    "mcap_cr": 1757.51
+  },
+  {
+    "name": "Studds Accessories",
+    "symbol": "STUDDSACCESSORIES.NS",
+    "price": 446.55,
+    "chg_pct": 1.6,
+    "vol": 67958.0,
+    "pe": 20.92,
+    "mcap_cr": 1757.33
+  },
+  {
+    "name": "Shalby",
+    "symbol": "SHALBY.NS",
+    "price": 162.16,
+    "chg_pct": -0.07,
+    "vol": 132892.0,
+    "pe": 50.67,
+    "mcap_cr": 1751.49
+  },
+  {
+    "name": "Mahanagar Telephone Nigam",
+    "symbol": "MAHANAGARTELEPHONENIGAM.NS",
+    "price": 27.69,
+    "chg_pct": -0.04,
+    "vol": 451850.0,
+    "pe": -0.56,
+    "mcap_cr": 1744.47
+  },
+  {
+    "name": "RACL Geartech",
+    "symbol": "RACLGEARTECH.NS",
+    "price": 1475.0,
+    "chg_pct": 5.88,
+    "vol": 195869.0,
+    "pe": 33.55,
+    "mcap_cr": 1738.74
+  },
+  {
+    "name": "Yatra Online",
+    "symbol": "YATRAONLINE.NS",
+    "price": 110.21,
+    "chg_pct": -0.28,
+    "vol": 383756.0,
+    "pe": 36.98,
+    "mcap_cr": 1729.37
+  },
+  {
+    "name": "Suryoday Small Finance Bank",
+    "symbol": "SURYODAYSMALLFINANCEBANK.NS",
+    "price": 162.62,
+    "chg_pct": -0.04,
+    "vol": 668778.0,
+    "pe": 9.01,
+    "mcap_cr": 1728.49
+  },
+  {
+    "name": "Bluspring Enterprises",
+    "symbol": "BLUSPRINGENTERPRISES.NS",
+    "price": 115.59,
+    "chg_pct": -0.56,
+    "vol": 235207.0,
+    "pe": -99.06,
+    "mcap_cr": 1727.39
+  },
+  {
+    "name": "Hi-Tech Pipes",
+    "symbol": "HITECHPIPES.NS",
+    "price": 84.99,
+    "chg_pct": -0.41,
+    "vol": 381157.0,
+    "pe": 22.75,
+    "mcap_cr": 1726.21
+  },
+  {
+    "name": "5Paisa Capital",
+    "symbol": "5PAISACAPITAL.NS",
+    "price": 366.1,
+    "chg_pct": -0.3,
+    "vol": 23398.0,
+    "pe": 38.73,
+    "mcap_cr": 1716.36
+  },
+  {
+    "name": "DISA",
+    "symbol": "DISA.NS",
+    "price": 11769.0,
+    "chg_pct": -3.52,
+    "vol": 874.0,
+    "pe": 33.25,
+    "mcap_cr": 1711.45
+  },
+  {
+    "name": "Paushak",
+    "symbol": "PAUSHAK.NS",
+    "price": 691.7,
+    "chg_pct": -2.93,
+    "vol": 43267.0,
+    "pe": 41.45,
+    "mcap_cr": 1705.52
+  },
+  {
+    "name": "Magellanic Cloud",
+    "symbol": "MAGELLANICCLOUD.NS",
+    "price": 28.95,
+    "chg_pct": 0.56,
+    "vol": 1381718.0,
+    "pe": 14.89,
+    "mcap_cr": 1705.35
+  },
+  {
+    "name": "Media Matrix Worldwide",
+    "symbol": "MEDIAMATRIXWORLDWIDE.NS",
+    "price": 15.05,
+    "chg_pct": 3.72,
+    "vol": 53009.0,
+    "pe": 210.0,
+    "mcap_cr": 1704.78
+  },
+  {
+    "name": "MV Electrosystems",
+    "symbol": "MVELECTROSYSTEMS.NS",
+    "price": 624.0,
+    "chg_pct": 46.82,
+    "vol": 17538016.0,
+    "pe": 0.0,
+    "mcap_cr": 1702.44
+  },
+  {
+    "name": "Delta Corp",
+    "symbol": "DELTACORP.NS",
+    "price": 63.45,
+    "chg_pct": -0.11,
+    "vol": 465980.0,
+    "pe": 19.93,
+    "mcap_cr": 1699.01
+  },
+  {
+    "name": "Aurum PropTech",
+    "symbol": "AURUMPROPTECH.NS",
+    "price": 222.48,
+    "chg_pct": -0.18,
+    "vol": 197698.0,
+    "pe": 28.72,
+    "mcap_cr": 1698.69
+  },
+  {
+    "name": "Garuda Construction & Engineering",
+    "symbol": "GARUDACONSTRUCTIONENGINEERING.NS",
+    "price": 182.45,
+    "chg_pct": 2.29,
+    "vol": 597321.0,
+    "pe": 13.54,
+    "mcap_cr": 1697.55
+  },
+  {
+    "name": "Accelya Solutions",
+    "symbol": "ACCELYASOLUTIONS.NS",
+    "price": 1137.2,
+    "chg_pct": -0.08,
+    "vol": 5880.0,
+    "pe": 17.84,
+    "mcap_cr": 1697.41
+  },
+  {
+    "name": "Tarsons Products",
+    "symbol": "TARSONSPRODUCTS.NS",
+    "price": 317.5,
+    "chg_pct": -3.22,
+    "vol": 127804.0,
+    "pe": 121.56,
+    "mcap_cr": 1689.3
+  },
+  {
+    "name": "SMC Global Securities",
+    "symbol": "SMCGLOBALSECURITIES.NS",
+    "price": 80.6,
+    "chg_pct": 1.0,
+    "vol": 1033229.0,
+    "pe": 14.96,
+    "mcap_cr": 1687.76
+  },
+  {
+    "name": "Kothari Industrial Corporation",
+    "symbol": "KOTHARIINDUSTRIALCORPORATION.NS",
+    "price": 156.0,
+    "chg_pct": 1.26,
+    "vol": 10200.0,
+    "pe": -23.11,
+    "mcap_cr": 1685.14
+  },
+  {
+    "name": "Mahamaya Steel Industries",
+    "symbol": "MAHAMAYASTEELINDUSTRIES.NS",
+    "price": 1024.1,
+    "chg_pct": -4.9,
+    "vol": 7044.0,
+    "pe": 183.89,
+    "mcap_cr": 1683.05
+  },
+  {
+    "name": "Shanti Gold International",
+    "symbol": "SHANTIGOLDINTERNATIONAL.NS",
+    "price": 218.65,
+    "chg_pct": 0.78,
+    "vol": 283081.0,
+    "pe": 11.16,
+    "mcap_cr": 1677.91
+  },
+  {
+    "name": "India Pesticides",
+    "symbol": "INDIAPESTICIDES.NS",
+    "price": 145.61,
+    "chg_pct": 0.14,
+    "vol": 92080.0,
+    "pe": 15.52,
+    "mcap_cr": 1676.9
+  },
+  {
+    "name": "Kabra Extrusiontechnik",
+    "symbol": "KABRAEXTRUSIONTECHNIK.NS",
+    "price": 477.6,
+    "chg_pct": 5.11,
+    "vol": 1101775.0,
+    "pe": 3243.57,
+    "mcap_cr": 1670.3
+  },
+  {
+    "name": "Frontier Springs",
+    "symbol": "FRONTIERSPRINGS.NS",
+    "price": 1409.7,
+    "chg_pct": 0.31,
+    "vol": 11068.0,
+    "pe": 26.98,
+    "mcap_cr": 1665.64
+  },
+  {
+    "name": "Diffusion Engineers",
+    "symbol": "DIFFUSIONENGINEERS.NS",
+    "price": 443.9,
+    "chg_pct": 4.64,
+    "vol": 787650.0,
+    "pe": 31.51,
+    "mcap_cr": 1661.35
+  },
+  {
+    "name": "Summit Securities",
+    "symbol": "SUMMITSECURITIES.NS",
+    "price": 1511.1,
+    "chg_pct": -1.31,
+    "vol": 6438.0,
+    "pe": 13.87,
+    "mcap_cr": 1647.37
+  },
+  {
+    "name": "M & B Engineering",
+    "symbol": "MBENGINEERING.NS",
+    "price": 288.25,
+    "chg_pct": 0.12,
+    "vol": 209950.0,
+    "pe": 17.79,
+    "mcap_cr": 1647.3
+  },
+  {
+    "name": "Creative Newtech",
+    "symbol": "CREATIVENEWTECH.NS",
+    "price": 1089.45,
+    "chg_pct": -3.73,
+    "vol": 78752.0,
+    "pe": 23.05,
+    "mcap_cr": 1635.99
+  },
+  {
+    "name": "SPML Infra",
+    "symbol": "SPMLINFRA.NS",
+    "price": 194.7,
+    "chg_pct": -0.96,
+    "vol": 101439.0,
+    "pe": 22.36,
+    "mcap_cr": 1633.85
+  },
+  {
+    "name": "InfoBeans Technologies",
+    "symbol": "INFOBEANSTECHNOLOGIES.NS",
+    "price": 167.77,
+    "chg_pct": -0.49,
+    "vol": 184932.0,
+    "pe": 19.31,
+    "mcap_cr": 1626.69
+  },
+  {
+    "name": "Fermenta Biotech",
+    "symbol": "FERMENTABIOTECH.NS",
+    "price": 552.6,
+    "chg_pct": 0.27,
+    "vol": 82953.0,
+    "pe": 23.11,
+    "mcap_cr": 1626.36
+  },
+  {
+    "name": "Danish Power",
+    "symbol": "DANISHPOWER.NS",
+    "price": 825.9,
+    "chg_pct": -0.1,
+    "vol": 15900.0,
+    "pe": 23.6,
+    "mcap_cr": 1626.33
+  },
+  {
+    "name": "IFGL Refractories",
+    "symbol": "IFGLREFRACTORIES.NS",
+    "price": 225.45,
+    "chg_pct": 2.65,
+    "vol": 93478.0,
+    "pe": 45.34,
+    "mcap_cr": 1625.01
+  },
+  {
+    "name": "Dolphin Offshore",
+    "symbol": "DOLPHINOFFSHORE.NS",
+    "price": 405.75,
+    "chg_pct": 0.88,
+    "vol": 5051.0,
+    "pe": 22.51,
+    "mcap_cr": 1623.19
+  },
+  {
+    "name": "Virtuoso Optoelectronics",
+    "symbol": "VIRTUOSOOPTOELECTRONICS.NS",
+    "price": 508.7,
+    "chg_pct": 2.13,
+    "vol": 65043.0,
+    "pe": 107.62,
+    "mcap_cr": 1619.35
+  },
+  {
+    "name": "Wendt",
+    "symbol": "WENDT.NS",
+    "price": 8063.5,
+    "chg_pct": 0.14,
+    "vol": 5466.0,
+    "pe": 94.9,
+    "mcap_cr": 1612.7
+  },
+  {
+    "name": "Wonder Electricals",
+    "symbol": "WONDERELECTRICALS.NS",
+    "price": 120.3,
+    "chg_pct": 1.13,
+    "vol": 129222.0,
+    "pe": 175.37,
+    "mcap_cr": 1612.12
+  },
+  {
+    "name": "One Mobikwik Systems",
+    "symbol": "ONEMOBIKWIKSYSTEMS.NS",
+    "price": 204.43,
+    "chg_pct": 0.54,
+    "vol": 1305611.0,
+    "pe": -127.22,
+    "mcap_cr": 1609.48
+  },
+  {
+    "name": "Vidhi Specialty Food Ingredients",
+    "symbol": "VIDHISPECIALTYFOODINGREDIENTS.NS",
+    "price": 322.05,
+    "chg_pct": 0.19,
+    "vol": 12002.0,
+    "pe": 30.37,
+    "mcap_cr": 1608.48
+  },
+  {
+    "name": "Atul Auto",
+    "symbol": "ATULAUTO.NS",
+    "price": 579.55,
+    "chg_pct": -0.24,
+    "vol": 239269.0,
+    "pe": 37.31,
+    "mcap_cr": 1608.33
+  },
+  {
+    "name": "Dollar Industries",
+    "symbol": "DOLLARINDUSTRIES.NS",
+    "price": 281.9,
+    "chg_pct": 3.47,
+    "vol": 416827.0,
+    "pe": 14.36,
+    "mcap_cr": 1598.83
+  },
+  {
+    "name": "Vinyas Innovative Technologies",
+    "symbol": "VINYASINNOVATIVETECHNOLOGIES.NS",
+    "price": 1269.6,
+    "chg_pct": 2.0,
+    "vol": 9100.0,
+    "pe": 50.74,
+    "mcap_cr": 1597.76
+  },
+  {
+    "name": "Omaxe",
+    "symbol": "OMAXE.NS",
+    "price": 87.35,
+    "chg_pct": 1.88,
+    "vol": 290880.0,
+    "pe": -2.25,
+    "mcap_cr": 1597.64
+  },
+  {
+    "name": "Jay Bharat Maruti",
+    "symbol": "JAYBHARATMARUTI.NS",
+    "price": 146.65,
+    "chg_pct": -4.99,
+    "vol": 101111.0,
+    "pe": 12.09,
+    "mcap_cr": 1587.49
+  },
+  {
+    "name": "PNGS Reva Diamond Jewellery",
+    "symbol": "PNGSREVADIAMONDJEWELLERY.NS",
+    "price": 499.3,
+    "chg_pct": -2.28,
+    "vol": 138469.0,
+    "pe": 0.0,
+    "mcap_cr": 1582.7
+  },
+  {
+    "name": "Macpower CNC Machines",
+    "symbol": "MACPOWERCNCMACHINES.NS",
+    "price": 1581.0,
+    "chg_pct": 3.0,
+    "vol": 46652.0,
+    "pe": 39.48,
+    "mcap_cr": 1581.66
+  },
+  {
+    "name": "Balmer Lawrie Investments",
+    "symbol": "BALMERLAWRIEINVESTMENTS.NS",
+    "price": 71.12,
+    "chg_pct": 0.24,
+    "vol": 28704.0,
+    "pe": 5.68,
+    "mcap_cr": 1578.67
+  },
+  {
+    "name": "Dynacons Systems & Solutions",
+    "symbol": "DYNACONSSYSTEMSSOLUTIONS.NS",
+    "price": 1239.4,
+    "chg_pct": -0.31,
+    "vol": 13441.0,
+    "pe": 18.69,
+    "mcap_cr": 1578.63
+  },
+  {
+    "name": "Motisons Jewellers",
+    "symbol": "MOTISONSJEWELLERS.NS",
+    "price": 13.87,
+    "chg_pct": -0.07,
+    "vol": 8364680.0,
+    "pe": 24.84,
+    "mcap_cr": 1577.72
+  },
+  {
+    "name": "Indo Rama Synthetics",
+    "symbol": "INDORAMASYNTHETICS.NS",
+    "price": 60.37,
+    "chg_pct": -3.93,
+    "vol": 399250.0,
+    "pe": 10.16,
+    "mcap_cr": 1576.34
+  },
+  {
+    "name": "GTL Infrastructure",
+    "symbol": "GTLINFRASTRUCTURE.NS",
+    "price": 1.23,
+    "chg_pct": -3.15,
+    "vol": 80513830.0,
+    "pe": 2.08,
+    "mcap_cr": 1575.52
+  },
+  {
+    "name": "D-Link",
+    "symbol": "DLINK.NS",
+    "price": 443.3,
+    "chg_pct": -0.83,
+    "vol": 75153.0,
+    "pe": 14.77,
+    "mcap_cr": 1573.93
+  },
+  {
+    "name": "Walchandnagar Industries",
+    "symbol": "WALCHANDNAGARINDUSTRIES.NS",
+    "price": 231.82,
+    "chg_pct": -0.66,
+    "vol": 687264.0,
+    "pe": -107.92,
+    "mcap_cr": 1572.71
+  },
+  {
+    "name": "Kapston Services",
+    "symbol": "KAPSTONSERVICES.NS",
+    "price": 515.5,
+    "chg_pct": -3.26,
+    "vol": 80046.0,
+    "pe": 57.67,
+    "mcap_cr": 1568.78
+  },
+  {
+    "name": "Jagsonpal Pharmaceuticals",
+    "symbol": "JAGSONPALPHARMACEUTICALS.NS",
+    "price": 238.05,
+    "chg_pct": -0.66,
+    "vol": 173712.0,
+    "pe": 34.62,
+    "mcap_cr": 1567.21
+  },
+  {
+    "name": "IKIO Technologies",
+    "symbol": "IKIOTECHNOLOGIES.NS",
+    "price": 201.65,
+    "chg_pct": -1.76,
+    "vol": 99577.0,
+    "pe": 38.13,
+    "mcap_cr": 1558.37
+  },
+  {
+    "name": "Igarashi Motors",
+    "symbol": "IGARASHIMOTORS.NS",
+    "price": 493.8,
+    "chg_pct": 7.1,
+    "vol": 7802657.0,
+    "pe": 119.37,
+    "mcap_cr": 1554.24
+  },
+  {
+    "name": "IG Petrochemicals",
+    "symbol": "IGPETROCHEMICALS.NS",
+    "price": 503.0,
+    "chg_pct": -2.23,
+    "vol": 373464.0,
+    "pe": 713.26,
+    "mcap_cr": 1548.98
+  },
+  {
+    "name": "TTK Healthcare",
+    "symbol": "TTKHEALTHCARE.NS",
+    "price": 1094.1,
+    "chg_pct": 4.61,
+    "vol": 211813.0,
+    "pe": 22.5,
+    "mcap_cr": 1546.0
+  },
+  {
+    "name": "Associated Alcohols & Breweries",
+    "symbol": "ASSOCIATEDALCOHOLSBREWERIES.NS",
+    "price": 767.25,
+    "chg_pct": 0.39,
+    "vol": 18234.0,
+    "pe": 18.6,
+    "mcap_cr": 1540.58
+  },
+  {
+    "name": "Nitta Gelatin",
+    "symbol": "NITTAGELATIN.NS",
+    "price": 1695.5,
+    "chg_pct": 1.27,
+    "vol": 5760.0,
+    "pe": 14.76,
+    "mcap_cr": 1539.37
+  },
+  {
+    "name": "Genesys International Corp",
+    "symbol": "GENESYSINTERNATIONALCORP.NS",
+    "price": 229.0,
+    "chg_pct": -30.33,
+    "vol": 1029321.0,
+    "pe": 41.68,
+    "mcap_cr": 1531.2
+  },
+  {
+    "name": "IZMO",
+    "symbol": "IZMO.NS",
+    "price": 1023.0,
+    "chg_pct": -0.85,
+    "vol": 216918.0,
+    "pe": 32.4,
+    "mcap_cr": 1530.67
+  },
+  {
+    "name": "Navkar Corporation",
+    "symbol": "NAVKARCORPORATION.NS",
+    "price": 100.9,
+    "chg_pct": -1.19,
+    "vol": 380301.0,
+    "pe": 38.42,
+    "mcap_cr": 1518.74
+  },
+  {
+    "name": "Quadrant Future Tek",
+    "symbol": "QUADRANTFUTURETEK.NS",
+    "price": 378.0,
+    "chg_pct": 5.62,
+    "vol": 619016.0,
+    "pe": 0.0,
+    "mcap_cr": 1512.0
+  },
+  {
+    "name": "Amrutanjan Health Care",
+    "symbol": "AMRUTANJANHEALTHCARE.NS",
+    "price": 520.0,
+    "chg_pct": -0.78,
+    "vol": 17958.0,
+    "pe": 26.22,
+    "mcap_cr": 1503.35
+  },
+  {
+    "name": "One Point One Solutions",
+    "symbol": "ONEPOINTONESOLUTIONS.NS",
+    "price": 57.1,
+    "chg_pct": -0.16,
+    "vol": 537856.0,
+    "pe": 39.47,
+    "mcap_cr": 1501.37
+  },
+  {
+    "name": "Ivalue Infosolutions",
+    "symbol": "IVALUEINFOSOLUTIONS.NS",
+    "price": 274.4,
+    "chg_pct": -0.29,
+    "vol": 301726.0,
+    "pe": 14.5,
+    "mcap_cr": 1499.06
+  },
+  {
+    "name": "UGRO Capital",
+    "symbol": "UGROCAPITAL.NS",
+    "price": 96.16,
+    "chg_pct": 0.41,
+    "vol": 325766.0,
+    "pe": 8.51,
+    "mcap_cr": 1493.25
+  },
+  {
+    "name": "GPT Infraprojects",
+    "symbol": "GPTINFRAPROJECTS.NS",
+    "price": 117.99,
+    "chg_pct": 0.63,
+    "vol": 106456.0,
+    "pe": 15.4,
+    "mcap_cr": 1490.98
+  },
+  {
+    "name": "Gala Precision Engineering",
+    "symbol": "GALAPRECISIONENGINEERING.NS",
+    "price": 1162.2,
+    "chg_pct": 3.35,
+    "vol": 60231.0,
+    "pe": 40.51,
+    "mcap_cr": 1487.33
+  },
+  {
+    "name": "Digitide Solutions",
+    "symbol": "DIGITIDESOLUTIONS.NS",
+    "price": 99.0,
+    "chg_pct": -0.16,
+    "vol": 183547.0,
+    "pe": -1244.38,
+    "mcap_cr": 1476.2
+  },
+  {
+    "name": "PNB Gilts",
+    "symbol": "PNBGILTS.NS",
+    "price": 82.0,
+    "chg_pct": -2.09,
+    "vol": 418234.0,
+    "pe": 14.76,
+    "mcap_cr": 1476.08
+  },
+  {
+    "name": "AYM Syntex",
+    "symbol": "AYMSYNTEX.NS",
+    "price": 251.65,
+    "chg_pct": -1.14,
+    "vol": 17588.0,
+    "pe": 228.56,
+    "mcap_cr": 1475.02
+  },
+  {
+    "name": "Aeroflex Enterprises",
+    "symbol": "AEROFLEXENTERPRISES.NS",
+    "price": 130.32,
+    "chg_pct": -1.38,
+    "vol": 367932.0,
+    "pe": 17.51,
+    "mcap_cr": 1473.72
+  },
+  {
+    "name": "Seshasayee Paper & Boards",
+    "symbol": "SESHASAYEEPAPERBOARDS.NS",
+    "price": 233.05,
+    "chg_pct": 0.99,
+    "vol": 22200.0,
+    "pe": 14.7,
+    "mcap_cr": 1469.8
+  },
+  {
+    "name": "Ratnaveer Precision Engineering",
+    "symbol": "RATNAVEERPRECISIONENGINEERING.NS",
+    "price": 205.61,
+    "chg_pct": 1.16,
+    "vol": 5915194.0,
+    "pe": 21.49,
+    "mcap_cr": 1468.6
+  },
+  {
+    "name": "Arfin",
+    "symbol": "ARFIN.NS",
+    "price": 86.98,
+    "chg_pct": 1.92,
+    "vol": 1940966.0,
+    "pe": 93.1,
+    "mcap_cr": 1467.55
+  },
+  {
+    "name": "Solarworld Energy Solutions",
+    "symbol": "SOLARWORLDENERGYSOLUTIONS.NS",
+    "price": 169.13,
+    "chg_pct": 0.88,
+    "vol": 400433.0,
+    "pe": 12.09,
+    "mcap_cr": 1465.89
+  },
+  {
+    "name": "Chaman Lal Setia Exports",
+    "symbol": "CHAMANLALSETIAEXPORTS.NS",
+    "price": 294.15,
+    "chg_pct": -0.02,
+    "vol": 220417.0,
+    "pe": 12.74,
+    "mcap_cr": 1462.68
+  },
+  {
+    "name": "Allcargo Logistics",
+    "symbol": "ALLCARGOLOGISTICS.NS",
+    "price": 9.76,
+    "chg_pct": 19.9,
+    "vol": 169686303.0,
+    "pe": 163.0,
+    "mcap_cr": 1461.83
+  },
+  {
+    "name": "Steel Exchange India",
+    "symbol": "STEELEXCHANGEINDIA.NS",
+    "price": 11.45,
+    "chg_pct": -0.61,
+    "vol": 796527.0,
+    "pe": 54.81,
+    "mcap_cr": 1460.47
+  },
+  {
+    "name": "Shriram Properties",
+    "symbol": "SHRIRAMPROPERTIES.NS",
+    "price": 84.92,
+    "chg_pct": -0.27,
+    "vol": 380855.0,
+    "pe": 14.41,
+    "mcap_cr": 1449.2
+  },
+  {
+    "name": "Texmaco Infrastructure & Holdings",
+    "symbol": "TEXMACOINFRASTRUCTUREHOLDINGS.NS",
+    "price": 113.48,
+    "chg_pct": 0.48,
+    "vol": 168133.0,
+    "pe": 152.91,
+    "mcap_cr": 1446.04
+  },
+  {
+    "name": "Som Distilleries & Breweries",
+    "symbol": "SOMDISTILLERIESBREWERIES.NS",
+    "price": 74.11,
+    "chg_pct": 0.98,
+    "vol": 755869.0,
+    "pe": 146.78,
+    "mcap_cr": 1445.06
+  },
+  {
+    "name": "Indosolar",
+    "symbol": "INDOSOLAR.NS",
+    "price": 344.8,
+    "chg_pct": 4.8,
+    "vol": 259128.0,
+    "pe": 8.23,
+    "mcap_cr": 1434.5
+  },
+  {
+    "name": "Signpost India",
+    "symbol": "SIGNPOSTINDIA.NS",
+    "price": 268.1,
+    "chg_pct": -0.67,
+    "vol": 71407.0,
+    "pe": 19.69,
+    "mcap_cr": 1432.99
+  },
+  {
+    "name": "All Time Plastics",
+    "symbol": "ALLTIMEPLASTICS.NS",
+    "price": 217.82,
+    "chg_pct": -1.26,
+    "vol": 80657.0,
+    "pe": 41.07,
+    "mcap_cr": 1426.89
+  },
+  {
+    "name": "Indo Thai Securities",
+    "symbol": "INDOTHAISECURITIES.NS",
+    "price": 110.65,
+    "chg_pct": -10.0,
+    "vol": 82995.0,
+    "pe": 23.71,
+    "mcap_cr": 1423.16
+  },
+  {
+    "name": "Allcargo Global",
+    "symbol": "ALLCARGOGLOBAL.NS",
+    "price": 14.46,
+    "chg_pct": 9.96,
+    "vol": 12134338.0,
+    "pe": 0.0,
+    "mcap_cr": 1421.1
+  },
+  {
+    "name": "Sula Vineyards",
+    "symbol": "SULAVINEYARDS.NS",
+    "price": 167.54,
+    "chg_pct": -1.89,
+    "vol": 589248.0,
+    "pe": 56.15,
+    "mcap_cr": 1414.83
+  },
+  {
+    "name": "Bharat Wire Ropes",
+    "symbol": "BHARATWIREROPES.NS",
+    "price": 205.78,
+    "chg_pct": 0.95,
+    "vol": 100265.0,
+    "pe": 16.55,
+    "mcap_cr": 1411.33
+  },
+  {
+    "name": "Updater Services",
+    "symbol": "UPDATERSERVICES.NS",
+    "price": 210.57,
+    "chg_pct": 0.54,
+    "vol": 228987.0,
+    "pe": 16.68,
+    "mcap_cr": 1409.83
+  },
+  {
+    "name": "Bharat Seats",
+    "symbol": "BHARATSEATS.NS",
+    "price": 223.47,
+    "chg_pct": -1.18,
+    "vol": 131260.0,
+    "pe": 30.7,
+    "mcap_cr": 1403.39
+  },
+  {
+    "name": "Jyoti Structures",
+    "symbol": "JYOTISTRUCTURES.NS",
+    "price": 11.71,
+    "chg_pct": -3.38,
+    "vol": 6298833.0,
+    "pe": 22.44,
+    "mcap_cr": 1397.78
+  },
+  {
+    "name": "Southern Petrochemical Industries",
+    "symbol": "SOUTHERNPETROCHEMICALINDUSTRIES.NS",
+    "price": 68.28,
+    "chg_pct": -0.01,
+    "vol": 154271.0,
+    "pe": 6.59,
+    "mcap_cr": 1390.46
+  },
+  {
+    "name": "Astec Lifesciences",
+    "symbol": "ASTECLIFESCIENCES.NS",
+    "price": 620.35,
+    "chg_pct": 0.62,
+    "vol": 11032.0,
+    "pe": -20.62,
+    "mcap_cr": 1382.31
+  },
+  {
+    "name": "DCW",
+    "symbol": "DCW.NS",
+    "price": 46.69,
+    "chg_pct": 0.28,
+    "vol": 1892278.0,
+    "pe": 28.55,
+    "mcap_cr": 1378.08
+  },
+  {
+    "name": "Shree Pushkar Chemicals",
+    "symbol": "SHREEPUSHKARCHEMICALS.NS",
+    "price": 424.75,
+    "chg_pct": 1.99,
+    "vol": 36584.0,
+    "pe": 19.1,
+    "mcap_cr": 1373.54
+  },
+  {
+    "name": "Precision Camshafts",
+    "symbol": "PRECISIONCAMSHAFTS.NS",
+    "price": 144.48,
+    "chg_pct": -0.5,
+    "vol": 76223.0,
+    "pe": 26.94,
+    "mcap_cr": 1372.36
+  },
+  {
+    "name": "India Motor Parts & Accessories",
+    "symbol": "INDIAMOTORPARTSACCESSORIES.NS",
+    "price": 1096.9,
+    "chg_pct": -1.65,
+    "vol": 1313.0,
+    "pe": 17.72,
+    "mcap_cr": 1368.93
+  },
+  {
+    "name": "Jagran Prakashan",
+    "symbol": "JAGRANPRAKASHAN.NS",
+    "price": 62.78,
+    "chg_pct": -0.11,
+    "vol": 188877.0,
+    "pe": 7.39,
+    "mcap_cr": 1366.43
+  },
+  {
+    "name": "Onida Electronics",
+    "symbol": "ONIDAELECTRONICS.NS",
+    "price": 36.98,
+    "chg_pct": -1.44,
+    "vol": 218612.0,
+    "pe": -18.5,
+    "mcap_cr": 1366.01
+  },
+  {
+    "name": "NINtec Systems",
+    "symbol": "NINTECSYSTEMS.NS",
+    "price": 734.9,
+    "chg_pct": 1.89,
+    "vol": 1736.0,
+    "pe": 42.37,
+    "mcap_cr": 1365.15
+  },
+  {
+    "name": "Punjab Chemicals & Crop Protection",
+    "symbol": "PUNJABCHEMICALSCROPPROTECTION.NS",
+    "price": 1110.6,
+    "chg_pct": 0.95,
+    "vol": 5529.0,
+    "pe": 20.62,
+    "mcap_cr": 1361.84
+  },
+  {
+    "name": "GPT Healthcare",
+    "symbol": "GPTHEALTHCARE.NS",
+    "price": 165.03,
+    "chg_pct": 0.2,
+    "vol": 121651.0,
+    "pe": 25.82,
+    "mcap_cr": 1354.15
+  },
+  {
+    "name": "Sai Silks (Kalamandir)",
+    "symbol": "SAISILKSKALAMANDIR.NS",
+    "price": 88.18,
+    "chg_pct": -0.69,
+    "vol": 386392.0,
+    "pe": 67.87,
+    "mcap_cr": 1352.38
+  },
+  {
+    "name": "Asian Hotels (North)",
+    "symbol": "ASIANHOTELSNORTH.NS",
+    "price": 316.0,
+    "chg_pct": 3.05,
+    "vol": 119244.0,
+    "pe": -12.79,
+    "mcap_cr": 1347.21
+  },
+  {
+    "name": "Capital Small Finance Bank",
+    "symbol": "CAPITALSMALLFINANCEBANK.NS",
+    "price": 295.85,
+    "chg_pct": -0.17,
+    "vol": 27025.0,
+    "pe": 8.99,
+    "mcap_cr": 1344.09
+  },
+  {
+    "name": "Pashupati Cotspin",
+    "symbol": "PASHUPATICOTSPIN.NS",
+    "price": 85.07,
+    "chg_pct": 0.52,
+    "vol": 793990.0,
+    "pe": 128.53,
+    "mcap_cr": 1342.74
+  },
+  {
+    "name": "NIIT",
+    "symbol": "NIIT.NS",
+    "price": 98.09,
+    "chg_pct": -0.52,
+    "vol": 304795.0,
+    "pe": 145.26,
+    "mcap_cr": 1340.44
+  },
+  {
+    "name": "Rupa & Company",
+    "symbol": "RUPACOMPANY.NS",
+    "price": 167.62,
+    "chg_pct": 3.68,
+    "vol": 253848.0,
+    "pe": 17.72,
+    "mcap_cr": 1332.99
+  },
+  {
+    "name": "Saraswati Commercial",
+    "symbol": "SARASWATICOMMERCIAL.NS",
+    "price": 12132.0,
+    "chg_pct": 1.68,
+    "vol": 0.0,
+    "pe": 14.48,
+    "mcap_cr": 1329.58
+  },
+  {
+    "name": "Meghmani Organics",
+    "symbol": "MEGHMANIORGANICS.NS",
+    "price": 52.28,
+    "chg_pct": -2.08,
+    "vol": 1345922.0,
+    "pe": 21.06,
+    "mcap_cr": 1329.55
+  },
+  {
+    "name": "Fino Payments Bank",
+    "symbol": "FINOPAYMENTSBANK.NS",
+    "price": 159.68,
+    "chg_pct": -1.11,
+    "vol": 248911.0,
+    "pe": 25.63,
+    "mcap_cr": 1328.83
+  },
+  {
+    "name": "Century Enka",
+    "symbol": "CENTURYENKA.NS",
+    "price": 602.7,
+    "chg_pct": -1.67,
+    "vol": 68935.0,
+    "pe": 9.11,
+    "mcap_cr": 1316.93
+  },
+  {
+    "name": "Indo Borax & Chemicals",
+    "symbol": "INDOBORAXCHEMICALS.NS",
+    "price": 410.25,
+    "chg_pct": -0.49,
+    "vol": 91647.0,
+    "pe": 26.3,
+    "mcap_cr": 1316.49
+  },
+  {
+    "name": "Divine Power Energy",
+    "symbol": "DIVINEPOWERENERGY.NS",
+    "price": 526.8,
+    "chg_pct": -2.89,
+    "vol": 42500.0,
+    "pe": 50.7,
+    "mcap_cr": 1315.16
+  },
+  {
+    "name": "Faze Three",
+    "symbol": "FAZETHREE.NS",
+    "price": 540.6,
+    "chg_pct": -1.88,
+    "vol": 6436.0,
+    "pe": 40.0,
+    "mcap_cr": 1314.69
+  },
+  {
+    "name": "Renaissance Jewellery",
+    "symbol": "RENAISSANCEJEWELLERY.NS",
+    "price": 122.48,
+    "chg_pct": -1.98,
+    "vol": 519850.0,
+    "pe": 14.82,
+    "mcap_cr": 1314.63
+  },
+  {
+    "name": "Godavari Biorefineries",
+    "symbol": "GODAVARIBIOREFINERIES.NS",
+    "price": 255.35,
+    "chg_pct": -4.51,
+    "vol": 280590.0,
+    "pe": 387.46,
+    "mcap_cr": 1306.78
+  },
+  {
+    "name": "Ice Make Refrigeration",
+    "symbol": "ICEMAKEREFRIGERATION.NS",
+    "price": 828.1,
+    "chg_pct": 1.25,
+    "vol": 15044.0,
+    "pe": 106.35,
+    "mcap_cr": 1306.72
+  },
+  {
+    "name": "Roto Pumps",
+    "symbol": "ROTOPUMPS.NS",
+    "price": 69.31,
+    "chg_pct": 5.0,
+    "vol": 699027.0,
+    "pe": 50.41,
+    "mcap_cr": 1306.12
+  },
+  {
+    "name": "Suraksha Diagnostic",
+    "symbol": "SURAKSHADIAGNOSTIC.NS",
+    "price": 250.75,
+    "chg_pct": -0.61,
+    "vol": 32676.0,
+    "pe": 41.67,
+    "mcap_cr": 1305.93
+  },
+  {
+    "name": "Den Networks",
+    "symbol": "DENNETWORKS.NS",
+    "price": 27.36,
+    "chg_pct": -0.29,
+    "vol": 230105.0,
+    "pe": 8.93,
+    "mcap_cr": 1305.68
+  },
+  {
+    "name": "Asian Granito",
+    "symbol": "ASIANGRANITO.NS",
+    "price": 55.98,
+    "chg_pct": 4.85,
+    "vol": 5759159.0,
+    "pe": 84.73,
+    "mcap_cr": 1298.24
+  },
+  {
+    "name": "TCC Concept",
+    "symbol": "TCCCONCEPT.NS",
+    "price": 273.0,
+    "chg_pct": -4.45,
+    "vol": 53607.0,
+    "pe": 19.97,
+    "mcap_cr": 1297.52
+  },
+  {
+    "name": "Excel Industries",
+    "symbol": "EXCELINDUSTRIES.NS",
+    "price": 1029.55,
+    "chg_pct": -1.16,
+    "vol": 2795.0,
+    "pe": 17.17,
+    "mcap_cr": 1294.22
+  },
+  {
+    "name": "Gulshan Polyols",
+    "symbol": "GULSHANPOLYOLS.NS",
+    "price": 207.21,
+    "chg_pct": -0.81,
+    "vol": 1141312.0,
+    "pe": 30.52,
+    "mcap_cr": 1292.38
+  },
+  {
+    "name": "Dhanlaxmi Bank",
+    "symbol": "DHANLAXMIBANK.NS",
+    "price": 32.74,
+    "chg_pct": 0.12,
+    "vol": 950556.0,
+    "pe": 11.2,
+    "mcap_cr": 1292.24
+  },
+  {
+    "name": "Kross",
+    "symbol": "KROSS.NS",
+    "price": 200.09,
+    "chg_pct": -2.37,
+    "vol": 206663.0,
+    "pe": 22.89,
+    "mcap_cr": 1290.77
+  },
+  {
+    "name": "Menon Bearings",
+    "symbol": "MENONBEARINGS.NS",
+    "price": 229.82,
+    "chg_pct": -1.31,
+    "vol": 25649.0,
+    "pe": 29.69,
+    "mcap_cr": 1287.91
+  },
+  {
+    "name": "MVK Agro Food Product",
+    "symbol": "MVKAGROFOODPRODUCT.NS",
+    "price": 254.8,
+    "chg_pct": -5.0,
+    "vol": 3900.0,
+    "pe": 29.06,
+    "mcap_cr": 1286.84
+  },
+  {
+    "name": "Electrotherm",
+    "symbol": "ELECTROTHERM.NS",
+    "price": 1007.7,
+    "chg_pct": -0.01,
+    "vol": 14919.0,
+    "pe": -82.23,
+    "mcap_cr": 1284.09
+  },
+  {
+    "name": "Oriental Aromatics",
+    "symbol": "ORIENTALAROMATICS.NS",
+    "price": 380.95,
+    "chg_pct": 1.28,
+    "vol": 8141.0,
+    "pe": 237.63,
+    "mcap_cr": 1282.03
+  },
+  {
+    "name": "TaaL Tech",
+    "symbol": "TAALTECH.NS",
+    "price": 4110.2,
+    "chg_pct": 2.79,
+    "vol": 32272.0,
+    "pe": 21.97,
+    "mcap_cr": 1280.88
+  },
+  {
+    "name": "Gretex Corporate Services",
+    "symbol": "GRETEXCORPORATESERVICES.NS",
+    "price": 529.65,
+    "chg_pct": 1.26,
+    "vol": 882382.0,
+    "pe": 31.91,
+    "mcap_cr": 1279.6
+  },
+  {
+    "name": "Mangalam Worldwide",
+    "symbol": "MANGALAMWORLDWIDE.NS",
+    "price": 43.04,
+    "chg_pct": 0.44,
+    "vol": 3547315.0,
+    "pe": 24.48,
+    "mcap_cr": 1278.32
+  },
+  {
+    "name": "Rajputana Stainless",
+    "symbol": "RAJPUTANASTAINLESS.NS",
+    "price": 152.85,
+    "chg_pct": 1.6,
+    "vol": 556922.0,
+    "pe": 25.25,
+    "mcap_cr": 1277.33
+  },
+  {
+    "name": "Expleo Solutions",
+    "symbol": "EXPLEOSOLUTIONS.NS",
+    "price": 821.05,
+    "chg_pct": 1.15,
+    "vol": 30113.0,
+    "pe": 10.16,
+    "mcap_cr": 1274.25
+  },
+  {
+    "name": "RIR Power Electronics",
+    "symbol": "RIRPOWERELECTRONICS.NS",
+    "price": 160.05,
+    "chg_pct": 0.28,
+    "vol": 48782.0,
+    "pe": 159.6,
+    "mcap_cr": 1273.56
+  },
+  {
+    "name": "Sumeet Industries",
+    "symbol": "SUMEETINDUSTRIES.NS",
+    "price": 18.18,
+    "chg_pct": -4.97,
+    "vol": 72804.0,
+    "pe": 49.21,
+    "mcap_cr": 1263.06
+  },
+  {
+    "name": "B L Kashyap & Sons",
+    "symbol": "BLKASHYAPSONS.NS",
+    "price": 55.97,
+    "chg_pct": 4.52,
+    "vol": 1233121.0,
+    "pe": 763.86,
+    "mcap_cr": 1261.79
+  },
+  {
+    "name": "SEPC",
+    "symbol": "SEPC.NS",
+    "price": 6.54,
+    "chg_pct": 3.48,
+    "vol": 37031441.0,
+    "pe": 22.57,
+    "mcap_cr": 1255.92
+  },
+  {
+    "name": "Everest Kanto Cylinder",
+    "symbol": "EVERESTKANTOCYLINDER.NS",
+    "price": 111.65,
+    "chg_pct": 1.94,
+    "vol": 248693.0,
+    "pe": 8.37,
+    "mcap_cr": 1252.8
+  },
+  {
+    "name": "SKM Egg Products Export",
+    "symbol": "SKMEGGPRODUCTSEXPORT.NS",
+    "price": 237.19,
+    "chg_pct": 2.8,
+    "vol": 820167.0,
+    "pe": 10.89,
+    "mcap_cr": 1249.04
+  },
+  {
+    "name": "Platinum Industries",
+    "symbol": "PLATINUMINDUSTRIES.NS",
+    "price": 226.14,
+    "chg_pct": -0.58,
+    "vol": 24615.0,
+    "pe": 24.32,
+    "mcap_cr": 1242.07
+  },
+  {
+    "name": "Syncom Formulations",
+    "symbol": "SYNCOMFORMULATIONS.NS",
+    "price": 13.18,
+    "chg_pct": -1.13,
+    "vol": 1892178.0,
+    "pe": 16.48,
+    "mcap_cr": 1238.92
+  },
+  {
+    "name": "Unihealth Hospitals",
+    "symbol": "UNIHEALTHHOSPITALS.NS",
+    "price": 777.5,
+    "chg_pct": -0.24,
+    "vol": 10000.0,
+    "pe": 27.1,
+    "mcap_cr": 1236.22
+  },
+  {
+    "name": "BOROSCI",
+    "symbol": "BOROSCI.NS",
+    "price": 138.92,
+    "chg_pct": -1.29,
+    "vol": 89299.0,
+    "pe": 28.91,
+    "mcap_cr": 1235.65
+  },
+  {
+    "name": "Q-Line Biotech",
+    "symbol": "QLINEBIOTECH.NS",
+    "price": 529.4,
+    "chg_pct": -2.31,
+    "vol": 42800.0,
+    "pe": 22.68,
+    "mcap_cr": 1234.99
+  },
+  {
+    "name": "Accent Microcell",
+    "symbol": "ACCENTMICROCELL.NS",
+    "price": 514.45,
+    "chg_pct": 0.58,
+    "vol": 15500.0,
+    "pe": 27.98,
+    "mcap_cr": 1234.12
+  },
+  {
+    "name": "Alldigi Tech",
+    "symbol": "ALLDIGITECH.NS",
+    "price": 808.8,
+    "chg_pct": -0.34,
+    "vol": 6526.0,
+    "pe": 14.44,
+    "mcap_cr": 1232.48
+  },
+  {
+    "name": "Hariom Pipe Industries",
+    "symbol": "HARIOMPIPEINDUSTRIES.NS",
+    "price": 396.7,
+    "chg_pct": -2.18,
+    "vol": 86156.0,
+    "pe": 16.56,
+    "mcap_cr": 1228.47
+  },
+  {
+    "name": "Utssav CZ Gold Jewels",
+    "symbol": "UTSSAVCZGOLDJEWELS.NS",
+    "price": 508.0,
+    "chg_pct": -0.39,
+    "vol": 3600.0,
+    "pe": 20.85,
+    "mcap_cr": 1226.72
+  },
+  {
+    "name": "Vivid Electromech",
+    "symbol": "VIVIDELECTROMECH.NS",
+    "price": 1379.05,
+    "chg_pct": 5.0,
+    "vol": 19680.0,
+    "pe": 0.0,
+    "mcap_cr": 1225.67
+  },
+  {
+    "name": "Gyftr",
+    "symbol": "GYFTR.NS",
+    "price": 159.4,
+    "chg_pct": -1.18,
+    "vol": 42413.0,
+    "pe": 57.01,
+    "mcap_cr": 1224.32
+  },
+  {
+    "name": "Gujarat Natural Resources",
+    "symbol": "GUJARATNATURALRESOURCES.NS",
+    "price": 95.25,
+    "chg_pct": 1.25,
+    "vol": 65685.0,
+    "pe": 146.69,
+    "mcap_cr": 1223.04
+  },
+  {
+    "name": "Bhagyanagar",
+    "symbol": "BHAGYANAGAR.NS",
+    "price": 382.05,
+    "chg_pct": -0.44,
+    "vol": 61428.0,
+    "pe": 19.37,
+    "mcap_cr": 1222.37
+  },
+  {
+    "name": "Ruby Mills",
+    "symbol": "RUBYMILLS.NS",
+    "price": 364.9,
+    "chg_pct": 4.54,
+    "vol": 17187.0,
+    "pe": 26.88,
+    "mcap_cr": 1220.23
+  },
+  {
+    "name": "Butterfly Gandhimathi Appliances",
+    "symbol": "BUTTERFLYGANDHIMATHIAPPLIANCES.NS",
+    "price": 681.65,
+    "chg_pct": 2.1,
+    "vol": 49840.0,
+    "pe": 24.83,
+    "mcap_cr": 1218.76
+  },
+  {
+    "name": "Lincoln Pharmaceuticals",
+    "symbol": "LINCOLNPHARMACEUTICALS.NS",
+    "price": 606.2,
+    "chg_pct": -0.76,
+    "vol": 31762.0,
+    "pe": 13.89,
+    "mcap_cr": 1214.2
+  },
+  {
+    "name": "SRM Contractors",
+    "symbol": "SRM.NS",
+    "price": 529.05,
+    "chg_pct": 3.62,
+    "vol": 282712.0,
+    "pe": 10.59,
+    "mcap_cr": 1213.86
+  },
+  {
+    "name": "Alicon Castalloy",
+    "symbol": "ALICONCASTALLOY.NS",
+    "price": 737.9,
+    "chg_pct": 2.76,
+    "vol": 117208.0,
+    "pe": 34.44,
+    "mcap_cr": 1211.03
+  },
+  {
+    "name": "Antony Waste Handling Cell",
+    "symbol": "ANTONYWASTEHANDLINGCELL.NS",
+    "price": 426.2,
+    "chg_pct": -0.29,
+    "vol": 76171.0,
+    "pe": 13.2,
+    "mcap_cr": 1209.65
+  },
+  {
+    "name": "Avadh Sugar & Energy",
+    "symbol": "AVADHSUGARENERGY.NS",
+    "price": 602.9,
+    "chg_pct": -1.04,
+    "vol": 100930.0,
+    "pe": 18.45,
+    "mcap_cr": 1206.91
+  },
+  {
+    "name": "Andhra Paper",
+    "symbol": "ANDHRAPAPER.NS",
+    "price": 60.68,
+    "chg_pct": 0.1,
+    "vol": 91350.0,
+    "pe": 43.79,
+    "mcap_cr": 1206.62
+  },
+  {
+    "name": "STL Networks",
+    "symbol": "STLNETWORKS.NS",
+    "price": 24.71,
+    "chg_pct": 2.36,
+    "vol": 704366.0,
+    "pe": -11.96,
+    "mcap_cr": 1206.04
+  },
+  {
+    "name": "Manaksia Coated Metals & Ind",
+    "symbol": "MANAKSIACOATEDMETALSIND.NS",
+    "price": 113.87,
+    "chg_pct": -3.43,
+    "vol": 438535.0,
+    "pe": 30.93,
+    "mcap_cr": 1205.13
+  },
+  {
+    "name": "IRM Energy",
+    "symbol": "IRMENERGY.NS",
+    "price": 293.0,
+    "chg_pct": 5.76,
+    "vol": 621106.0,
+    "pe": 21.38,
+    "mcap_cr": 1203.05
+  },
+  {
+    "name": "Raj Rayon Industries",
+    "symbol": "RAJRAYONINDUSTRIES.NS",
+    "price": 21.63,
+    "chg_pct": -0.83,
+    "vol": 14423.0,
+    "pe": 35.38,
+    "mcap_cr": 1202.81
+  },
+  {
+    "name": "Laxmi Dental",
+    "symbol": "LAXMIDENTAL.NS",
+    "price": 218.58,
+    "chg_pct": -0.46,
+    "vol": 53415.0,
+    "pe": 41.65,
+    "mcap_cr": 1201.36
+  },
+  {
+    "name": "Centrum Capital",
+    "symbol": "CENTRUMCAPITAL.NS",
+    "price": 24.65,
+    "chg_pct": 2.41,
+    "vol": 415718.0,
+    "pe": -4.19,
+    "mcap_cr": 1200.03
+  },
+  {
+    "name": "Orient Technologies",
+    "symbol": "ORIENTTECHNOLOGIES.NS",
+    "price": 259.6,
+    "chg_pct": -0.42,
+    "vol": 179170.0,
+    "pe": 260.2,
+    "mcap_cr": 1189.12
+  },
+  {
+    "name": "Dolat Algotech",
+    "symbol": "DOLATALGOTECH.NS",
+    "price": 67.34,
+    "chg_pct": -0.46,
+    "vol": 117574.0,
+    "pe": 9.29,
+    "mcap_cr": 1185.18
+  },
+  {
+    "name": "Tembo Global Industries",
+    "symbol": "TEMBOGLOBALINDUSTRIES.NS",
+    "price": 63.8,
+    "chg_pct": -3.19,
+    "vol": 7180582.0,
+    "pe": 12.43,
+    "mcap_cr": 1183.18
+  },
+  {
+    "name": "Andhra Sugars",
+    "symbol": "ANDHRASUGARS.NS",
+    "price": 87.12,
+    "chg_pct": 0.44,
+    "vol": 127361.0,
+    "pe": 13.51,
+    "mcap_cr": 1180.78
+  },
+  {
+    "name": "Safe Enterprises Retail Fixtures",
+    "symbol": "SAFEENTERPRISESRETAILFIXTURES.NS",
+    "price": 251.8,
+    "chg_pct": 0.82,
+    "vol": 10500.0,
+    "pe": 18.23,
+    "mcap_cr": 1173.5
+  },
+  {
+    "name": "Apex Frozen Foods",
+    "symbol": "APEXFROZENFOODS.NS",
+    "price": 375.15,
+    "chg_pct": -0.69,
+    "vol": 49137.0,
+    "pe": 30.32,
+    "mcap_cr": 1172.34
+  },
+  {
+    "name": "Orient Green Power",
+    "symbol": "ORIENTGREENPOWER.NS",
+    "price": 9.93,
+    "chg_pct": -0.7,
+    "vol": 1841622.0,
+    "pe": 17.54,
+    "mcap_cr": 1164.81
+  },
+  {
+    "name": "Birlanu",
+    "symbol": "BIRLANU.NS",
+    "price": 1538.7,
+    "chg_pct": 10.17,
+    "vol": 473688.0,
+    "pe": -8.77,
+    "mcap_cr": 1160.32
+  },
+  {
+    "name": "Arihant Superstructures",
+    "symbol": "ARIHANTSUPERSTRUCTURES.NS",
+    "price": 267.3,
+    "chg_pct": 2.71,
+    "vol": 25583.0,
+    "pe": 24.28,
+    "mcap_cr": 1156.07
+  },
+  {
+    "name": "Reliance Industrial Infrastructure",
+    "symbol": "RELIANCEINDUSTRIAL.NS",
+    "price": 761.2,
+    "chg_pct": 1.47,
+    "vol": 59892.0,
+    "pe": 93.36,
+    "mcap_cr": 1149.41
+  },
+  {
+    "name": "GHCL Textiles",
+    "symbol": "GHCLTEXTILES.NS",
+    "price": 120.0,
+    "chg_pct": 4.38,
+    "vol": 1855411.0,
+    "pe": 11.42,
+    "mcap_cr": 1147.03
+  },
+  {
+    "name": "Vardhman Holdings",
+    "symbol": "VARDHMANHOLDINGS.NS",
+    "price": 3579.0,
+    "chg_pct": 4.27,
+    "vol": 7889.0,
+    "pe": 5.07,
+    "mcap_cr": 1139.48
+  },
+  {
+    "name": "Ultramarine & Pigments",
+    "symbol": "ULTRAMARINEPIGMENTS.NS",
+    "price": 389.4,
+    "chg_pct": -0.73,
+    "vol": 56980.0,
+    "pe": 14.15,
+    "mcap_cr": 1137.05
+  },
+  {
+    "name": "Investment & Precision Casting",
+    "symbol": "INVESTMENTPRECISIONCASTING.NS",
+    "price": 1136.5,
+    "chg_pct": 0.59,
+    "vol": 2289.0,
+    "pe": 97.24,
+    "mcap_cr": 1136.5
+  },
+  {
+    "name": "Manali Petrochemicals",
+    "symbol": "MANALIPETROCHEMICALS.NS",
+    "price": 65.54,
+    "chg_pct": -0.18,
+    "vol": 220768.0,
+    "pe": 8.67,
+    "mcap_cr": 1127.28
+  },
+  {
+    "name": "Arihant Foundations & Housing",
+    "symbol": "ARIHANTFOUNDATIONSHOUSING.NS",
+    "price": 1130.4,
+    "chg_pct": -0.55,
+    "vol": 1815.0,
+    "pe": 19.33,
+    "mcap_cr": 1126.51
+  },
+  {
+    "name": "Arrow Greentech",
+    "symbol": "ARROWGREENTECH.NS",
+    "price": 746.1,
+    "chg_pct": 0.13,
+    "vol": 17337.0,
+    "pe": 23.99,
+    "mcap_cr": 1125.71
+  },
+  {
+    "name": "Nahar Spinning Mills",
+    "symbol": "NAHARSPINNINGMILLS.NS",
+    "price": 309.8,
+    "chg_pct": -5.82,
+    "vol": 342549.0,
+    "pe": 54.38,
+    "mcap_cr": 1117.3
+  },
+  {
+    "name": "AK Capital Services",
+    "symbol": "AKCAPITALSERVICES.NS",
+    "price": 1690.3,
+    "chg_pct": -3.36,
+    "vol": 1295.0,
+    "pe": 10.19,
+    "mcap_cr": 1115.6
+  },
+  {
+    "name": "Jindal Poly Inv. & Fin.",
+    "symbol": "JINDALPOLYINVFIN.NS",
+    "price": 1060.5,
+    "chg_pct": 1.57,
+    "vol": 52573.0,
+    "pe": 1.28,
+    "mcap_cr": 1114.79
+  },
+  {
+    "name": "Bajaj HealthCare",
+    "symbol": "BAJAJHEALTHCARE.NS",
+    "price": 329.2,
+    "chg_pct": -1.13,
+    "vol": 97013.0,
+    "pe": 63.55,
+    "mcap_cr": 1108.17
+  },
+  {
+    "name": "DAM Capital Advisors",
+    "symbol": "DAMCAPITALADVISORS.NS",
+    "price": 154.44,
+    "chg_pct": 0.67,
+    "vol": 148696.0,
+    "pe": 14.9,
+    "mcap_cr": 1091.67
+  },
+  {
+    "name": "Yuken",
+    "symbol": "YUKEN.NS",
+    "price": 803.4,
+    "chg_pct": 7.21,
+    "vol": 26596.0,
+    "pe": 71.45,
+    "mcap_cr": 1091.34
+  },
+  {
+    "name": "Jindal Photo",
+    "symbol": "JINDALPHOTO.NS",
+    "price": 1063.6,
+    "chg_pct": -0.47,
+    "vol": 1077.0,
+    "pe": -47.97,
+    "mcap_cr": 1091.08
+  },
+  {
+    "name": "Avt Natural Products",
+    "symbol": "AVTNATURALPRODUCTS.NS",
+    "price": 71.59,
+    "chg_pct": 1.1,
+    "vol": 54031.0,
+    "pe": 16.66,
+    "mcap_cr": 1090.2
+  },
+  {
+    "name": "Salzer Electronics",
+    "symbol": "SALZERELECTRONICS.NS",
+    "price": 616.0,
+    "chg_pct": 1.52,
+    "vol": 51182.0,
+    "pe": 19.95,
+    "mcap_cr": 1089.26
+  },
+  {
+    "name": "GRP",
+    "symbol": "GRP.NS",
+    "price": 2042.2,
+    "chg_pct": 3.28,
+    "vol": 5989.0,
+    "pe": 184.47,
+    "mcap_cr": 1089.17
+  },
+  {
+    "name": "Tamil Nadu Newsprint & Papers",
+    "symbol": "TAMILNADUNEWSPRINTPAPERS.NS",
+    "price": 157.15,
+    "chg_pct": 2.38,
+    "vol": 198280.0,
+    "pe": 4.29,
+    "mcap_cr": 1087.64
+  },
+  {
+    "name": "Bhartiya International",
+    "symbol": "BHARTIYAINTERNATIONAL.NS",
+    "price": 809.9,
+    "chg_pct": 0.22,
+    "vol": 3594.0,
+    "pe": 79.68,
+    "mcap_cr": 1086.11
+  },
+  {
+    "name": "Gandhi Special Tubes",
+    "symbol": "GANDHISPECIALTUBES.NS",
+    "price": 893.15,
+    "chg_pct": -0.42,
+    "vol": 5768.0,
+    "pe": 15.85,
+    "mcap_cr": 1085.36
+  },
+  {
+    "name": "BCL Industries",
+    "symbol": "BCLINDUSTRIES.NS",
+    "price": 36.75,
+    "chg_pct": -0.27,
+    "vol": 511450.0,
+    "pe": 8.59,
+    "mcap_cr": 1084.73
+  },
+  {
+    "name": "Industrial & Prudential Investment",
+    "symbol": "INDUSTRIALPRUDENTIALINVESTMENT.NS",
+    "price": 6472.5,
+    "chg_pct": 1.99,
+    "vol": 62.0,
+    "pe": 16.83,
+    "mcap_cr": 1084.69
+  },
+  {
+    "name": "Nelcast",
+    "symbol": "NELCAST.NS",
+    "price": 124.6,
+    "chg_pct": -1.06,
+    "vol": 58388.0,
+    "pe": 26.6,
+    "mcap_cr": 1084.03
+  },
+  {
+    "name": "Unitech Group",
+    "symbol": "UNITECHGROUP.NS",
+    "price": 4.14,
+    "chg_pct": -0.24,
+    "vol": 3996457.0,
+    "pe": -0.36,
+    "mcap_cr": 1083.15
+  },
+  {
+    "name": "Madras Fertilizers",
+    "symbol": "MADRASFERTILIZERS.NS",
+    "price": 67.08,
+    "chg_pct": 0.33,
+    "vol": 26346.0,
+    "pe": 13.43,
+    "mcap_cr": 1080.67
+  },
+  {
+    "name": "Arisinfra Solutions",
+    "symbol": "ARISINFRASOLUTIONS.NS",
+    "price": 132.03,
+    "chg_pct": 1.4,
+    "vol": 2775519.0,
+    "pe": 17.65,
+    "mcap_cr": 1079.49
+  },
+  {
+    "name": "Crest Ventures",
+    "symbol": "CRESTVENTURES.NS",
+    "price": 378.9,
+    "chg_pct": -0.5,
+    "vol": 624.0,
+    "pe": 22.61,
+    "mcap_cr": 1077.96
+  },
+  {
+    "name": "Amines & Plasticizers",
+    "symbol": "AMINESPLASTICIZERS.NS",
+    "price": 195.43,
+    "chg_pct": -1.56,
+    "vol": 11501.0,
+    "pe": 30.02,
+    "mcap_cr": 1075.26
+  },
+  {
+    "name": "TAC Infosec",
+    "symbol": "TACINFOSEC.NS",
+    "price": 510.7,
+    "chg_pct": -2.04,
+    "vol": 40000.0,
+    "pe": 41.61,
+    "mcap_cr": 1073.81
+  },
+  {
+    "name": "Shree Digvijay Cement Company",
+    "symbol": "SHREEDIGVIJAYCEMENTCOMPANY.NS",
+    "price": 72.22,
+    "chg_pct": -0.01,
+    "vol": 66999.0,
+    "pe": 59.31,
+    "mcap_cr": 1067.91
+  },
+  {
+    "name": "Hi-Tech Gears",
+    "symbol": "HITECHGEARS.NS",
+    "price": 566.75,
+    "chg_pct": -0.39,
+    "vol": 3773.0,
+    "pe": 52.9,
+    "mcap_cr": 1066.26
+  },
+  {
+    "name": "Gujarat Kidney and Super Speciality",
+    "symbol": "GUJARATKIDNEYANDSUPERSPECIALITY.NS",
+    "price": 133.95,
+    "chg_pct": -0.46,
+    "vol": 1028884.0,
+    "pe": 63.31,
+    "mcap_cr": 1056.11
+  },
+  {
+    "name": "HMA Agro Industries",
+    "symbol": "HMAAGROINDUSTRIES.NS",
+    "price": 20.92,
+    "chg_pct": 1.21,
+    "vol": 735329.0,
+    "pe": 6.3,
+    "mcap_cr": 1047.61
+  },
+  {
+    "name": "Mamata Machinery",
+    "symbol": "MAMATAMACHINERY.NS",
+    "price": 425.1,
+    "chg_pct": -0.01,
+    "vol": 66698.0,
+    "pe": 69.31,
+    "mcap_cr": 1046.08
+  },
+  {
+    "name": "Ambika Cotton Mill",
+    "symbol": "AMBIKACOTTONMILL.NS",
+    "price": 1826.0,
+    "chg_pct": 1.31,
+    "vol": 41789.0,
+    "pe": 14.42,
+    "mcap_cr": 1045.39
+  },
+  {
+    "name": "Eimco Elecon",
+    "symbol": "EIMCOELECON.NS",
+    "price": 1811.7,
+    "chg_pct": -0.14,
+    "vol": 8782.0,
+    "pe": 24.27,
+    "mcap_cr": 1045.06
+  },
+  {
+    "name": "Balaji Telefilms",
+    "symbol": "BALAJITELEFILMS.NS",
+    "price": 85.54,
+    "chg_pct": 1.04,
+    "vol": 68265.0,
+    "pe": -21.0,
+    "mcap_cr": 1042.75
+  },
+  {
+    "name": "STEL Holdings",
+    "symbol": "STELHOLDINGS.NS",
+    "price": 564.1,
+    "chg_pct": 0.9,
+    "vol": 2419.0,
+    "pe": 51.71,
+    "mcap_cr": 1041.07
+  },
+  {
+    "name": "Themis Medicare",
+    "symbol": "THEMISMEDICARE.NS",
+    "price": 112.78,
+    "chg_pct": -2.83,
+    "vol": 36207.0,
+    "pe": 963.33,
+    "mcap_cr": 1038.71
+  },
+  {
+    "name": "Munjal Auto Industries",
+    "symbol": "MUNJALAUTOINDUSTRIES.NS",
+    "price": 103.66,
+    "chg_pct": -0.71,
+    "vol": 143099.0,
+    "pe": 22.53,
+    "mcap_cr": 1036.6
+  },
+  {
+    "name": "Emkay Tools",
+    "symbol": "EMKAYTOOLS.NS",
+    "price": 970.0,
+    "chg_pct": 0.0,
+    "vol": 0.0,
+    "pe": 0.0,
+    "mcap_cr": 1035.12
+  },
+  {
+    "name": "3B BlackBio DX",
+    "symbol": "3BBLACKBIODX.NS",
+    "price": 1205.9,
+    "chg_pct": 0.16,
+    "vol": 5430.0,
+    "pe": 17.28,
+    "mcap_cr": 1034.98
+  },
+  {
+    "name": "Monte Carlo Fashions",
+    "symbol": "MONTECARLOFASHIONS.NS",
+    "price": 498.95,
+    "chg_pct": -0.4,
+    "vol": 199687.0,
+    "pe": 9.92,
+    "mcap_cr": 1034.43
+  },
+  {
+    "name": "Salasar Techno Engineering",
+    "symbol": "SALASARTECHNOENGINEERING.NS",
+    "price": 5.89,
+    "chg_pct": -0.51,
+    "vol": 2308237.0,
+    "pe": 59.3,
+    "mcap_cr": 1029.54
+  },
+  {
+    "name": "Iris Clothings",
+    "symbol": "IRISCLOTHINGS.NS",
+    "price": 54.02,
+    "chg_pct": 1.01,
+    "vol": 320450.0,
+    "pe": 58.13,
+    "mcap_cr": 1028.17
+  },
+  {
+    "name": "Precot",
+    "symbol": "PRECOT.NS",
+    "price": 852.65,
+    "chg_pct": 3.12,
+    "vol": 14748.0,
+    "pe": 27.68,
+    "mcap_cr": 1023.18
+  },
+  {
+    "name": "Abans Financial Services",
+    "symbol": "ABANSFINANCIALSERVICES.NS",
+    "price": 201.25,
+    "chg_pct": 0.02,
+    "vol": 3729.0,
+    "pe": 9.72,
+    "mcap_cr": 1022.21
+  },
+  {
+    "name": "Sacheerome",
+    "symbol": "SACHEEROME.NS",
+    "price": 455.7,
+    "chg_pct": 9.79,
+    "vol": 39600.0,
+    "pe": 0.0,
+    "mcap_cr": 1019.53
+  },
+  {
+    "name": "Suyog Telematics",
+    "symbol": "SUYOGTELEMATICS.NS",
+    "price": 862.55,
+    "chg_pct": 2.75,
+    "vol": 19656.0,
+    "pe": 15.55,
+    "mcap_cr": 1010.66
+  },
+  {
+    "name": "Jaro Inst of Tech Mgmt & Research",
+    "symbol": "JAROINSTOFTECHMGMTRESEARCH.NS",
+    "price": 453.65,
+    "chg_pct": -0.04,
+    "vol": 66127.0,
+    "pe": 25.53,
+    "mcap_cr": 1010.3
+  },
+  {
+    "name": "SWELECT Energy Systems",
+    "symbol": "SWELECTENERGYSYSTEMS.NS",
+    "price": 663.3,
+    "chg_pct": 4.94,
+    "vol": 51698.0,
+    "pe": 16.63,
+    "mcap_cr": 1005.48
+  },
+  {
+    "name": "RSWM",
+    "symbol": "RSWM.NS",
+    "price": 213.39,
+    "chg_pct": -5.0,
+    "vol": 118862.0,
+    "pe": 20.25,
+    "mcap_cr": 1005.1
+  },
+  {
+    "name": "Himatsingka Seide",
+    "symbol": "HIMATSINGKASEIDE.NS",
+    "price": 79.53,
+    "chg_pct": -0.45,
+    "vol": 346574.0,
+    "pe": 16.19,
+    "mcap_cr": 1000.03
+  },
+  {
+    "name": "Sudarshan Colorants",
+    "symbol": "SUDARSHANCOLORANTS.NS",
+    "price": 428.6,
+    "chg_pct": 12.38,
+    "vol": 249219.0,
+    "pe": 19.81,
+    "mcap_cr": 989.29
+  },
+  {
+    "name": "Laxmi Goldrona House",
+    "symbol": "LAXMIGOLDRONAHOUSE.NS",
+    "price": 197.32,
+    "chg_pct": -2.31,
+    "vol": 20437.0,
+    "pe": 87.06,
+    "mcap_cr": 988.43
+  },
+  {
+    "name": "Kamdhenu",
+    "symbol": "KAMDHENU.NS",
+    "price": 35.05,
+    "chg_pct": 1.27,
+    "vol": 295702.0,
+    "pe": 27.15,
+    "mcap_cr": 988.0
+  },
+  {
+    "name": "Solex Energy",
+    "symbol": "SOLEXENERGY.NS",
+    "price": 914.5,
+    "chg_pct": -1.0,
+    "vol": 18074.0,
+    "pe": 10.16,
+    "mcap_cr": 987.89
+  },
+  {
+    "name": "Wealth First Portfolio Managers",
+    "symbol": "WEALTHFIRSTPORTFOLIOMANAGERS.NS",
+    "price": 925.95,
+    "chg_pct": -1.19,
+    "vol": 1751.0,
+    "pe": 25.85,
+    "mcap_cr": 986.6
+  },
+  {
+    "name": "Sigachi Industries",
+    "symbol": "SIGACHIINDUSTRIES.NS",
+    "price": 25.8,
+    "chg_pct": 0.55,
+    "vol": 393212.0,
+    "pe": -11.86,
+    "mcap_cr": 985.86
+  },
+  {
+    "name": "Master Trust",
+    "symbol": "MASTERTRUST.NS",
+    "price": 80.14,
+    "chg_pct": -2.16,
+    "vol": 215306.0,
+    "pe": 7.56,
+    "mcap_cr": 985.85
+  },
+  {
+    "name": "Kirloskar Electric Co",
+    "symbol": "KIRLOSKARELECTRICCO.NS",
+    "price": 148.39,
+    "chg_pct": -1.21,
+    "vol": 905006.0,
+    "pe": 119.25,
+    "mcap_cr": 985.52
+  },
+  {
+    "name": "Health X Platform",
+    "symbol": "HEALTHXPLATFORM.NS",
+    "price": 308.9,
+    "chg_pct": 0.88,
+    "vol": 12752.0,
+    "pe": -682.67,
+    "mcap_cr": 982.63
+  },
+  {
+    "name": "Suraj Estate Developers",
+    "symbol": "SURAJESTATEDEVELOPERS.NS",
+    "price": 204.06,
+    "chg_pct": -0.63,
+    "vol": 70493.0,
+    "pe": 10.84,
+    "mcap_cr": 974.86
+  },
+  {
+    "name": "Gaudium IVF & Women Health",
+    "symbol": "GAUDIUMIVFWOMENHEALTH.NS",
+    "price": 133.62,
+    "chg_pct": 2.0,
+    "vol": 125853.0,
+    "pe": 38.68,
+    "mcap_cr": 972.58
+  },
+  {
+    "name": "GKW",
+    "symbol": "GKW.NS",
+    "price": 1629.7,
+    "chg_pct": -1.04,
+    "vol": 75.0,
+    "pe": -184.0,
+    "mcap_cr": 972.36
+  },
+  {
+    "name": "Uttam Sugar Mills",
+    "symbol": "UTTAMSUGARMILLS.NS",
+    "price": 254.82,
+    "chg_pct": 1.75,
+    "vol": 137088.0,
+    "pe": 9.49,
+    "mcap_cr": 971.84
+  },
+  {
+    "name": "Consolidated Finvest & Holdings",
+    "symbol": "CONSOLIDATEDFINVESTHOLDINGS.NS",
+    "price": 300.3,
+    "chg_pct": -3.77,
+    "vol": 5602.0,
+    "pe": 1.58,
+    "mcap_cr": 970.76
+  },
+  {
+    "name": "Fairchem Organics",
+    "symbol": "FAIRCHEMORGANICS.NS",
+    "price": 765.25,
+    "chg_pct": -2.0,
+    "vol": 10809.0,
+    "pe": 67.69,
+    "mcap_cr": 963.9
+  },
+  {
+    "name": "Prime Securities",
+    "symbol": "PRIMESECURITIES.NS",
+    "price": 283.7,
+    "chg_pct": -2.63,
+    "vol": 7089.0,
+    "pe": 210.25,
+    "mcap_cr": 962.89
+  },
+  {
+    "name": "Dhampur Sugar Mills",
+    "symbol": "DHAMPURSUGARMILLS.NS",
+    "price": 149.41,
+    "chg_pct": 0.07,
+    "vol": 252333.0,
+    "pe": 13.63,
+    "mcap_cr": 960.8
+  },
+  {
+    "name": "Mafatlal Industries",
+    "symbol": "MAFATLALINDUSTRIES.NS",
+    "price": 133.05,
+    "chg_pct": -0.95,
+    "vol": 24656.0,
+    "pe": 10.88,
+    "mcap_cr": 960.14
+  },
+  {
+    "name": "Indo Amines",
+    "symbol": "INDOAMINES.NS",
+    "price": 132.11,
+    "chg_pct": 2.54,
+    "vol": 143387.0,
+    "pe": 11.79,
+    "mcap_cr": 958.95
+  },
+  {
+    "name": "Wanbury",
+    "symbol": "WANBURY.NS",
+    "price": 274.25,
+    "chg_pct": -1.63,
+    "vol": 478206.0,
+    "pe": 22.67,
+    "mcap_cr": 958.21
+  },
+  {
+    "name": "Excelsoft Technologies",
+    "symbol": "EXCELSOFTTECHNOLOGIES.NS",
+    "price": 83.09,
+    "chg_pct": -1.02,
+    "vol": 596088.0,
+    "pe": 22.26,
+    "mcap_cr": 956.23
+  },
+  {
+    "name": "Dhunseri Ventures",
+    "symbol": "DHUNSERIVENTURES.NS",
+    "price": 273.01,
+    "chg_pct": 3.41,
+    "vol": 30355.0,
+    "pe": 10.54,
+    "mcap_cr": 956.21
+  },
+  {
+    "name": "Gem Aromatics",
+    "symbol": "GEMAROMATICS.NS",
+    "price": 182.87,
+    "chg_pct": -0.95,
+    "vol": 44776.0,
+    "pe": 682.41,
+    "mcap_cr": 955.26
+  },
+  {
+    "name": "Remus Pharmaceuticals",
+    "symbol": "REMUSPHARMACEUTICALS.NS",
+    "price": 810.55,
+    "chg_pct": 5.4,
+    "vol": 20800.0,
+    "pe": 19.63,
+    "mcap_cr": 955.15
+  },
+  {
+    "name": "Unicommerce eSolutions",
+    "symbol": "UNICOMMERCEESOLUTIONS.NS",
+    "price": 84.95,
+    "chg_pct": -0.27,
+    "vol": 124710.0,
+    "pe": 46.84,
+    "mcap_cr": 954.66
+  },
+  {
+    "name": "Zuari Agro Chemicals",
+    "symbol": "ZUARIAGROCHEMICALS.NS",
+    "price": 226.69,
+    "chg_pct": -0.33,
+    "vol": 75641.0,
+    "pe": 0.98,
+    "mcap_cr": 953.41
+  },
+  {
+    "name": "Swaraj Suiting",
+    "symbol": "SWARAJSUITING.NS",
+    "price": 360.5,
+    "chg_pct": -1.27,
+    "vol": 136500.0,
+    "pe": 17.95,
+    "mcap_cr": 952.38
+  },
+  {
+    "name": "TVS Electronics",
+    "symbol": "TVSELECTRONICS.NS",
+    "price": 508.15,
+    "chg_pct": 0.85,
+    "vol": 227540.0,
+    "pe": 740.44,
+    "mcap_cr": 947.72
+  },
+  {
+    "name": "Prizor Viztech",
+    "symbol": "PRIZORVIZTECH.NS",
+    "price": 876.55,
+    "chg_pct": 0.46,
+    "vol": 8800.0,
+    "pe": 92.82,
+    "mcap_cr": 946.34
+  },
+  {
+    "name": "Asian Star",
+    "symbol": "ASIANSTAR.NS",
+    "price": 590.0,
+    "chg_pct": -0.02,
+    "vol": 63.0,
+    "pe": 23.33,
+    "mcap_cr": 944.4
+  },
+  {
+    "name": "Pudumjee Paper Products",
+    "symbol": "PUDUMJEEPAPERPRODUCTS.NS",
+    "price": 98.18,
+    "chg_pct": 2.57,
+    "vol": 244326.0,
+    "pe": 9.7,
+    "mcap_cr": 932.22
+  },
+  {
+    "name": "Synergy Green Industries",
+    "symbol": "SYNERGYGREENINDUSTRIES.NS",
+    "price": 597.1,
+    "chg_pct": -0.59,
+    "vol": 12068.0,
+    "pe": 200.22,
+    "mcap_cr": 928.07
+  },
+  {
+    "name": "Rajoo Engineers",
+    "symbol": "RAJOOENGINEERS.NS",
+    "price": 51.84,
+    "chg_pct": 1.47,
+    "vol": 133632.0,
+    "pe": 17.7,
+    "mcap_cr": 926.25
+  },
+  {
+    "name": "Matrimony.com",
+    "symbol": "MATRIMONYCOM.NS",
+    "price": 447.9,
+    "chg_pct": 4.76,
+    "vol": 103194.0,
+    "pe": 25.89,
+    "mcap_cr": 925.96
+  },
+  {
+    "name": "Kopran",
+    "symbol": "KOPRAN.NS",
+    "price": 190.66,
+    "chg_pct": -2.67,
+    "vol": 98071.0,
+    "pe": 36.74,
+    "mcap_cr": 920.65
+  },
+  {
+    "name": "Gayatri Projects",
+    "symbol": "GAYATRIPROJECTS.NS",
+    "price": 19.8,
+    "chg_pct": 4.21,
+    "vol": 300009.0,
+    "pe": 0.43,
+    "mcap_cr": 919.31
+  },
+  {
+    "name": "Borana Weaves",
+    "symbol": "BORANAWEAVES.NS",
+    "price": 344.6,
+    "chg_pct": 4.58,
+    "vol": 103923.0,
+    "pe": 13.61,
+    "mcap_cr": 918.2
+  },
+  {
+    "name": "Ester Industries",
+    "symbol": "ESTERINDUSTRIES.NS",
+    "price": 88.0,
+    "chg_pct": -0.23,
+    "vol": 28795.0,
+    "pe": -33.56,
+    "mcap_cr": 917.8
+  },
+  {
+    "name": "Western Carriers",
+    "symbol": "WESTERNCARRIERS.NS",
+    "price": 89.88,
+    "chg_pct": -0.86,
+    "vol": 40126.0,
+    "pe": 23.92,
+    "mcap_cr": 916.37
+  },
+  {
+    "name": "Tirupati Forge",
+    "symbol": "TIRUPATIFORGE.NS",
+    "price": 70.62,
+    "chg_pct": 0.17,
+    "vol": 208229.0,
+    "pe": 143.88,
+    "mcap_cr": 912.34
+  },
+  {
+    "name": "Bombay Super Hybrid Seeds",
+    "symbol": "BOMBAYSUPERHYBRIDSEEDS.NS",
+    "price": 86.67,
+    "chg_pct": -1.1,
+    "vol": 1676.0,
+    "pe": 35.2,
+    "mcap_cr": 909.49
+  },
+  {
+    "name": "Modison",
+    "symbol": "MODISON.NS",
+    "price": 279.95,
+    "chg_pct": -1.04,
+    "vol": 19965.0,
+    "pe": 12.67,
+    "mcap_cr": 908.44
+  },
+  {
+    "name": "Max India",
+    "symbol": "MAXINDIA.NS",
+    "price": 172.82,
+    "chg_pct": 0.93,
+    "vol": 42807.0,
+    "pe": -7.39,
+    "mcap_cr": 907.7
+  },
+  {
+    "name": "IFB Agro Industries",
+    "symbol": "IFBAGROINDUSTRIES.NS",
+    "price": 968.25,
+    "chg_pct": -1.03,
+    "vol": 3396.0,
+    "pe": 15.47,
+    "mcap_cr": 906.97
+  },
+  {
+    "name": "Hexa Tradex",
+    "symbol": "HEXATRADEX.NS",
+    "price": 164.01,
+    "chg_pct": 2.37,
+    "vol": 4318.0,
+    "pe": -102.94,
+    "mcap_cr": 906.07
+  },
+  {
+    "name": "Sterling Tools",
+    "symbol": "STERLINGTOOLS.NS",
+    "price": 249.0,
+    "chg_pct": -1.15,
+    "vol": 26143.0,
+    "pe": 35.38,
+    "mcap_cr": 904.98
+  },
+  {
+    "name": "Supreme Infrastructure",
+    "symbol": "SUPREMEINFRASTRUCTURE.NS",
+    "price": 92.75,
+    "chg_pct": -1.74,
+    "vol": 152905.0,
+    "pe": 0.16,
+    "mcap_cr": 904.34
+  },
+  {
+    "name": "Bhageria Industries",
+    "symbol": "BHAGERIAINDUSTRIES.NS",
+    "price": 207.07,
+    "chg_pct": -1.73,
+    "vol": 43484.0,
+    "pe": 13.58,
+    "mcap_cr": 903.74
+  },
+  {
+    "name": "Kokuyo Camlin",
+    "symbol": "KOKUYOCAMLIN.NS",
+    "price": 89.95,
+    "chg_pct": 1.89,
+    "vol": 216698.0,
+    "pe": 35.68,
+    "mcap_cr": 902.23
+  },
+  {
+    "name": "Bodal Chemicals",
+    "symbol": "BODALCHEMICALS.NS",
+    "price": 71.44,
+    "chg_pct": -4.99,
+    "vol": 604089.0,
+    "pe": 19.72,
+    "mcap_cr": 899.74
+  },
+  {
+    "name": "Control Print",
+    "symbol": "CONTROLPRINT.NS",
+    "price": 562.15,
+    "chg_pct": -1.55,
+    "vol": 12479.0,
+    "pe": 23.52,
+    "mcap_cr": 899.11
+  },
+  {
+    "name": "Sandesh",
+    "symbol": "SANDESH.NS",
+    "price": 1187.75,
+    "chg_pct": 20.0,
+    "vol": 15349.0,
+    "pe": 11.44,
+    "mcap_cr": 899.06
+  },
+  {
+    "name": "MIC Electronics",
+    "symbol": "MICELECTRONICS.NS",
+    "price": 37.3,
+    "chg_pct": 0.67,
+    "vol": 150880.0,
+    "pe": -74.24,
+    "mcap_cr": 898.97
+  },
+  {
+    "name": "Vilas Transcore",
+    "symbol": "VILASTRANSCORE.NS",
+    "price": 365.95,
+    "chg_pct": -1.67,
+    "vol": 13750.0,
+    "pe": 23.03,
+    "mcap_cr": 895.85
+  },
+  {
+    "name": "Dharmaj Crop Guard",
+    "symbol": "DHARMAJCROPGUARD.NS",
+    "price": 264.85,
+    "chg_pct": -2.0,
+    "vol": 329506.0,
+    "pe": 16.91,
+    "mcap_cr": 895.12
+  },
+  {
+    "name": "Denta Water and Infra Solutions",
+    "symbol": "DENTAWATERANDINFRASOLUTIONS.NS",
+    "price": 335.25,
+    "chg_pct": -4.34,
+    "vol": 386504.0,
+    "pe": 15.4,
+    "mcap_cr": 895.12
+  },
+  {
+    "name": "Sathlokhar Synergys E&C Global",
+    "symbol": "SATHLOKHARSYNERGYSECGLOBAL.NS",
+    "price": 344.5,
+    "chg_pct": -3.12,
+    "vol": 28400.0,
+    "pe": 9.0,
+    "mcap_cr": 894.96
+  },
+  {
+    "name": "Regaal Resources",
+    "symbol": "REGAALRESOURCES.NS",
+    "price": 86.88,
+    "chg_pct": 0.3,
+    "vol": 83291.0,
+    "pe": 16.1,
+    "mcap_cr": 892.46
+  },
+  {
+    "name": "Tamilnadu Petroproducts",
+    "symbol": "TAMILNADUPETROPRODUCTS.NS",
+    "price": 98.68,
+    "chg_pct": 0.77,
+    "vol": 204069.0,
+    "pe": 9.0,
+    "mcap_cr": 887.84
+  },
+  {
+    "name": "N R Agarwal Industries",
+    "symbol": "NRAGARWALINDUSTRIES.NS",
+    "price": 521.65,
+    "chg_pct": 6.95,
+    "vol": 178415.0,
+    "pe": 19.06,
+    "mcap_cr": 887.8
+  },
+  {
+    "name": "Pradeep Metals",
+    "symbol": "PRADEEPMETALS.NS",
+    "price": 513.6,
+    "chg_pct": -0.36,
+    "vol": 4960.0,
+    "pe": 28.97,
+    "mcap_cr": 886.99
+  },
+  {
+    "name": "Mac Charles",
+    "symbol": "MACCHARLES.NS",
+    "price": 675.9,
+    "chg_pct": 0.17,
+    "vol": 439.0,
+    "pe": -7.83,
+    "mcap_cr": 885.46
+  },
+  {
+    "name": "Sree Rayalaseema Hi-Strength Hypo",
+    "symbol": "SREERAYALASEEMAHISTRENGTHHYPO.NS",
+    "price": 512.65,
+    "chg_pct": 5.02,
+    "vol": 22054.0,
+    "pe": 9.36,
+    "mcap_cr": 879.95
+  },
+  {
+    "name": "Kothari Petrochemicals",
+    "symbol": "KOTHARIPETROCHEMICALS.NS",
+    "price": 149.53,
+    "chg_pct": 3.75,
+    "vol": 312232.0,
+    "pe": 11.7,
+    "mcap_cr": 879.93
+  },
+  {
+    "name": "Shri Ahimsa Naturals",
+    "symbol": "SHRIAHIMSANATURALS.NS",
+    "price": 375.0,
+    "chg_pct": -3.85,
+    "vol": 36000.0,
+    "pe": 31.4,
+    "mcap_cr": 878.66
+  },
+  {
+    "name": "Stanley Lifestyles",
+    "symbol": "STANLEYLIFESTYLES.NS",
+    "price": 153.62,
+    "chg_pct": -0.49,
+    "vol": 66701.0,
+    "pe": 67.57,
+    "mcap_cr": 877.56
+  },
+  {
+    "name": "Ritco Logistics",
+    "symbol": "RITCOLOGISTICS.NS",
+    "price": 306.05,
+    "chg_pct": -1.94,
+    "vol": 162063.0,
+    "pe": 27.93,
+    "mcap_cr": 876.0
+  },
+  {
+    "name": "Tejas Cargo",
+    "symbol": "TEJASCARGO.NS",
+    "price": 366.0,
+    "chg_pct": 4.84,
+    "vol": 4400.0,
+    "pe": 39.85,
+    "mcap_cr": 874.48
+  },
+  {
+    "name": "New Delhi Television (NDTV)",
+    "symbol": "NEWDELHITELEVISIONNDTV.NS",
+    "price": 77.38,
+    "chg_pct": 0.27,
+    "vol": 64051.0,
+    "pe": -2.59,
+    "mcap_cr": 873.04
+  },
+  {
+    "name": "Effwa Infra & Research",
+    "symbol": "EFFWAINFRARESEARCH.NS",
+    "price": 377.0,
+    "chg_pct": -0.46,
+    "vol": 6800.0,
+    "pe": 30.64,
+    "mcap_cr": 872.65
+  },
+  {
+    "name": "Krishival Foods",
+    "symbol": "KRISHIVALFOODS.NS",
+    "price": 391.2,
+    "chg_pct": 0.89,
+    "vol": 360.0,
+    "pe": 44.8,
+    "mcap_cr": 872.19
+  },
+  {
+    "name": "Likhitha Infrastructure",
+    "symbol": "LIKHITHAINFRASTRUCTURE.NS",
+    "price": 220.06,
+    "chg_pct": -0.34,
+    "vol": 22706.0,
+    "pe": 22.64,
+    "mcap_cr": 868.14
+  },
+  {
+    "name": "JITF Infralogistics",
+    "symbol": "JITFINFRALOGISTICS.NS",
+    "price": 336.8,
+    "chg_pct": -2.9,
+    "vol": 26621.0,
+    "pe": -90.45,
+    "mcap_cr": 865.7
+  },
+  {
+    "name": "Sahana System",
+    "symbol": "SAHANASYSTEM.NS",
+    "price": 816.15,
+    "chg_pct": 0.8,
+    "vol": 15900.0,
+    "pe": 11.48,
+    "mcap_cr": 865.49
+  },
+  {
+    "name": "Ganesh Benzoplast",
+    "symbol": "GANESHBENZOPLAST.NS",
+    "price": 120.02,
+    "chg_pct": -0.79,
+    "vol": 144168.0,
+    "pe": 11.84,
+    "mcap_cr": 864.02
+  },
+  {
+    "name": "Om Infra",
+    "symbol": "OMINFRA.NS",
+    "price": 89.67,
+    "chg_pct": 0.35,
+    "vol": 62719.0,
+    "pe": 42.09,
+    "mcap_cr": 863.56
+  },
+  {
+    "name": "PVP Ventures",
+    "symbol": "PVPVENTURES.NS",
+    "price": 33.14,
+    "chg_pct": 19.6,
+    "vol": 10496593.0,
+    "pe": -73.74,
+    "mcap_cr": 862.98
+  },
+  {
+    "name": "Shree Vasu Logistics",
+    "symbol": "SHREEVASULOGISTICS.NS",
+    "price": 749.1,
+    "chg_pct": -1.96,
+    "vol": 1546.0,
+    "pe": 151.91,
+    "mcap_cr": 860.99
+  },
+  {
+    "name": "Viceroy Hotels",
+    "symbol": "VICEROYHOTELS.NS",
+    "price": 127.03,
+    "chg_pct": 0.94,
+    "vol": 51741.0,
+    "pe": 37.14,
+    "mcap_cr": 858.46
+  },
+  {
+    "name": "Royal Orchid Hotels",
+    "symbol": "ROYALORCHIDHOTELS.NS",
+    "price": 312.5,
+    "chg_pct": -0.08,
+    "vol": 13576.0,
+    "pe": 25.86,
+    "mcap_cr": 857.04
+  },
+  {
+    "name": "Scoda Tubes",
+    "symbol": "SCODATUBES.NS",
+    "price": 142.99,
+    "chg_pct": -1.92,
+    "vol": 493081.0,
+    "pe": 22.65,
+    "mcap_cr": 856.64
+  },
+  {
+    "name": "Advit Jewels",
+    "symbol": "ADVITJEWELS.NS",
+    "price": 186.6,
+    "chg_pct": 1.14,
+    "vol": 128171.0,
+    "pe": 0.0,
+    "mcap_cr": 854.81
+  },
+  {
+    "name": "Sadhana Nitrochem",
+    "symbol": "SADHANANITROCHEM.NS",
+    "price": 2.88,
+    "chg_pct": 1.41,
+    "vol": 3697351.0,
+    "pe": -9.76,
+    "mcap_cr": 853.83
+  },
+  {
+    "name": "Fedders Holding",
+    "symbol": "FEDDERSHOLDING.NS",
+    "price": 42.34,
+    "chg_pct": 0.14,
+    "vol": 277079.0,
+    "pe": 9.31,
+    "mcap_cr": 852.8
+  },
+  {
+    "name": "Oricon Enterprises",
+    "symbol": "ORICONENTERPRISES.NS",
+    "price": 54.27,
+    "chg_pct": 1.01,
+    "vol": 11349.0,
+    "pe": 32.65,
+    "mcap_cr": 852.3
+  },
+  {
+    "name": "Prostarm Info Systems",
+    "symbol": "PROSTARMINFOSYSTEMS.NS",
+    "price": 144.13,
+    "chg_pct": 7.89,
+    "vol": 1394406.0,
+    "pe": 23.74,
+    "mcap_cr": 848.56
+  },
+  {
+    "name": "Commercial Syn Bags",
+    "symbol": "COMMERCIALSYNBAGS.NS",
+    "price": 209.58,
+    "chg_pct": -0.07,
+    "vol": 1181335.0,
+    "pe": 32.3,
+    "mcap_cr": 845.43
+  },
+  {
+    "name": "Quick Heal Technologies",
+    "symbol": "QUICKHEALTECHNOLOGIES.NS",
+    "price": 155.65,
+    "chg_pct": 0.61,
+    "vol": 33489.0,
+    "pe": -78.98,
+    "mcap_cr": 844.37
+  },
+  {
+    "name": "Capital India Finance",
+    "symbol": "CAPITALINDIAFINANCE.NS",
+    "price": 21.55,
+    "chg_pct": 1.51,
+    "vol": 350756.0,
+    "pe": 27.09,
+    "mcap_cr": 842.73
+  },
+  {
+    "name": "Arihant Capital Markets",
+    "symbol": "ARIHANTCAPITALMARKETS.NS",
+    "price": 76.79,
+    "chg_pct": -1.23,
+    "vol": 50052.0,
+    "pe": 21.12,
+    "mcap_cr": 841.72
+  },
+  {
+    "name": "Vinsys IT Services",
+    "symbol": "VINSYSITSERVICES.NS",
+    "price": 570.0,
+    "chg_pct": 0.84,
+    "vol": 2500.0,
+    "pe": 27.56,
+    "mcap_cr": 840.74
+  },
+  {
+    "name": "Mmp Industries",
+    "symbol": "MMPINDUSTRIES.NS",
+    "price": 330.25,
+    "chg_pct": 0.27,
+    "vol": 161583.0,
+    "pe": 26.97,
+    "mcap_cr": 838.92
+  },
+  {
+    "name": "Krystal Integrated Services",
+    "symbol": "KRYSTALINTEGRATEDSERVICES.NS",
+    "price": 600.05,
+    "chg_pct": -0.01,
+    "vol": 7347.0,
+    "pe": 12.83,
+    "mcap_cr": 838.39
+  },
+  {
+    "name": "Advance Agrolife",
+    "symbol": "ADVANCEAGROLIFE.NS",
+    "price": 129.78,
+    "chg_pct": -3.22,
+    "vol": 4647623.0,
+    "pe": 33.53,
+    "mcap_cr": 834.3
+  },
+  {
+    "name": "Freshara Agro Exports",
+    "symbol": "FRESHARAAGROEXPORTS.NS",
+    "price": 353.45,
+    "chg_pct": -3.49,
+    "vol": 76200.0,
+    "pe": 22.95,
+    "mcap_cr": 830.58
+  },
+  {
+    "name": "Finkurve Financial Services",
+    "symbol": "FINKURVEFINANCIALSERVICES.NS",
+    "price": 59.01,
+    "chg_pct": -0.07,
+    "vol": 25820.0,
+    "pe": 73.13,
+    "mcap_cr": 826.99
+  },
+  {
+    "name": "Radhika Jeweltech",
+    "symbol": "RADHIKAJEWELTECH.NS",
+    "price": 69.84,
+    "chg_pct": -0.65,
+    "vol": 316544.0,
+    "pe": 11.08,
+    "mcap_cr": 824.11
+  },
+  {
+    "name": "Sejal Glass",
+    "symbol": "SEJALGLASS.NS",
+    "price": 720.9,
+    "chg_pct": 0.1,
+    "vol": 4514.0,
+    "pe": 25.78,
+    "mcap_cr": 821.83
+  },
+  {
+    "name": "VLS Finance",
+    "symbol": "VLSFINANCE.NS",
+    "price": 261.45,
+    "chg_pct": -0.98,
+    "vol": 25940.0,
+    "pe": 38.1,
+    "mcap_cr": 820.4
+  },
+  {
+    "name": "Sahasra Electronic Solutions",
+    "symbol": "SAHASRAELECTRONICSOLUTIONS.NS",
+    "price": 328.05,
+    "chg_pct": 4.99,
+    "vol": 57600.0,
+    "pe": 64.42,
+    "mcap_cr": 819.89
+  },
+  {
+    "name": "OCCL",
+    "symbol": "OCCL.NS",
+    "price": 162.8,
+    "chg_pct": -5.0,
+    "vol": 291836.0,
+    "pe": 11.46,
+    "mcap_cr": 813.19
+  },
+  {
+    "name": "Systematix Corporate Services",
+    "symbol": "SYSTEMATIXCORPORATESERVICES.NS",
+    "price": 59.55,
+    "chg_pct": -0.33,
+    "vol": 4267.0,
+    "pe": 60.4,
+    "mcap_cr": 813.08
+  },
+  {
+    "name": "Sarla Performance Fibers",
+    "symbol": "SARLAPERFORMANCEFIBERS.NS",
+    "price": 102.15,
+    "chg_pct": -0.21,
+    "vol": 369350.0,
+    "pe": -64.35,
+    "mcap_cr": 812.12
+  },
+  {
+    "name": "Manoj Vaibhav Gems",
+    "symbol": "MANOJVAIBHAVGEMS.NS",
+    "price": 165.82,
+    "chg_pct": -1.95,
+    "vol": 37421.0,
+    "pe": 7.21,
+    "mcap_cr": 809.99
+  },
+  {
+    "name": "Deccan Cements",
+    "symbol": "DECCANCEMENTS.NS",
+    "price": 578.25,
+    "chg_pct": 1.23,
+    "vol": 12116.0,
+    "pe": 28.01,
+    "mcap_cr": 809.98
+  },
+  {
+    "name": "Automotive Stampings & Assemblies",
+    "symbol": "AUTOMOTIVESTAMPINGSASSEMBLIES.NS",
+    "price": 509.9,
+    "chg_pct": -1.43,
+    "vol": 19693.0,
+    "pe": 27.49,
+    "mcap_cr": 808.93
+  },
+  {
+    "name": "GIC Housing Finance",
+    "symbol": "GICHOUSINGFINANCE.NS",
+    "price": 149.59,
+    "chg_pct": -0.16,
+    "vol": 63528.0,
+    "pe": 5.21,
+    "mcap_cr": 805.56
+  },
+  {
+    "name": "Modi's Navnirman",
+    "symbol": "MODISNAVNIRMAN.NS",
+    "price": 411.15,
+    "chg_pct": 0.12,
+    "vol": 70237.0,
+    "pe": 27.62,
+    "mcap_cr": 805.49
+  },
+  {
+    "name": "Bajaj Steel Industries",
+    "symbol": "BAJAJSTEEL.NS",
+    "price": 386.8,
+    "chg_pct": -1.9,
+    "vol": 16562.0,
+    "pe": 22.07,
+    "mcap_cr": 804.54
+  },
+  {
+    "name": "NCL Industries",
+    "symbol": "NCLINDUSTRIES.NS",
+    "price": 177.69,
+    "chg_pct": 2.21,
+    "vol": 72017.0,
+    "pe": 8.25,
+    "mcap_cr": 803.74
+  },
+  {
+    "name": "Hexagon Nutrition",
+    "symbol": "HEXAGONNUTRITION.NS",
+    "price": 65.16,
+    "chg_pct": -2.1,
+    "vol": 171999.0,
+    "pe": 21.61,
+    "mcap_cr": 800.93
+  },
+  {
+    "name": "Baheti Recycling Industries",
+    "symbol": "BAHETIRECYCLINGINDUSTRIES.NS",
+    "price": 763.5,
+    "chg_pct": 0.1,
+    "vol": 20625.0,
+    "pe": 29.22,
+    "mcap_cr": 797.62
+  },
+  {
+    "name": "Nupur Recyclers",
+    "symbol": "NUPURRECYCLERS.NS",
+    "price": 115.36,
+    "chg_pct": 2.0,
+    "vol": 39063.0,
+    "pe": 47.32,
+    "mcap_cr": 796.78
+  },
+  {
+    "name": "Anuh Pharma",
+    "symbol": "ANUHPHARMA.NS",
+    "price": 79.31,
+    "chg_pct": 0.11,
+    "vol": 57112.0,
+    "pe": 19.31,
+    "mcap_cr": 794.88
+  },
+  {
+    "name": "Subex",
+    "symbol": "SUBEX.NS",
+    "price": 14.13,
+    "chg_pct": 2.61,
+    "vol": 2392034.0,
+    "pe": 27.24,
+    "mcap_cr": 794.11
+  },
+  {
+    "name": "Advent Hotels International",
+    "symbol": "ADVENTHOTELSINTERNATIONAL.NS",
+    "price": 146.8,
+    "chg_pct": -0.11,
+    "vol": 60150.0,
+    "pe": 12.07,
+    "mcap_cr": 791.88
+  },
+  {
+    "name": "ECOS Mobility & Hospitality",
+    "symbol": "ECOSMOBILITYHOSPITALITY.NS",
+    "price": 131.64,
+    "chg_pct": -1.18,
+    "vol": 32326.0,
+    "pe": 14.15,
+    "mcap_cr": 789.84
+  },
+  {
+    "name": "Indo Farm Equipment",
+    "symbol": "INDOFARMEQUIPMENT.NS",
+    "price": 163.97,
+    "chg_pct": 0.76,
+    "vol": 197711.0,
+    "pe": 31.6,
+    "mcap_cr": 787.9
+  },
+  {
+    "name": "Parin Enterprises",
+    "symbol": "PARINENTERPRISES.NS",
+    "price": 706.0,
+    "chg_pct": -1.76,
+    "vol": 9250.0,
+    "pe": 109.05,
+    "mcap_cr": 784.93
+  },
+  {
+    "name": "Agarwal Industrial Corporation",
+    "symbol": "AGARWALINDUSTRIALCORPORATION.NS",
+    "price": 524.2,
+    "chg_pct": 0.18,
+    "vol": 24208.0,
+    "pe": 17.95,
+    "mcap_cr": 784.09
+  },
+  {
+    "name": "Zuari Industries",
+    "symbol": "ZUARIINDUSTRIES.NS",
+    "price": 262.15,
+    "chg_pct": 0.56,
+    "vol": 12368.0,
+    "pe": 7.33,
+    "mcap_cr": 780.71
+  },
+  {
+    "name": "Rama Steel Tubes",
+    "symbol": "RAMASTEELTUBES.NS",
+    "price": 4.77,
+    "chg_pct": 2.58,
+    "vol": 4649051.0,
+    "pe": 67.0,
+    "mcap_cr": 780.39
+  },
+  {
+    "name": "Popular Vehicles & Services",
+    "symbol": "POPULARVEHICLESSERVICES.NS",
+    "price": 109.39,
+    "chg_pct": 0.37,
+    "vol": 18935.0,
+    "pe": -62.49,
+    "mcap_cr": 778.84
+  },
+  {
+    "name": "Maan Aluminium",
+    "symbol": "MAANALUMINIUM.NS",
+    "price": 128.76,
+    "chg_pct": 1.19,
+    "vol": 64496.0,
+    "pe": 58.71,
+    "mcap_cr": 772.37
+  },
+  {
+    "name": "Z-Tech India",
+    "symbol": "ZTECHINDIA.NS",
+    "price": 529.85,
+    "chg_pct": 2.55,
+    "vol": 6300.0,
+    "pe": 37.28,
+    "mcap_cr": 771.43
+  },
+  {
+    "name": "Hardwyn India",
+    "symbol": "HARDWYNINDIA.NS",
+    "price": 11.27,
+    "chg_pct": 0.27,
+    "vol": 2477682.0,
+    "pe": 59.21,
+    "mcap_cr": 770.65
+  },
+  {
+    "name": "Valiant Organics",
+    "symbol": "VALIANTORGANICS.NS",
+    "price": 278.7,
+    "chg_pct": -2.74,
+    "vol": 12694.0,
+    "pe": 24.57,
+    "mcap_cr": 769.6
+  },
+  {
+    "name": "Rajapalayam Mills",
+    "symbol": "RAJAPALAYAMMILLS.NS",
+    "price": 833.6,
+    "chg_pct": -0.01,
+    "vol": 845.0,
+    "pe": 6.72,
+    "mcap_cr": 768.6
+  },
+  {
+    "name": "FlySBS Aviation",
+    "symbol": "FLYSBSAVIATION.NS",
+    "price": 443.95,
+    "chg_pct": -0.19,
+    "vol": 14200.0,
+    "pe": 0.0,
+    "mcap_cr": 768.2
+  },
+  {
+    "name": "Saurashtra Cement",
+    "symbol": "SAURASHTRACEMENT.NS",
+    "price": 68.93,
+    "chg_pct": 0.32,
+    "vol": 639199.0,
+    "pe": 52.99,
+    "mcap_cr": 767.1
+  },
+  {
+    "name": "RM Drip & Sprinklers System",
+    "symbol": "RMDRIPSPRINKLERSSYSTEM.NS",
+    "price": 17.9,
+    "chg_pct": -0.61,
+    "vol": 105369.0,
+    "pe": 22.17,
+    "mcap_cr": 766.53
+  },
+  {
+    "name": "Vascon Engineers",
+    "symbol": "VASCONENGINEERS.NS",
+    "price": 33.03,
+    "chg_pct": -2.22,
+    "vol": 256839.0,
+    "pe": 15.99,
+    "mcap_cr": 765.3
+  },
+  {
+    "name": "Hindustan Media Ventures",
+    "symbol": "HINDUSTANMEDIAVENTURES.NS",
+    "price": 103.81,
+    "chg_pct": -0.23,
+    "vol": 92987.0,
+    "pe": 8.56,
+    "mcap_cr": 764.78
+  },
+  {
+    "name": "Vision Infra Equipment Solutions",
+    "symbol": "VISIONINFRAEQUIPMENTSOLUTIONS.NS",
+    "price": 310.0,
+    "chg_pct": -0.32,
+    "vol": 7200.0,
+    "pe": 22.5,
+    "mcap_cr": 763.91
+  },
+  {
+    "name": "Mangal Electrical Industries",
+    "symbol": "MANGALELECTRICALINDUSTRIES.NS",
+    "price": 276.0,
+    "chg_pct": -1.45,
+    "vol": 63417.0,
+    "pe": 16.46,
+    "mcap_cr": 762.59
+  },
+  {
+    "name": "Xchanging Solutions",
+    "symbol": "XCHANGINGSOLUTIONS.NS",
+    "price": 68.26,
+    "chg_pct": 0.16,
+    "vol": 58292.0,
+    "pe": 12.74,
+    "mcap_cr": 760.44
+  },
+  {
+    "name": "Indef Manufacturing",
+    "symbol": "INDEFMANUFACTURING.NS",
+    "price": 236.77,
+    "chg_pct": 2.55,
+    "vol": 11072.0,
+    "pe": 31.6,
+    "mcap_cr": 757.66
+  },
+  {
+    "name": "Premier Polyfilm",
+    "symbol": "PREMIERPOLYFILM.NS",
+    "price": 72.24,
+    "chg_pct": -0.69,
+    "vol": 89837.0,
+    "pe": 21.69,
+    "mcap_cr": 756.66
+  },
+  {
+    "name": "Everest Industries",
+    "symbol": "EVERESTINDUSTRIES.NS",
+    "price": 477.05,
+    "chg_pct": 1.51,
+    "vol": 11456.0,
+    "pe": -602.86,
+    "mcap_cr": 756.4
+  },
+  {
+    "name": "OnMobile Global",
+    "symbol": "ONMOBILEGLOBAL.NS",
+    "price": 71.09,
+    "chg_pct": -3.13,
+    "vol": 168674.0,
+    "pe": -67.52,
+    "mcap_cr": 755.84
+  },
+  {
+    "name": "Anlon Healthcare",
+    "symbol": "ANLONHEALTHCARE.NS",
+    "price": 14.21,
+    "chg_pct": -1.93,
+    "vol": 2562428.0,
+    "pe": 22.69,
+    "mcap_cr": 755.28
+  },
+  {
+    "name": "Aditya Birla Money",
+    "symbol": "ADITYABIRLAMONEY.NS",
+    "price": 133.53,
+    "chg_pct": 0.12,
+    "vol": 34206.0,
+    "pe": 13.96,
+    "mcap_cr": 754.57
+  },
+  {
+    "name": "GeeCee Ventures",
+    "symbol": "GEECEEVENTURES.NS",
+    "price": 360.25,
+    "chg_pct": 0.19,
+    "vol": 8372.0,
+    "pe": 17.89,
+    "mcap_cr": 753.35
+  },
+  {
+    "name": "Beekay Steel Indus",
+    "symbol": "BEEKAYSTEELINDUS.NS",
+    "price": 394.45,
+    "chg_pct": -1.96,
+    "vol": 6638.0,
+    "pe": 20.62,
+    "mcap_cr": 752.3
+  },
+  {
+    "name": "Praveg",
+    "symbol": "PRAVEG.NS",
+    "price": 287.25,
+    "chg_pct": 2.02,
+    "vol": 45702.0,
+    "pe": -74.33,
+    "mcap_cr": 750.89
+  },
+  {
+    "name": "Kellton Tech Solutions",
+    "symbol": "KELLTONTECHSOLUTIONS.NS",
+    "price": 14.19,
+    "chg_pct": 0.14,
+    "vol": 1222987.0,
+    "pe": 8.26,
+    "mcap_cr": 748.95
+  },
+  {
+    "name": "Dwarikesh Sugar Industries",
+    "symbol": "DWARIKESHSUGARINDUSTRIES.NS",
+    "price": 40.37,
+    "chg_pct": 0.15,
+    "vol": 624032.0,
+    "pe": 51.78,
+    "mcap_cr": 748.06
+  },
+  {
+    "name": "DCM Shriram International",
+    "symbol": "DCMSHRIRAMINTERNATIONAL.NS",
+    "price": 85.92,
+    "chg_pct": 5.0,
+    "vol": 85831.0,
+    "pe": -51.61,
+    "mcap_cr": 747.44
+  },
+  {
+    "name": "Visaka Industries",
+    "symbol": "VISAKAINDUSTRIES.NS",
+    "price": 86.39,
+    "chg_pct": -0.63,
+    "vol": 598626.0,
+    "pe": 8.82,
+    "mcap_cr": 746.45
+  },
+  {
+    "name": "Gloster",
+    "symbol": "GLOSTER.NS",
+    "price": 679.55,
+    "chg_pct": 0.68,
+    "vol": 1101.0,
+    "pe": 40.38,
+    "mcap_cr": 743.65
+  },
+  {
+    "name": "Veljan Denison",
+    "symbol": "VELJANDENISON.NS",
+    "price": 1651.8,
+    "chg_pct": 0.59,
+    "vol": 241.0,
+    "pe": 27.7,
+    "mcap_cr": 743.31
+  },
+  {
+    "name": "Birla Cable",
+    "symbol": "BIRLACABLE.NS",
+    "price": 247.72,
+    "chg_pct": 5.0,
+    "vol": 45827.0,
+    "pe": 15.37,
+    "mcap_cr": 743.16
+  },
+  {
+    "name": "Patel Retail",
+    "symbol": "PATELRETAIL.NS",
+    "price": 221.02,
+    "chg_pct": -1.56,
+    "vol": 54814.0,
+    "pe": 19.15,
+    "mcap_cr": 738.22
+  },
+  {
+    "name": "Shalimar Paints",
+    "symbol": "SHALIMARPAINTS.NS",
+    "price": 88.17,
+    "chg_pct": 2.3,
+    "vol": 763615.0,
+    "pe": -11.07,
+    "mcap_cr": 738.08
+  },
+  {
+    "name": "Transpek Industry",
+    "symbol": "TRANSPEKINDUSTRY.NS",
+    "price": 1321.4,
+    "chg_pct": -2.8,
+    "vol": 3113.0,
+    "pe": 16.56,
+    "mcap_cr": 738.08
+  },
+  {
+    "name": "Dhampur Bio Organics",
+    "symbol": "DHAMPURBIOORGANICS.NS",
+    "price": 110.92,
+    "chg_pct": -1.2,
+    "vol": 133125.0,
+    "pe": 8.86,
+    "mcap_cr": 736.37
+  },
+  {
+    "name": "Lokesh Machines",
+    "symbol": "LOKESHMACHINES.NS",
+    "price": 344.85,
+    "chg_pct": 2.0,
+    "vol": 15328.0,
+    "pe": 190.71,
+    "mcap_cr": 734.42
+  },
+  {
+    "name": "Petro Carbon & Chemicals",
+    "symbol": "PETROCARBONCHEMICALS.NS",
+    "price": 296.0,
+    "chg_pct": -2.02,
+    "vol": 28800.0,
+    "pe": 29.02,
+    "mcap_cr": 731.12
+  },
+  {
+    "name": "Magadh Sugar & Energy",
+    "symbol": "MAGADHSUGARENERGY.NS",
+    "price": 517.6,
+    "chg_pct": 1.04,
+    "vol": 157298.0,
+    "pe": 14.15,
+    "mcap_cr": 729.38
+  },
+  {
+    "name": "Osel Devices",
+    "symbol": "OSELDEVICES.NS",
+    "price": 408.25,
+    "chg_pct": -2.22,
+    "vol": 11200.0,
+    "pe": 25.43,
+    "mcap_cr": 726.46
+  },
+  {
+    "name": "DPSC",
+    "symbol": "DPSC.NS",
+    "price": 7.45,
+    "chg_pct": 0.4,
+    "vol": 56459.0,
+    "pe": 57.08,
+    "mcap_cr": 725.47
+  },
+  {
+    "name": "State Trading Corporation of India",
+    "symbol": "STATETRADINGCORPORATIONOFINDIA.NS",
+    "price": 120.77,
+    "chg_pct": 1.0,
+    "vol": 56484.0,
+    "pe": 1.12,
+    "mcap_cr": 724.62
+  },
+  {
+    "name": "Karnika Industries",
+    "symbol": "KARNIKAINDUSTRIES.NS",
+    "price": 116.5,
+    "chg_pct": -0.17,
+    "vol": 32000.0,
+    "pe": 25.48,
+    "mcap_cr": 722.27
+  },
+  {
+    "name": "BEML Land Assets",
+    "symbol": "BEMLLANDASSETS.NS",
+    "price": 173.37,
+    "chg_pct": 0.43,
+    "vol": 10563.0,
+    "pe": 315.36,
+    "mcap_cr": 721.99
+  },
+  {
+    "name": "Coffee Day Enterprises",
+    "symbol": "COFFEEDAYENTERPRISES.NS",
+    "price": 34.1,
+    "chg_pct": -0.06,
+    "vol": 581851.0,
+    "pe": 3.43,
+    "mcap_cr": 720.37
+  },
+  {
+    "name": "Viviana Power Tech",
+    "symbol": "VIVIANAPOWERTECH.NS",
+    "price": 710.2,
+    "chg_pct": -2.55,
+    "vol": 29467.0,
+    "pe": 13.3,
+    "mcap_cr": 719.06
+  },
+  {
+    "name": "Best Agrolife",
+    "symbol": "BESTAGROLIFE.NS",
+    "price": 20.24,
+    "chg_pct": -3.48,
+    "vol": 6418696.0,
+    "pe": 25.37,
+    "mcap_cr": 717.85
+  },
+  {
+    "name": "Heranba Industries",
+    "symbol": "HERANBAINDUSTRIES.NS",
+    "price": 179.05,
+    "chg_pct": -0.07,
+    "vol": 30476.0,
+    "pe": -9.25,
+    "mcap_cr": 716.44
+  },
+  {
+    "name": "Haldyn Glass",
+    "symbol": "HALDYNGLASS.NS",
+    "price": 132.79,
+    "chg_pct": -3.43,
+    "vol": 52816.0,
+    "pe": 24.86,
+    "mcap_cr": 713.77
+  },
+  {
+    "name": "Aqylon Nexus",
+    "symbol": "AQYLONNEXUS.NS",
+    "price": 28.0,
+    "chg_pct": 4.95,
+    "vol": 11196913.0,
+    "pe": -27.78,
+    "mcap_cr": 710.45
+  },
+  {
+    "name": "Panache Digilife",
+    "symbol": "PANACHEDIGILIFE.NS",
+    "price": 442.85,
+    "chg_pct": 0.65,
+    "vol": 11714.0,
+    "pe": 42.59,
+    "mcap_cr": 709.18
+  },
+  {
+    "name": "Parth Electricals & Engineering",
+    "symbol": "PARTHELECTRICALSENGINEERING.NS",
+    "price": 517.25,
+    "chg_pct": -2.04,
+    "vol": 4800.0,
+    "pe": 0.0,
+    "mcap_cr": 706.97
+  },
+  {
+    "name": "Eldeco Housing & Industries",
+    "symbol": "ELDECOHOUSINGINDUSTRIES.NS",
+    "price": 718.95,
+    "chg_pct": -7.18,
+    "vol": 117466.0,
+    "pe": 31.36,
+    "mcap_cr": 706.94
+  },
+  {
+    "name": "Chemcon Speciality Chemicals",
+    "symbol": "CHEMCONSPECIALITYCHEMICALS.NS",
+    "price": 192.62,
+    "chg_pct": -2.29,
+    "vol": 14424.0,
+    "pe": 25.28,
+    "mcap_cr": 705.58
+  },
+  {
+    "name": "Kuantum Papers",
+    "symbol": "KUANTUMPAPERS.NS",
+    "price": 80.61,
+    "chg_pct": 0.7,
+    "vol": 137017.0,
+    "pe": 16.71,
+    "mcap_cr": 703.43
+  },
+  {
+    "name": "Laxmi India Finance",
+    "symbol": "LAXMIINDIAFINANCE.NS",
+    "price": 133.26,
+    "chg_pct": 0.38,
+    "vol": 47193.0,
+    "pe": 14.43,
+    "mcap_cr": 698.19
+  },
+  {
+    "name": "Consolidated Construction",
+    "symbol": "CONSOLIDATEDCONSTRUCTION.NS",
+    "price": 15.6,
+    "chg_pct": -0.57,
+    "vol": 155717.0,
+    "pe": -157.1,
+    "mcap_cr": 696.94
+  },
+  {
+    "name": "DMCC Speciality Chemicals",
+    "symbol": "DMCCSPECIALITYCHEMICALS.NS",
+    "price": 278.75,
+    "chg_pct": -2.02,
+    "vol": 135102.0,
+    "pe": 26.01,
+    "mcap_cr": 695.2
+  },
+  {
+    "name": "Cellecor Gadgets",
+    "symbol": "CELLECORGADGETS.NS",
+    "price": 31.45,
+    "chg_pct": -1.1,
+    "vol": 258000.0,
+    "pe": 17.87,
+    "mcap_cr": 694.03
+  },
+  {
+    "name": "South West Pinnacle",
+    "symbol": "SOUTHWESTPINNACLE.NS",
+    "price": 232.42,
+    "chg_pct": -0.96,
+    "vol": 68261.0,
+    "pe": 19.15,
+    "mcap_cr": 693.31
+  },
+  {
+    "name": "Mukka Proteins",
+    "symbol": "MUKKAPROTEINS.NS",
+    "price": 23.1,
+    "chg_pct": 0.52,
+    "vol": 239352.0,
+    "pe": 12.05,
+    "mcap_cr": 693.0
+  },
+  {
+    "name": "TV Today Network",
+    "symbol": "TVTODAYNETWORK.NS",
+    "price": 115.65,
+    "chg_pct": -0.81,
+    "vol": 35529.0,
+    "pe": 48.71,
+    "mcap_cr": 690.07
+  },
+  {
+    "name": "Cheviot",
+    "symbol": "CHEVIOT.NS",
+    "price": 1179.4,
+    "chg_pct": -3.45,
+    "vol": 14522.0,
+    "pe": 10.47,
+    "mcap_cr": 688.99
+  },
+  {
+    "name": "Speciality Restaurants",
+    "symbol": "SPECIALITYRESTAURANTS.NS",
+    "price": 142.42,
+    "chg_pct": 0.27,
+    "vol": 124577.0,
+    "pe": 33.01,
+    "mcap_cr": 686.97
+  },
+  {
+    "name": "Innovana Thinklabs",
+    "symbol": "INNOVANATHINKLABS.NS",
+    "price": 331.8,
+    "chg_pct": 0.23,
+    "vol": 1891.0,
+    "pe": 18.58,
+    "mcap_cr": 685.5
+  },
+  {
+    "name": "RNFI Services",
+    "symbol": "RNFISERVICES.NS",
+    "price": 273.4,
+    "chg_pct": -0.69,
+    "vol": 76200.0,
+    "pe": 21.52,
+    "mcap_cr": 685.16
+  },
+  {
+    "name": "SAL Steel",
+    "symbol": "SALSTEEL.NS",
+    "price": 62.77,
+    "chg_pct": 4.98,
+    "vol": 242571.0,
+    "pe": -3017.5,
+    "mcap_cr": 684.3
+  },
+  {
+    "name": "Vasa Denticity",
+    "symbol": "VASADENTICITY.NS",
+    "price": 393.8,
+    "chg_pct": 1.49,
+    "vol": 14000.0,
+    "pe": 67.95,
+    "mcap_cr": 682.99
+  },
+  {
+    "name": "Sheetal Cool Products",
+    "symbol": "SHEETALCOOLPRODUCTS.NS",
+    "price": 648.6,
+    "chg_pct": 0.6,
+    "vol": 37169.0,
+    "pe": 35.3,
+    "mcap_cr": 681.03
+  },
+  {
+    "name": "Snowman Logistics",
+    "symbol": "SNOWMANLOGISTICS.NS",
+    "price": 40.71,
+    "chg_pct": 0.35,
+    "vol": 473802.0,
+    "pe": 127.28,
+    "mcap_cr": 680.22
+  },
+  {
+    "name": "Innovision",
+    "symbol": "INNOVISION.NS",
+    "price": 285.1,
+    "chg_pct": -0.24,
+    "vol": 9389.0,
+    "pe": 18.79,
+    "mcap_cr": 678.92
+  },
+  {
+    "name": "Xtranet Technologies",
+    "symbol": "XTRANETTECHNOLOGIES.NS",
+    "price": 129.73,
+    "chg_pct": 1.34,
+    "vol": 517519.0,
+    "pe": 16.36,
+    "mcap_cr": 678.3
+  },
+  {
+    "name": "Emami Paper Mills",
+    "symbol": "EMAMIPAPERMILLS.NS",
+    "price": 112.06,
+    "chg_pct": 0.16,
+    "vol": 70884.0,
+    "pe": 7.22,
+    "mcap_cr": 677.95
+  },
+  {
+    "name": "Uniphos Enterprises",
+    "symbol": "UNIPHOSENTERPRISES.NS",
+    "price": 97.37,
+    "chg_pct": 0.45,
+    "vol": 12560.0,
+    "pe": 32.37,
+    "mcap_cr": 677.17
+  },
+  {
+    "name": "Welspun Investments & Commercials",
+    "symbol": "WELSPUNINVESTMENTSCOMMERCIALS.NS",
+    "price": 1851.4,
+    "chg_pct": -0.15,
+    "vol": 15.0,
+    "pe": 219.43,
+    "mcap_cr": 676.59
+  },
+  {
+    "name": "20 Microns",
+    "symbol": "20MICRONS.NS",
+    "price": 191.71,
+    "chg_pct": -1.61,
+    "vol": 114716.0,
+    "pe": 10.15,
+    "mcap_cr": 676.48
+  },
+  {
+    "name": "Influx Healthtech",
+    "symbol": "INFLUXHEALTHTECH.NS",
+    "price": 291.75,
+    "chg_pct": -1.98,
+    "vol": 18000.0,
+    "pe": 33.56,
+    "mcap_cr": 675.41
+  },
+  {
+    "name": "Jayant Agro Organics",
+    "symbol": "JAYANTAGROORGANICS.NS",
+    "price": 225.0,
+    "chg_pct": 0.36,
+    "vol": 9566.0,
+    "pe": 12.24,
+    "mcap_cr": 675.0
+  },
+  {
+    "name": "GTPL Hathway",
+    "symbol": "GTPLHATHWAY.NS",
+    "price": 59.86,
+    "chg_pct": -0.08,
+    "vol": 14586.0,
+    "pe": 105.98,
+    "mcap_cr": 673.2
+  },
+  {
+    "name": "Bafna Pharmaceuticals",
+    "symbol": "BAFNAPHARMACEUTICALS.NS",
+    "price": 284.55,
+    "chg_pct": 1.99,
+    "vol": 672182.0,
+    "pe": 0.0,
+    "mcap_cr": 673.14
+  },
+  {
+    "name": "Kilitch Drugs",
+    "symbol": "KILITCHDRUGS.NS",
+    "price": 192.23,
+    "chg_pct": 0.44,
+    "vol": 18884.0,
+    "pe": 22.98,
+    "mcap_cr": 672.07
+  },
+  {
+    "name": "Ksolves",
+    "symbol": "KSOLVES.NS",
+    "price": 283.0,
+    "chg_pct": 1.16,
+    "vol": 25107.0,
+    "pe": 17.9,
+    "mcap_cr": 671.29
+  },
+  {
+    "name": "Manba Finance",
+    "symbol": "MANBAFINANCE.NS",
+    "price": 133.08,
+    "chg_pct": -0.43,
+    "vol": 85922.0,
+    "pe": 13.8,
+    "mcap_cr": 668.59
+  },
+  {
+    "name": "Fabtech Technologies",
+    "symbol": "FABTECHTECHNOLOGIES.NS",
+    "price": 150.25,
+    "chg_pct": -1.07,
+    "vol": 29509.0,
+    "pe": 13.87,
+    "mcap_cr": 667.87
+  },
+  {
+    "name": "Mercury EV-Tech",
+    "symbol": "MERCURYEVTECH.NS",
+    "price": 35.11,
+    "chg_pct": -0.54,
+    "vol": 111191.0,
+    "pe": 159.91,
+    "mcap_cr": 667.0
+  },
+  {
+    "name": "Ganesh Consumer Products",
+    "symbol": "GANESHCONSUMERPRODUCTS.NS",
+    "price": 164.94,
+    "chg_pct": -4.15,
+    "vol": 205454.0,
+    "pe": 15.35,
+    "mcap_cr": 666.57
+  },
+  {
+    "name": "United Polyfab",
+    "symbol": "UNITEDPOLYFAB.NS",
+    "price": 29.01,
+    "chg_pct": -1.09,
+    "vol": 29469.0,
+    "pe": 27.83,
+    "mcap_cr": 665.82
+  },
+  {
+    "name": "Orbit Exports",
+    "symbol": "ORBITEXPORTS.NS",
+    "price": 250.0,
+    "chg_pct": 0.03,
+    "vol": 94041.0,
+    "pe": 20.32,
+    "mcap_cr": 662.78
+  },
+  {
+    "name": "Sutlej Textiles & Industries",
+    "symbol": "SUTLEJTEXTILESINDUSTRIES.NS",
+    "price": 40.44,
+    "chg_pct": 3.75,
+    "vol": 127378.0,
+    "pe": -7.31,
+    "mcap_cr": 662.52
+  },
+  {
+    "name": "Bigbloc Construction",
+    "symbol": "BIGBLOCCONSTRUCTION.NS",
+    "price": 46.72,
+    "chg_pct": -2.59,
+    "vol": 92633.0,
+    "pe": -80.02,
+    "mcap_cr": 661.44
+  },
+  {
+    "name": "Allied Digital Services",
+    "symbol": "ALLIEDDIGITALSERVICES.NS",
+    "price": 116.92,
+    "chg_pct": -0.04,
+    "vol": 169652.0,
+    "pe": 18.63,
+    "mcap_cr": 661.4
+  },
+  {
+    "name": "Emkay Global Financial Services",
+    "symbol": "EMKAYGLOBALFINANCIALSERVICES.NS",
+    "price": 243.34,
+    "chg_pct": -2.58,
+    "vol": 21848.0,
+    "pe": 35.34,
+    "mcap_cr": 660.18
+  },
+  {
+    "name": "Kanoria Chemicals & Industries",
+    "symbol": "KANORIACHEMICALSINDUSTRIES.NS",
+    "price": 151.07,
+    "chg_pct": 1.04,
+    "vol": 29049.0,
+    "pe": 5.67,
+    "mcap_cr": 660.08
+  },
+  {
+    "name": "Sunlite Recycling Industries",
+    "symbol": "SUNLITERECYCLINGINDUSTRIES.NS",
+    "price": 478.0,
+    "chg_pct": -2.63,
+    "vol": 13800.0,
+    "pe": 16.53,
+    "mcap_cr": 659.92
+  },
+  {
+    "name": "Amanta Healthcare",
+    "symbol": "AMANTAHEALTHCARE.NS",
+    "price": 169.54,
+    "chg_pct": -2.0,
+    "vol": 7356.0,
+    "pe": 45.21,
+    "mcap_cr": 658.31
+  },
+  {
+    "name": "Pyramid Technoplast",
+    "symbol": "PYRAMIDTECHNOPLAST.NS",
+    "price": 178.55,
+    "chg_pct": -2.01,
+    "vol": 41360.0,
+    "pe": 23.43,
+    "mcap_cr": 656.79
+  },
+  {
+    "name": "Foce",
+    "symbol": "FOCE.NS",
+    "price": 555.0,
+    "chg_pct": 2.78,
+    "vol": 10080.0,
+    "pe": 42.39,
+    "mcap_cr": 651.74
+  },
+  {
+    "name": "Vakrangee",
+    "symbol": "VAKRANGEE.NS",
+    "price": 6.0,
+    "chg_pct": -1.32,
+    "vol": 989802.0,
+    "pe": 67.67,
+    "mcap_cr": 649.92
+  },
+  {
+    "name": "Prozone Realty",
+    "symbol": "PROZONEREALTY.NS",
+    "price": 42.26,
+    "chg_pct": -0.12,
+    "vol": 95005.0,
+    "pe": 36.54,
+    "mcap_cr": 644.9
+  },
+  {
+    "name": "Allcargo Terminals",
+    "symbol": "ALLCARGOTERMINALS.NS",
+    "price": 25.57,
+    "chg_pct": 10.31,
+    "vol": 1027021.0,
+    "pe": 13.22,
+    "mcap_cr": 644.52
+  },
+  {
+    "name": "AB Infrabuild",
+    "symbol": "ABINFRABUILD.NS",
+    "price": 10.01,
+    "chg_pct": 0.3,
+    "vol": 355328.0,
+    "pe": 33.17,
+    "mcap_cr": 639.43
+  },
+  {
+    "name": "Satia Industries",
+    "symbol": "SATIAINDUSTRIES.NS",
+    "price": 63.8,
+    "chg_pct": 0.77,
+    "vol": 53967.0,
+    "pe": 15.46,
+    "mcap_cr": 638.0
+  },
+  {
+    "name": "NBI Industrial Finance Company",
+    "symbol": "NBIINDUSTRIALFINANCECOMPANY.NS",
+    "price": 2158.1,
+    "chg_pct": 1.25,
+    "vol": 135.0,
+    "pe": 38.92,
+    "mcap_cr": 637.69
+  },
+  {
+    "name": "Euro India Fresh Foods",
+    "symbol": "EUROINDIAFRESHFOODS.NS",
+    "price": 256.5,
+    "chg_pct": -4.98,
+    "vol": 6580.0,
+    "pe": 134.98,
+    "mcap_cr": 636.12
+  },
+  {
+    "name": "Tankup Engineers",
+    "symbol": "TANKUPENGINEERS.NS",
+    "price": 1200.0,
+    "chg_pct": 1.48,
+    "vol": 1750.0,
+    "pe": 0.0,
+    "mcap_cr": 635.4
+  },
+  {
+    "name": "KRM Ayurveda",
+    "symbol": "KRMAYURVEDA.NS",
+    "price": 298.7,
+    "chg_pct": 0.47,
+    "vol": 12000.0,
+    "pe": 0.0,
+    "mcap_cr": 635.06
+  },
+  {
+    "name": "Mallcom",
+    "symbol": "MALLCOM.NS",
+    "price": 1015.1,
+    "chg_pct": 0.24,
+    "vol": 1052.0,
+    "pe": 23.11,
+    "mcap_cr": 633.42
+  },
+  {
+    "name": "Asian Hotels (West)",
+    "symbol": "ASIANHOTELSWEST.NS",
+    "price": 542.0,
+    "chg_pct": 1.14,
+    "vol": 1073.0,
+    "pe": 9.61,
+    "mcap_cr": 631.5
+  },
+  {
+    "name": "Sharat Industries",
+    "symbol": "SHARATINDUSTRIES.NS",
+    "price": 160.79,
+    "chg_pct": 0.56,
+    "vol": 102907.0,
+    "pe": 39.43,
+    "mcap_cr": 630.53
+  },
+  {
+    "name": "Namo eWaste Management",
+    "symbol": "NAMOEWASTEMANAGEMENT.NS",
+    "price": 275.4,
+    "chg_pct": -0.6,
+    "vol": 14400.0,
+    "pe": 44.12,
+    "mcap_cr": 629.77
+  },
+  {
+    "name": "Ganesh Green Bharat",
+    "symbol": "GANESHGREENBHARAT.NS",
+    "price": 253.65,
+    "chg_pct": -0.55,
+    "vol": 19200.0,
+    "pe": 8.41,
+    "mcap_cr": 629.08
+  },
+  {
+    "name": "Mindteck",
+    "symbol": "MINDTECK.NS",
+    "price": 196.51,
+    "chg_pct": 3.04,
+    "vol": 70285.0,
+    "pe": 19.48,
+    "mcap_cr": 627.93
+  },
+  {
+    "name": "Prakash Pipes",
+    "symbol": "PRAKASHPIPES.NS",
+    "price": 262.45,
+    "chg_pct": 2.1,
+    "vol": 35786.0,
+    "pe": 14.64,
+    "mcap_cr": 627.74
+  },
+  {
+    "name": "Glottis",
+    "symbol": "GLOTTIS.NS",
+    "price": 67.51,
+    "chg_pct": 0.63,
+    "vol": 30228.0,
+    "pe": 16.62,
+    "mcap_cr": 623.81
+  },
+  {
+    "name": "Chembond Chemicals",
+    "symbol": "CHEMBONDCHEMICALS.NS",
+    "price": 231.77,
+    "chg_pct": 1.43,
+    "vol": 45411.0,
+    "pe": 16.35,
+    "mcap_cr": 623.38
+  },
+  {
+    "name": "Hindustan Composites",
+    "symbol": "HINDUSTANCOMPOSITES.NS",
+    "price": 419.9,
+    "chg_pct": -1.17,
+    "vol": 6035.0,
+    "pe": 19.41,
+    "mcap_cr": 620.15
+  },
+  {
+    "name": "Onward Technologies",
+    "symbol": "ONWARDTECHNOLOGIES.NS",
+    "price": 278.6,
+    "chg_pct": -1.05,
+    "vol": 81147.0,
+    "pe": 14.6,
+    "mcap_cr": 618.82
+  },
+  {
+    "name": "Kronox Lab Sciences",
+    "symbol": "KRONOXLABSCIENCES.NS",
+    "price": 166.78,
+    "chg_pct": 3.12,
+    "vol": 306885.0,
+    "pe": 21.59,
+    "mcap_cr": 618.82
+  },
+  {
+    "name": "Zim Laboratories",
+    "symbol": "ZIMLABORATORIES.NS",
+    "price": 115.15,
+    "chg_pct": 0.6,
+    "vol": 78572.0,
+    "pe": 105.09,
+    "mcap_cr": 616.62
+  },
+  {
+    "name": "TPL Plastech",
+    "symbol": "TPLPLASTECH.NS",
+    "price": 78.73,
+    "chg_pct": 0.61,
+    "vol": 103992.0,
+    "pe": 20.29,
+    "mcap_cr": 614.12
+  },
+  {
+    "name": "Transindia Real Estate",
+    "symbol": "TRANSINDIAREALESTATE.NS",
+    "price": 24.63,
+    "chg_pct": 2.24,
+    "vol": 132815.0,
+    "pe": 16.21,
+    "mcap_cr": 605.15
+  },
+  {
+    "name": "RBZ Jewellers",
+    "symbol": "RBZJEWELLERS.NS",
+    "price": 150.96,
+    "chg_pct": 0.8,
+    "vol": 67746.0,
+    "pe": 10.93,
+    "mcap_cr": 603.84
+  },
+  {
+    "name": "Linc",
+    "symbol": "LINC.NS",
+    "price": 101.3,
+    "chg_pct": 0.33,
+    "vol": 21044.0,
+    "pe": 18.22,
+    "mcap_cr": 602.63
+  },
+  {
+    "name": "ZF Steering Gear",
+    "symbol": "ZFSTEERINGGEAR.NS",
+    "price": 659.85,
+    "chg_pct": -1.72,
+    "vol": 12852.0,
+    "pe": 37.43,
+    "mcap_cr": 598.7
+  },
+  {
+    "name": "Proventus Agrocom",
+    "symbol": "PROVENTUSAGROCOM.NS",
+    "price": 1720.0,
+    "chg_pct": 1.12,
+    "vol": 320.0,
+    "pe": 41.2,
+    "mcap_cr": 593.99
+  },
+  {
+    "name": "Om Power Transmission",
+    "symbol": "OMPOWERTRANSMISSION.NS",
+    "price": 172.57,
+    "chg_pct": 2.09,
+    "vol": 183875.0,
+    "pe": 0.0,
+    "mcap_cr": 590.97
+  },
+  {
+    "name": "Nahar Poly Films",
+    "symbol": "NAHARPOLYFILMS.NS",
+    "price": 240.25,
+    "chg_pct": -12.25,
+    "vol": 174101.0,
+    "pe": 8.53,
+    "mcap_cr": 590.73
+  },
+  {
+    "name": "Chandan Healthcare",
+    "symbol": "CHANDANHEALTHCARE.NS",
+    "price": 240.75,
+    "chg_pct": -3.02,
+    "vol": 36800.0,
+    "pe": 22.43,
+    "mcap_cr": 588.68
+  },
+  {
+    "name": "SAR Televenture",
+    "symbol": "SARTELEVENTURE.NS",
+    "price": 117.05,
+    "chg_pct": -1.18,
+    "vol": 51000.0,
+    "pe": 8.2,
+    "mcap_cr": 586.98
+  },
+  {
+    "name": "Black Rose Industries",
+    "symbol": "BLACKROSEINDUSTRIES.NS",
+    "price": 114.42,
+    "chg_pct": 0.99,
+    "vol": 8906.0,
+    "pe": 20.74,
+    "mcap_cr": 583.54
+  },
+  {
+    "name": "SoftTech Engineers",
+    "symbol": "SOFTTECHENGINEERS.NS",
+    "price": 418.1,
+    "chg_pct": 0.25,
+    "vol": 299.0,
+    "pe": 108.32,
+    "mcap_cr": 578.74
+  },
+  {
+    "name": "Manaksia Steels",
+    "symbol": "MANAKSIASTEELS.NS",
+    "price": 88.13,
+    "chg_pct": 8.35,
+    "vol": 492125.0,
+    "pe": 13.38,
+    "mcap_cr": 577.55
+  },
+  {
+    "name": "DC Infotech & Communications",
+    "symbol": "DCINFOTECHCOMMUNICATIONS.NS",
+    "price": 350.9,
+    "chg_pct": 0.2,
+    "vol": 27286.0,
+    "pe": 27.18,
+    "mcap_cr": 575.48
+  },
+  {
+    "name": "Primo Chemicals",
+    "symbol": "PRIMOCHEMICALS.NS",
+    "price": 23.73,
+    "chg_pct": -1.66,
+    "vol": 162741.0,
+    "pe": 38.68,
+    "mcap_cr": 575.08
+  },
+  {
+    "name": "Concord Enviro Systems",
+    "symbol": "CONCORDENVIROSYSTEMS.NS",
+    "price": 276.65,
+    "chg_pct": -0.52,
+    "vol": 41336.0,
+    "pe": 29.15,
+    "mcap_cr": 572.56
+  },
+  {
+    "name": "Mold-Tek Technologies",
+    "symbol": "MOLDTEKTECHNOLOGIES.NS",
+    "price": 198.6,
+    "chg_pct": 19.35,
+    "vol": 3577835.0,
+    "pe": 47.36,
+    "mcap_cr": 572.07
+  },
+  {
+    "name": "Credo Brands Marketing (Mufti)",
+    "symbol": "CREDOBRANDSMARKETINGMUFTI.NS",
+    "price": 87.44,
+    "chg_pct": 7.04,
+    "vol": 210664.0,
+    "pe": 7.77,
+    "mcap_cr": 571.81
+  },
+  {
+    "name": "Oswal Agro Mills",
+    "symbol": "OSWALAGROMILLS.NS",
+    "price": 42.57,
+    "chg_pct": 3.68,
+    "vol": 137065.0,
+    "pe": -25.18,
+    "mcap_cr": 571.44
+  },
+  {
+    "name": "Shiv Aum Steels",
+    "symbol": "SHIVAUMSTEELS.NS",
+    "price": 419.8,
+    "chg_pct": -1.17,
+    "vol": 2585.0,
+    "pe": 80.29,
+    "mcap_cr": 570.94
+  },
+  {
+    "name": "GFL",
+    "symbol": "GFL.NS",
+    "price": 51.94,
+    "chg_pct": 4.28,
+    "vol": 152484.0,
+    "pe": 12.2,
+    "mcap_cr": 570.56
+  },
+  {
+    "name": "Pansari Developers",
+    "symbol": "PANSARIDEVELOPERS.NS",
+    "price": 327.0,
+    "chg_pct": -1.86,
+    "vol": 815.0,
+    "pe": 29.23,
+    "mcap_cr": 570.51
+  },
+  {
+    "name": "Oswal Greentech",
+    "symbol": "OSWALGREENTECH.NS",
+    "price": 22.07,
+    "chg_pct": 0.32,
+    "vol": 183499.0,
+    "pe": -9.05,
+    "mcap_cr": 566.78
+  },
+  {
+    "name": "Aptech",
+    "symbol": "APTECH.NS",
+    "price": 97.0,
+    "chg_pct": -1.75,
+    "vol": 75380.0,
+    "pe": 23.58,
+    "mcap_cr": 562.63
+  },
+  {
+    "name": "Dhunseri Investments",
+    "symbol": "DHUNSERIINVESTMENTS.NS",
+    "price": 917.55,
+    "chg_pct": 3.07,
+    "vol": 389.0,
+    "pe": 11.91,
+    "mcap_cr": 559.45
+  },
+  {
+    "name": "VISA Chrome",
+    "symbol": "VISACHROME.NS",
+    "price": 37.99,
+    "chg_pct": 0.16,
+    "vol": 25144.0,
+    "pe": 0.53,
+    "mcap_cr": 553.85
+  },
+  {
+    "name": "Sayaji Hotels",
+    "symbol": "SAYAJIHOTELS.NS",
+    "price": 315.0,
+    "chg_pct": 0.96,
+    "vol": 1361.0,
+    "pe": -86.43,
+    "mcap_cr": 551.82
+  },
+  {
+    "name": "Apsis Aerocom",
+    "symbol": "APSISAEROCOM.NS",
+    "price": 457.0,
+    "chg_pct": 1.6,
+    "vol": 40800.0,
+    "pe": 0.0,
+    "mcap_cr": 550.77
+  },
+  {
+    "name": "Hitech Corporation",
+    "symbol": "HITECHCORPORATION.NS",
+    "price": 320.1,
+    "chg_pct": -0.03,
+    "vol": 8212.0,
+    "pe": 36.22,
+    "mcap_cr": 549.79
+  },
+  {
+    "name": "ABS Marine Services",
+    "symbol": "ABSMARINESERVICES.NS",
+    "price": 223.6,
+    "chg_pct": 0.81,
+    "vol": 22000.0,
+    "pe": 6.74,
+    "mcap_cr": 548.94
+  },
+  {
+    "name": "Peninsula Land",
+    "symbol": "PENINSULALAND.NS",
+    "price": 16.44,
+    "chg_pct": 1.99,
+    "vol": 63178.0,
+    "pe": -3.47,
+    "mcap_cr": 545.36
+  },
+  {
+    "name": "Kiran Vyapar",
+    "symbol": "KIRANVYAPAR.NS",
+    "price": 197.57,
+    "chg_pct": -2.96,
+    "vol": 1033.0,
+    "pe": 970.0,
+    "mcap_cr": 539.05
+  },
+  {
+    "name": "Repro",
+    "symbol": "REPRO.NS",
+    "price": 375.1,
+    "chg_pct": 0.09,
+    "vol": 9223.0,
+    "pe": 5.46,
+    "mcap_cr": 538.09
+  },
+  {
+    "name": "IRIS RegTech Solutions",
+    "symbol": "IRISREGTECHSOLUTIONS.NS",
+    "price": 261.54,
+    "chg_pct": -2.03,
+    "vol": 12209.0,
+    "pe": 4.33,
+    "mcap_cr": 537.94
+  },
+  {
+    "name": "Munjal Showa",
+    "symbol": "MUNJALSHOWA.NS",
+    "price": 133.62,
+    "chg_pct": -2.59,
+    "vol": 51995.0,
+    "pe": 22.12,
+    "mcap_cr": 534.41
+  },
+  {
+    "name": "Mangal Credit & Fincorp",
+    "symbol": "MANGALCREDITFINCORP.NS",
+    "price": 252.56,
+    "chg_pct": 3.04,
+    "vol": 874266.0,
+    "pe": 33.79,
+    "mcap_cr": 533.25
+  },
+  {
+    "name": "Rushil Decor",
+    "symbol": "RUSHILDECOR.NS",
+    "price": 18.17,
+    "chg_pct": 1.96,
+    "vol": 946814.0,
+    "pe": 81.09,
+    "mcap_cr": 533.14
+  },
+  {
+    "name": "Iware Supplychain Services",
+    "symbol": "IWARESUPPLYCHAINSERVICES.NS",
+    "price": 463.0,
+    "chg_pct": 0.65,
+    "vol": 8400.0,
+    "pe": 0.0,
+    "mcap_cr": 532.76
+  },
+  {
+    "name": "Pasupati Acrylons",
+    "symbol": "PASUPATIACRYLONS.NS",
+    "price": 59.67,
+    "chg_pct": -3.43,
+    "vol": 62558.0,
+    "pe": 7.94,
+    "mcap_cr": 531.86
+  },
+  {
+    "name": "Tera Software",
+    "symbol": "TERASOFTWARE.NS",
+    "price": 424.05,
+    "chg_pct": -1.14,
+    "vol": 59266.0,
+    "pe": 21.67,
+    "mcap_cr": 530.57
+  },
+  {
+    "name": "CSM Technologies",
+    "symbol": "CSMTECHNOLOGIES.NS",
+    "price": 102.58,
+    "chg_pct": 1.62,
+    "vol": 794440.0,
+    "pe": 21.7,
+    "mcap_cr": 529.35
+  },
+  {
+    "name": "KN Agri Resources",
+    "symbol": "KNAGRIRESOURCES.NS",
+    "price": 211.65,
+    "chg_pct": 1.78,
+    "vol": 14930.0,
+    "pe": 16.41,
+    "mcap_cr": 529.1
+  },
+  {
+    "name": "3I Infotech",
+    "symbol": "3IINFOTECH.NS",
+    "price": 25.5,
+    "chg_pct": 1.63,
+    "vol": 1726151.0,
+    "pe": 15.29,
+    "mcap_cr": 528.88
+  },
+  {
+    "name": "PTL Enterprises",
+    "symbol": "PTLENTERPRISES.NS",
+    "price": 39.94,
+    "chg_pct": -0.3,
+    "vol": 29476.0,
+    "pe": 11.47,
+    "mcap_cr": 528.71
+  },
+  {
+    "name": "RK Swamy",
+    "symbol": "RKSWAMY.NS",
+    "price": 104.7,
+    "chg_pct": 3.15,
+    "vol": 163251.0,
+    "pe": 23.22,
+    "mcap_cr": 528.5
+  },
+  {
+    "name": "Investment Trust of India",
+    "symbol": "INVESTMENTTRUSTOFINDIA.NS",
+    "price": 101.06,
+    "chg_pct": -0.72,
+    "vol": 2208.0,
+    "pe": 15.36,
+    "mcap_cr": 527.96
+  },
+  {
+    "name": "Chemfab Alkalis",
+    "symbol": "CHEMFABALKALIS.NS",
+    "price": 367.0,
+    "chg_pct": -2.81,
+    "vol": 1740.0,
+    "pe": -2167.06,
+    "mcap_cr": 527.51
+  },
+  {
+    "name": "BMW Ventures",
+    "symbol": "BMWVENTURES.NS",
+    "price": 60.75,
+    "chg_pct": 1.3,
+    "vol": 242546.0,
+    "pe": 12.53,
+    "mcap_cr": 526.79
+  },
+  {
+    "name": "Supreme Power Equipment",
+    "symbol": "SUPREMEPOWEREQUIPMENT.NS",
+    "price": 210.0,
+    "chg_pct": 0.36,
+    "vol": 23000.0,
+    "pe": 25.3,
+    "mcap_cr": 524.81
+  },
+  {
+    "name": "Universus Photo Imagings",
+    "symbol": "UNIVERSUSPHOTOIMAGINGS.NS",
+    "price": 478.95,
+    "chg_pct": -0.22,
+    "vol": 1088.0,
+    "pe": -6.67,
+    "mcap_cr": 524.29
+  },
+  {
+    "name": "Nahar Industrial Enterprises",
+    "symbol": "NAHARINDUSTRIALENTERPRISES.NS",
+    "price": 121.08,
+    "chg_pct": 2.57,
+    "vol": 13269.0,
+    "pe": 9.95,
+    "mcap_cr": 523.13
+  },
+  {
+    "name": "Saakshi Medtech & Panels",
+    "symbol": "SAAKSHIMEDTECHPANELS.NS",
+    "price": 295.45,
+    "chg_pct": 0.17,
+    "vol": 5400.0,
+    "pe": 0.0,
+    "mcap_cr": 521.65
+  },
+  {
+    "name": "Modi Naturals",
+    "symbol": "MODINATURALS.NS",
+    "price": 391.35,
+    "chg_pct": -2.02,
+    "vol": 983.0,
+    "pe": 10.55,
+    "mcap_cr": 520.75
+  },
+  {
+    "name": "Khaitan Chemicals & Fertilizers",
+    "symbol": "KHAITANCHEMICALSFERTILIZERS.NS",
+    "price": 53.56,
+    "chg_pct": 1.67,
+    "vol": 142316.0,
+    "pe": 9.42,
+    "mcap_cr": 519.47
+  },
+  {
+    "name": "Majestic Auto",
+    "symbol": "MAJESTICAUTO.NS",
+    "price": 495.45,
+    "chg_pct": 1.55,
+    "vol": 47654.0,
+    "pe": 5.47,
+    "mcap_cr": 515.14
+  },
+  {
+    "name": "Ugar Sugar Works",
+    "symbol": "UGARSUGARWORKS.NS",
+    "price": 45.73,
+    "chg_pct": 5.66,
+    "vol": 869343.0,
+    "pe": 7.11,
+    "mcap_cr": 514.46
+  },
+  {
+    "name": "Urja Global",
+    "symbol": "URJAGLOBAL.NS",
+    "price": 9.78,
+    "chg_pct": -2.1,
+    "vol": 1134563.0,
+    "pe": 332.33,
+    "mcap_cr": 513.89
+  },
+  {
+    "name": "Plastiblends",
+    "symbol": "PLASTIBLENDS.NS",
+    "price": 197.49,
+    "chg_pct": 3.94,
+    "vol": 355578.0,
+    "pe": 11.6,
+    "mcap_cr": 513.26
+  },
+  {
+    "name": "Ganesh Infraworld",
+    "symbol": "GANESHINFRAWORLD.NS",
+    "price": 119.9,
+    "chg_pct": 4.9,
+    "vol": 639200.0,
+    "pe": 5.35,
+    "mcap_cr": 512.23
+  },
+  {
+    "name": "Global Education",
+    "symbol": "GLOBALEDUCATION.NS",
+    "price": 100.47,
+    "chg_pct": -3.4,
+    "vol": 59664.0,
+    "pe": 19.96,
+    "mcap_cr": 511.41
+  },
+  {
+    "name": "Univastu",
+    "symbol": "UNIVASTU.NS",
+    "price": 141.55,
+    "chg_pct": -3.66,
+    "vol": 228924.0,
+    "pe": 20.58,
+    "mcap_cr": 509.39
+  },
+  {
+    "name": "Dish TV",
+    "symbol": "DISHTV.NS",
+    "price": 2.76,
+    "chg_pct": -1.78,
+    "vol": 914562.0,
+    "pe": -0.64,
+    "mcap_cr": 508.19
+  },
+  {
+    "name": "Entertainment Network",
+    "symbol": "ENTERTAINMENTNETWORK.NS",
+    "price": 106.51,
+    "chg_pct": -2.52,
+    "vol": 16925.0,
+    "pe": -70.9,
+    "mcap_cr": 507.74
+  },
+  {
+    "name": "Shree Rama Multi-Tech",
+    "symbol": "SHREERAMAMULTITECH.NS",
+    "price": 38.03,
+    "chg_pct": -0.83,
+    "vol": 51158.0,
+    "pe": 20.66,
+    "mcap_cr": 507.58
+  },
+  {
+    "name": "Kamat Hotels",
+    "symbol": "KAMATHOTELS.NS",
+    "price": 172.06,
+    "chg_pct": -0.41,
+    "vol": 21459.0,
+    "pe": 13.23,
+    "mcap_cr": 507.23
+  },
+  {
+    "name": "Elin Electronics",
+    "symbol": "ELINELECTRONICS.NS",
+    "price": 102.03,
+    "chg_pct": 0.27,
+    "vol": 830066.0,
+    "pe": 22.37,
+    "mcap_cr": 507.18
+  },
+  {
+    "name": "Australian Premium Solar",
+    "symbol": "AUSTRALIANPREMIUMSOLAR.NS",
+    "price": 251.4,
+    "chg_pct": -3.08,
+    "vol": 45500.0,
+    "pe": 9.04,
+    "mcap_cr": 506.82
+  },
+  {
+    "name": "Kanpur Plastipack",
+    "symbol": "KANPURPLASTIPACK.NS",
+    "price": 207.03,
+    "chg_pct": -1.21,
+    "vol": 17184.0,
+    "pe": 11.36,
+    "mcap_cr": 506.79
+  },
+  {
+    "name": "S Chand & Company",
+    "symbol": "SCHANDCOMPANY.NS",
+    "price": 143.07,
+    "chg_pct": 0.41,
+    "vol": 16990.0,
+    "pe": 6.9,
+    "mcap_cr": 504.64
+  },
+  {
+    "name": "Sukhjit Starch & Chemicals",
+    "symbol": "SUKHJITSTARCHCHEMICALS.NS",
+    "price": 161.2,
+    "chg_pct": -1.52,
+    "vol": 8798.0,
+    "pe": 15.0,
+    "mcap_cr": 503.65
+  }
+]
