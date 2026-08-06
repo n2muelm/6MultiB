@@ -88,6 +88,8 @@ def update_tradingview_watchlist(payload_symbols, accounts, watchlist_name=WATCH
         return False
 
     success_count = 0
+    target_names = ["multibaggers", "multbagger"]
+    
     for account in accounts:
         session = requests.Session()
         account_label = account["label"]
@@ -102,13 +104,13 @@ def update_tradingview_watchlist(payload_symbols, accounts, watchlist_name=WATCH
                 continue
 
             watchlists = resp.json()
-            wl_id = None
+            wl_ids = []
             for wl in watchlists:
-                if wl.get("name") == watchlist_name:
-                    wl_id = wl.get("id")
-                    break
+                wname = (wl.get("name") or "").lower()
+                if "mult" in wname:
+                    wl_ids.append((wl.get("id"), wl.get("name"), wl.get("symbols", [])))
 
-            if not wl_id:
+            if not wl_ids:
                 create_resp = session.post(
                     "https://www.tradingview.com/api/v1/symbols_list/custom/",
                     headers=headers,
@@ -116,15 +118,24 @@ def update_tradingview_watchlist(payload_symbols, accounts, watchlist_name=WATCH
                     timeout=15
                 )
                 if create_resp.ok:
-                    wl_id = create_resp.json().get("id")
-                else:
-                    continue
+                    wl_ids.append((create_resp.json().get("id"), watchlist_name, []))
 
-            update_url = f"https://www.tradingview.com/api/v1/symbols_list/custom/{wl_id}/replace/?unsafe=true"
-            up_resp = session.post(update_url, headers=headers, json=payload_symbols, timeout=15)
-            if up_resp.ok:
-                print(f"✅ {account_label}: Successfully updated Watchlist '{watchlist_name}'! (HTTP {up_resp.status_code})")
-                success_count += 1
+            for wl_id, w_name, existing_syms in wl_ids:
+                # DONT ERASE OLD SYMBOLS: preserve existing symbols that are not in payload_symbols
+                new_symbols_set = set(payload_symbols)
+                old_syms_clean = [s for s in existing_syms if not s.startswith("###") and s not in new_symbols_set]
+                
+                final_payload = list(payload_symbols)
+                if old_syms_clean:
+                    final_payload.append("###EXISTING WATCHLIST SYMBOLS")
+                    for osym in old_syms_clean:
+                        final_payload.append(osym)
+                        
+                update_url = f"https://www.tradingview.com/api/v1/symbols_list/custom/{wl_id}/replace/?unsafe=true"
+                up_resp = session.post(update_url, headers=headers, json=final_payload, timeout=15)
+                if up_resp.ok:
+                    print(f"✅ {account_label}: Successfully updated Watchlist '{w_name}' (ID: {wl_id}, preserved {len(old_syms_clean)} old symbols)!")
+                    success_count += 1
         except Exception:
             pass
 
