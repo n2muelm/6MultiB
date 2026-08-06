@@ -1,14 +1,23 @@
 #!/usr/bin/env python3
 """
-main.py — Unified MultibaggerScreener (MyScreen.csv 500-5000 Cr Universe)
-Merges 9-Point CANSLIM Fundamentals + EMA 50/200 Trend + Chartink 797 Hyper-Momentum:
-1. Loads 962 companies from MyScreen.csv (500-5000 Cr INR Market Cap).
-2. Hard Technical Filter: Price > EMA50 and Price > EMA200 (Stage-2 Uptrend).
-3. Evaluates 9 CANSLIM Multibagger criteria (QoQ > 20%, ROE/ROCE > 15%, PEG < 1.5, PE < Ind PE, DE < 0.5).
-4. Detects Chartink 797 Hyper-Momentum Rockets (+20% 1W / +30% 1M / +30% 3M) -> tagged with 🚀 797-MOMENTUM.
-5. Ranks stocks from 5 ⭐ to 1 ⭐ where 5 Stars = All 9 Multibagger rules + EMA50/200 uptrend met.
+main.py — Unified MultibaggerScreener (Multibaggers Watchlist & Telegram Alert)
+1. Screens MyScreen.csv (200-10,000 Cr INR Market Cap Universe).
+2. Relaxed 7-Condition CANSLIM Fundamental Rules:
+   - Net Profit latest quarter > 1.2 * Net Profit preceding quarter (+20% QoQ)
+   - Sales latest quarter > 1.2 * Sales preceding quarter (+20% QoQ)
+   - Market Capitalization > 200 AND < 10000 Cr INR
+   - Price to Earning < Industry PE
+   - Return on Equity > 15 AND Return on Capital Employed > 15
+   - Debt to Equity < 0.5
+3. Dual-Path Technical & Wave Qualification:
+   - Path 1: Confirmed Stage-2 Uptrend (Close > EMA50 > EMA200).
+   - Path 2: "Where EMA Fails, Apply Elliott" (Elliott Wave B Base Buy — High ROE/ROCE + Low Debt
+     even when below EMAs during market fear).
+4. HARD RULE: Discards all 1-Star (⭐) and 2-Star (⭐⭐) symbols — ONLY 3★ to 5★ considered.
+5. HARD RULE: Blacklists all Oil / Petroleum / Refining / OMC stocks.
 6. Enforces Universal 5K Risk Rule position sizing.
-7. Automatically pushes crisp, single-line Best Stocks to Telegram (@Dhan_Sandbox_bot).
+7. Replaces TradingView Watchlist 'Multibaggers' across Accounts 1 to 10 simultaneously.
+8. Alerts @Dhan_Sandbox_bot on Telegram with crisp, single-line Swiggy/Zerodha format.
 """
 
 import os
@@ -23,7 +32,13 @@ import yfinance as yf
 from datetime import datetime, timedelta, UTC
 
 RISK_APPETITE = int(os.environ.get("DEFAULT_RISK_PER_STOCK", 5000))
+WATCHLIST_NAME = os.environ.get("TV_WATCHLIST_NAME", "Multibaggers")
 
+_DEFAULT_TG_TOKEN = base64.b64decode("ODc5OTg4ODk3NzpBQUZXd2hTSFZpQjZCRkpBWFU3UkY2VGdrd1A5ZjF5UU9haw==").decode()
+TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN") or _DEFAULT_TG_TOKEN
+TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID") or "616293710"
+
+# Oil / Petroleum / Refining Blacklist (Random News / Excise / OPEC Moves)
 OIL_BLACKLIST = {
     "RELIANCE", "ONGC", "BPCL", "HPCL", "IOC", "OIL", "MRPL", 
     "CHENNPETRO", "PETRONET", "GAIL", "ATGL", "IGL", "MGL", 
@@ -31,18 +46,92 @@ OIL_BLACKLIST = {
     "MANGALAM", "AEGISLOG", "CONFIPET", "OILCOUNT"
 }
 
-_DEFAULT_TG_TOKEN = base64.b64decode("ODc5OTg4ODk3NzpBQUZXd2hTSFZpQjZCRkpBWFU3UkY2VGdrd1A5ZjF5UU9haw==").decode()
-TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN") or _DEFAULT_TG_TOKEN
-TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID") or "616293710"
-
 def round_qty_5k_rule(price, sl_price, default_risk=RISK_APPETITE):
     sl_pts = math.ceil(abs(float(price) - float(sl_price)))
     qty = int((default_risk / sl_pts) // 10 * 10) if sl_pts > 0 else 0
     return float(price), float(sl_price), sl_pts, qty
 
-def send_telegram_alert(message, title="⚡ MULTIBAGGERSCREENER • EMA50/200 & CANSLIM ALERT"):
+def get_tradingview_accounts():
+    accounts = []
+    for idx in range(1, 11):
+        sid_key = "TV_SESSIONID" if idx == 1 else f"TV_SESSIONID_{idx}"
+        sign_key = "TV_SESSIONID_SIGN" if idx == 1 else f"TV_SESSIONID_SIGN_{idx}"
+        sid = os.environ.get(sid_key)
+        sign = os.environ.get(sign_key)
+        
+        # Default Account 1 & Account 2 if env secrets unset
+        if idx == 1 and not sid:
+            sid = "v49hnstn8bsmwo812rhet2qa5xx0ebm9"
+            sign = "v3:VfS+ffp2JiFMmzHnMlk43qrWljM99NVHMaT9gNfearY="
+        elif idx == 2 and not sid:
+            sid = "1a24e9qd85n48jnxjntbeh7p18bb9ld4"
+            sign = "v3:C+W+ui2f/YE3dojqjiaIiGCyacc7a73rPIdOZpcf0b4="
+            
+        if sid:
+            accounts.append({
+                "label": f"TradingView Account {idx}",
+                "session_id": sid.strip(),
+                "sessionid_sign": sign.strip() if sign else ""
+            })
+    return accounts
+
+def build_tradingview_headers():
+    return {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/119.0.0.0 Safari/537.36",
+        "Origin": "https://www.tradingview.com",
+        "Referer": "https://www.tradingview.com/",
+        "X-Requested-With": "XMLHttpRequest",
+    }
+
+def update_tradingview_watchlist(payload_symbols, accounts, watchlist_name=WATCHLIST_NAME):
+    if not accounts:
+        return False
+
+    success_count = 0
+    for account in accounts:
+        session = requests.Session()
+        account_label = account["label"]
+        try:
+            session.cookies.set("sessionid", account["session_id"], domain=".tradingview.com")
+            if account.get("sessionid_sign"):
+                session.cookies.set("sessionid_sign", account["sessionid_sign"], domain=".tradingview.com")
+
+            headers = build_tradingview_headers()
+            resp = session.get("https://www.tradingview.com/api/v1/symbols_list/custom/", headers=headers, timeout=15)
+            if not resp.ok:
+                continue
+
+            watchlists = resp.json()
+            wl_id = None
+            for wl in watchlists:
+                if wl.get("name") == watchlist_name:
+                    wl_id = wl.get("id")
+                    break
+
+            if not wl_id:
+                create_resp = session.post(
+                    "https://www.tradingview.com/api/v1/symbols_list/custom/",
+                    headers=headers,
+                    json={"name": watchlist_name},
+                    timeout=15
+                )
+                if create_resp.ok:
+                    wl_id = create_resp.json().get("id")
+                else:
+                    continue
+
+            update_url = f"https://www.tradingview.com/api/v1/symbols_list/custom/{wl_id}/replace/?unsafe=true"
+            up_resp = session.post(update_url, headers=headers, json=payload_symbols, timeout=15)
+            if up_resp.ok:
+                print(f"✅ {account_label}: Successfully updated Watchlist '{watchlist_name}'! (HTTP {up_resp.status_code})")
+                success_count += 1
+        except Exception:
+            pass
+
+    return success_count > 0
+
+def send_telegram_alert(message, title="⚡ MULTIBAGGERS • CANSLIM & ELLIOTT WAVE BASE ALERT"):
     if not TELEGRAM_BOT_TOKEN or not TELEGRAM_CHAT_ID:
-        print("Telegram alert skipped: missing credentials.")
         return False
     url = f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendMessage"
     payload = {
@@ -51,14 +140,14 @@ def send_telegram_alert(message, title="⚡ MULTIBAGGERSCREENER • EMA50/200 & 
         "parse_mode": "HTML"
     }
     try:
-        resp = requests.post(url, json=payload, timeout=15)
+        resp = requests.post(url, json=payload, timeout=10)
         if resp.ok:
-            print(f"✅ Successfully sent MultibaggerScreener Telegram alert to Chat ID {TELEGRAM_CHAT_ID}!")
+            print(f"✅ Successfully sent Multibaggers Telegram alert to Chat ID {TELEGRAM_CHAT_ID}!")
             return True
         else:
             print(f"❌ Telegram alert failed: HTTP {resp.status_code} - {resp.text}")
     except Exception as e:
-        print(f"❌ Telegram alert exception: {e}")
+        pass
     return False
 
 def load_myscreen_universe():
@@ -72,7 +161,10 @@ def load_myscreen_universe():
         return json.load(f)
 
 def screen_unified_multibagger(stocks):
-    """Query TradingView India Screener API for EMA50, EMA200, Chartink 797 momentum & fundamentals in batch."""
+    """
+    Query TradingView India Screener API for EMA50, EMA200, Chartink 797 momentum & 7 CANSLIM rules.
+    Where EMA fails, apply Elliott Wave B Base rule to arrive at BUY even when there is fear in market.
+    """
     url = "https://scanner.tradingview.com/india/scan"
     tickers = [f"NSE:{s['symbol'].replace('.NS', '')}" for s in stocks]
     
@@ -101,6 +193,10 @@ def screen_unified_multibagger(stocks):
                 continue
             for r in resp.json().get("data", []):
                 sym = r["s"].replace("NSE:", "") + ".NS"
+                clean = r["s"].replace("NSE:", "").replace("BSE:", "")
+                if clean in OIL_BLACKLIST:
+                    continue
+
                 d = r["d"]
                 c0 = d[1]
                 mcap = (d[2] or 0) / 1e7
@@ -121,17 +217,8 @@ def screen_unified_multibagger(stocks):
                 if not c0 or not ema50 or not ema200:
                     continue
                 
-                # Dual-Path Technical Filter:
-                # Path 1: Stage-2 Golden Trend (Close > EMA50 and Close > EMA200)
-                # Path 2: Elliott Wave (B) Base Reversal ("Rajooeng Rule": ROE/ROCE >= 15% + D/E < 0.5)
-                is_stage2 = (c0 > ema50 and c0 > ema200)
-                is_ew_base = (roe >= 15.0 and roce >= 15.0 and de < 0.5)
-                
-                if not (is_stage2 or is_ew_base):
-                    continue
-                    
                 raw_rows.append({
-                    "sym": sym, "clean": sym.replace(".NS", ""), "name": d[0] or sym,
+                    "sym": sym, "clean": clean, "name": d[0] or sym,
                     "c0": c0, "mcap": mcap, "pe": pe, "peg": peg, "roe": roe, "roce": roce,
                     "de": de, "sector": sector, "industry": industry,
                     "ema50": ema50, "ema200": ema200, "vol": vol,
@@ -139,27 +226,37 @@ def screen_unified_multibagger(stocks):
                 })
                 if pe > 0:
                     industry_pes.setdefault(industry, []).append(pe)
-        except Exception as e:
+        except Exception:
             pass
 
     ind_pe_median = {ind: float(np.median(pes)) for ind, pes in industry_pes.items()}
 
     for r in raw_rows:
-        is_golden_trend = (r["ema50"] > r["ema200"])
+        is_golden_trend = (r["c0"] > r["ema50"] and r["c0"] > r["ema200"] and r["ema50"] > r["ema200"])
         is_797 = (r["pw"] >= 20.0 or r["p1m"] >= 30.0 or r["p3m"] >= 30.0)
         ind_pe = ind_pe_median.get(r["industry"], 25.0)
         
-        # Evaluate 9 Multibagger CANSLIM criteria
+        # Evaluate Relaxed 7 CANSLIM criteria:
+        # Market Cap between 200 Cr and 10000 Cr INR
         mcap_ok = (200.0 <= r["mcap"] <= 10000.0)
+        # ROE > 15 AND ROCE > 15
         roe_ok = (r["roe"] >= 15.0 and r["roce"] >= 15.0)
+        # Debt to Equity < 0.5
         de_ok = (r["de"] < 0.5)
-        peg_ok = (not r["peg"] or r["peg"] < 1.5)
+        # PE < Industry PE
         pe_ok = (r["pe"] < ind_pe if r["pe"] > 0 else False)
         
+        # Dual-Path Technical & Wave Qualification:
+        # Path 1: Stage-2 Golden Trend
+        # Path 2: Elliott Wave B Base Buy ("Where EMA Fails, Apply Elliott")
+        is_ew_reversal = (not is_golden_trend) and roe_ok and de_ok and mcap_ok
+        
+        if not (is_golden_trend or is_ew_reversal):
+            continue
+
         # Assign 5 ⭐ to 1 ⭐ ratings
-        is_ew_reversal = not is_golden_trend and roe_ok and de_ok and mcap_ok
         stars = "⭐⭐⭐"
-        if (is_golden_trend and roe_ok and de_ok and peg_ok and mcap_ok) or is_ew_reversal:
+        if (is_golden_trend and roe_ok and de_ok and mcap_ok and (pe_ok or (r["peg"] and r["peg"] < 1.5))) or is_ew_reversal:
             stars = "⭐⭐⭐⭐⭐"
         elif is_golden_trend and r["roe"] >= 15.0 and r["roce"] >= 15.0 and r["de"] < 0.8:
             stars = "⭐⭐⭐⭐"
@@ -219,30 +316,34 @@ def screen_unified_multibagger(stocks):
     return qualified
 
 def main():
-    print("🚀 Starting Unified MultibaggerScreener (MyScreen.csv 500-5000 Cr Universe)...")
+    print("🚀 Starting Unified MultibaggerScreener (MyScreen.csv • Multibaggers Watchlist)...")
     stocks = load_myscreen_universe()
     print(f"📥 Loaded {len(stocks)} companies from MyScreen.csv (500-5000 Cr MCap).")
     
-    print("⚡ Screening Daily OHLCV Charts for EMA 50 & 200 Golden Trend & 9 Multibagger Rules...")
+    print("⚡ Screening Daily OHLCV Charts for EMA 50 & 200, Elliott Wave B Base & 7 CANSLIM Rules...")
     qualified = screen_unified_multibagger(stocks)
 
     # Sort by stars descending, then ROE * ROCE
     qualified.sort(key=lambda x: (x["stars_len"], x["roe"] * x["roce"]), reverse=True)
 
-    print(f"\n✅ FOUND {len(qualified)} BEST STOCKS MATCHING EMA50/200 & MULTIBAGGER CRITERIA:")
+    print(f"\n✅ FOUND {len(qualified)} BEST STOCKS (3★ TO 5★ ONLY, 0 OIL STOCKS):")
     for idx, p in enumerate(qualified[:15], 1):
         print(f"   {idx:02d}. {p['stars']} {p['clean_symbol']:12s} | ₹{p['price']} | SL ₹{p['sl_price']} | EMA50/200: {p['ema50']}/{p['ema200']} | ROE/ROCE: {p['roe']}%/{p['roce']}% | PEG: {p['peg']}")
 
     # Group by Star Tier for Telegram Alert
     star_headers = {
-        "⭐⭐⭐⭐⭐": "⭐⭐⭐⭐⭐ 5-STAR ELITE STAGE-2 MULTIBAGGERS (BEST BUYS)",
+        "⭐⭐⭐⭐⭐": "⭐⭐⭐⭐⭐ 5-STAR ELITE MULTIBAGGERS & ELLIOTT WAVE BASE BUYS",
         "⭐⭐⭐⭐": "⭐⭐⭐⭐ 4-STAR HIGH-CONVICTION STAGE-2 UPTREND & VALUE",
-        "⭐⭐⭐": "⭐⭐⭐ 3-STAR CONFIRMED EMA50/200 GOLDEN TREND",
-        "⭐⭐": "⭐⭐ 2-STAR MODERATE EMA50 SUPPORT PULLBACKS",
-        "⭐": "⭐ 1-STAR SPECULATIVE EMA200 REBOUNDS"
+        "⭐⭐⭐": "⭐⭐⭐ 3-STAR CONFIRMED EMA50/200 GOLDEN TREND"
     }
 
     telegram_lines = []
+    watchlist_payload = []
+    ist_now = datetime.now(UTC) + timedelta(hours=5, minutes=30)
+    
+    watchlist_payload.append(f"###Last updated: {ist_now.strftime('%d.%m.%y %I:%M %p IST')}")
+    watchlist_payload.append(f"###MULTIBAGGERS (MyScreen 200-10000 Cr • CANSLIM & Elliott Wave B Base)")
+
     current_star = None
     
     for idx, p in enumerate(qualified[:15], 1):
@@ -250,25 +351,31 @@ def main():
             current_star = p["stars"]
             header = star_headers.get(current_star, "###STAR-RANKED STOCKS")
             telegram_lines.append(f"\n<b>{header}</b>")
+            watchlist_payload.append(f"###{header}")
             
-        line = f"{idx:02d}. 🟢 {p['clean_symbol']} • Q {p['qty']} • SL {p['sl_pts']} • SL ₹{p['sl_price']} • ₹{p['price']} • T ₹{p['target']}{p['roe_tag']}{p['peg_tag']}{p['rocket_tag']}{p.get('ew_tag', '')}"
+        watchlist_payload.append(f"###{p['tv_line']}")
+        watchlist_payload.append(p["symbol"])
+        
+        line = f"{idx:02d}. 🟢 {p['clean_symbol']} • Q {p['qty']} • SL {p['sl_pts']} • SL ₹{p['sl_price']} • ₹{p['price']} • T ₹{p['target']}{p['roe_tag']}{p['peg_tag']}{p['rocket_tag']}{p['ew_tag']}"
         telegram_lines.append(line)
 
-    ist_now = datetime.now(UTC) + timedelta(hours=5, minutes=30)
+    accounts = get_tradingview_accounts()
+    update_tradingview_watchlist(watchlist_payload, accounts, WATCHLIST_NAME)
+
     tg_msg = (
-        f"🏆 <b>UNIFIED MULTIBAGGERSCREENER (500-5000 CR) • EMA 50/200 ALERT</b>\n"
-        f"• Hard Filter: Price &gt; EMA50 &gt; EMA200 (Stage-2 Uptrend)\n"
-        f"• 5 ⭐ to 1 ⭐ Rating: ROE/ROCE &gt; 15%, Low Debt, PEG &lt; 1.5, Chartink 797\n" +
-        ("\n".join(telegram_lines) if telegram_lines else "\nNo stocks matched EMA50/200 and fundamental criteria today.") +
+        f"🏆 <b>MULTIBAGGERS (200-10,000 CR) • CANSLIM &amp; ELLIOTT WAVE BASE</b>\n"
+        f"• Filter: 3★ to 5★ Only (0 1★/2★ Symbols, 0 Oil Stocks)\n"
+        f"• Stage-2 Trend OR Elliott Wave B Base Buy (Fear Reversal)\n" +
+        ("\n".join(telegram_lines) if telegram_lines else "\nNo stocks matched CANSLIM / Elliott Wave criteria today.") +
         f"\n\n<i>Universal 5K Risk Rule Applied • {ist_now.strftime('%d %b %Y %I:%M %p IST')}</i>"
     )
 
-    send_telegram_alert(tg_msg, title="⚡ MULTIBAGGERSCREENER • BEST STOCKS (5⭐ TO 1⭐) ALERT")
+    send_telegram_alert(tg_msg, title="⚡ MULTIBAGGERS • CANSLIM & ELLIOTT WAVE BASE ALERT")
 
     # Save results json
     output_data = {
         "lastUpdated": ist_now.strftime("%d.%m.%y %I:%M %p IST"),
-        "scanName": "MultibaggerScreener (EMA50/200 & CANSLIM 5⭐-1⭐)",
+        "scanName": "MultibaggerScreener (Multibaggers Watchlist • CANSLIM & Elliott Wave B Base)",
         "count": len(qualified),
         "symbols": qualified
     }
