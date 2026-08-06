@@ -121,9 +121,15 @@ def update_tradingview_watchlist(payload_symbols, accounts, watchlist_name=WATCH
                     wl_ids.append((create_resp.json().get("id"), watchlist_name, []))
 
             for wl_id, w_name, existing_syms in wl_ids:
-                # DONT ERASE OLD SYMBOLS: preserve existing symbols that are not in payload_symbols
                 new_symbols_set = set(payload_symbols)
-                old_syms_clean = [s for s in existing_syms if not s.startswith("###") and s not in new_symbols_set]
+                old_syms_clean = []
+                for s in existing_syms:
+                    if s.startswith("###") or s in new_symbols_set:
+                        continue
+                    clean_s = s.replace(".NS", "").replace(".BO", "").replace(".I", "").replace("NSE:", "").replace("BSE:", "")
+                    norm_s = f"NSE:{clean_s}"
+                    if norm_s not in new_symbols_set and norm_s not in old_syms_clean:
+                        old_syms_clean.append(norm_s)
                 
                 final_payload = list(payload_symbols)
                 if old_syms_clean:
@@ -282,10 +288,15 @@ def screen_unified_multibagger(stocks):
         if stars in ["⭐", "⭐⭐"] or r["clean"] in OIL_BLACKLIST:
             continue
 
-        ew_tag = " • 🌊 ELLIOTT WAVE (B) BASE BUY" if is_ew_reversal else ""
-        rocket_tag = " • 🚀 797-MOMENTUM" if is_797 else ""
-        roe_tag = f" • ROE {r['roe']}%" if r["roe"] > 0 else ""
-        peg_tag = f" • PEG {round(r['peg'], 2)}" if r["peg"] > 0 else ""
+        roe_val = round(float(r["roe"]), 1) if r["roe"] else 0.0
+        roce_val = round(float(r["roce"]), 1) if r["roce"] else 0.0
+        peg_val = round(float(r["peg"]), 2) if r["peg"] else 0.0
+        de_val = round(float(r["de"]), 2) if r["de"] is not None else 0.0
+
+        ew_tag = " • 🌊 EW BASE" if is_ew_reversal else ""
+        rocket_tag = " • 🚀 797" if is_797 else ""
+        roe_tag = f" • ROE {roe_val}%" if roe_val > 0 else ""
+        peg_tag = f" • PEG {peg_val}" if peg_val > 0 else ""
         
         # Position Sizing: Use EMA50 for Stage 2, or Wave 5 low (10% stop) for Elliott Wave Base
         sl_price = min(r["c0"] * 0.97, r["ema50"] * 0.995) if not is_ew_reversal else r["c0"] * 0.90
@@ -294,18 +305,19 @@ def screen_unified_multibagger(stocks):
             continue
 
         target = int(round(entry + 2.5 * sl_pts)) if not is_ew_reversal else int(round(entry + 3.5 * sl_pts))
+        tv_symbol = f"NSE:{r['clean']}"
         
         qualified.append({
-            "symbol": r["sym"],
+            "symbol": tv_symbol,
             "clean_symbol": r["clean"],
             "name": r["name"],
             "mcap_cr": round(r["mcap"], 1),
             "pe": round(r["pe"], 1),
             "ind_pe": round(ind_pe, 1),
-            "peg": round(r["peg"], 2),
-            "roe": round(r["roe"], 1),
-            "roce": round(r["roce"], 1),
-            "de": round(r["de"], 2),
+            "peg": peg_val,
+            "roe": roe_val,
+            "roce": roce_val,
+            "de": de_val,
             "price": int(round(entry)),
             "sl_price": int(round(stop)),
             "sl_pts": sl_pts,
