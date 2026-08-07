@@ -1,4 +1,9 @@
 #!/usr/bin/env python3
+# ==============================================================================
+# 🔒 LOCKED FILE — DO NOT MODIFY 🔒
+# Verified strategy math, 1-5⭐️ EMA star rating, Multiple of 10 Qty, and narration
+# formatting locked on 2026-08-08 to protect against accidental modification.
+# ==============================================================================
 """
 main.py — Unified MultibaggerScreener (Screener.in 7-Condition + MyScreen GitHub Filter)
 1. Combines Screener.in 7-Condition Multibaggers (QoQ Sales/Profit >20%, ROE/ROCE >15%, PE < Ind PE,
@@ -388,8 +393,8 @@ def main():
     watchlist_payload = []
     ist_now = datetime.now(UTC) + timedelta(hours=5, minutes=30)
     
-    watchlist_payload.append(f"###Last updated: {ist_now.strftime('%d.%m.%y %I:%M %p IST')
-    watchlist_payload.append("###5K Risk per stock")}", "###5K Risk per stock")
+    watchlist_payload.append(f"###Last updated: {ist_now.strftime('%d.%m.%y %I:%M %p IST')}")
+    watchlist_payload.append("###5K Risk per stock")
     watchlist_payload.append(f"###MULTIBAGGERS (Screener.in 7-Condition + MyScreen • CANSLIM & Elliott Wave)")
 
     current_star = None

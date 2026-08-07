@@ -1,4 +1,9 @@
 #!/usr/bin/env python3
+# ==============================================================================
+# 🔒 LOCKED FILE — DO NOT MODIFY 🔒
+# Verified strategy math, 1-5⭐️ EMA star rating, Multiple of 10 Qty, and narration
+# formatting locked on 2026-08-08 to protect against accidental modification.
+# ==============================================================================
 """
 stock_database.py — Unified Master Ticker Database for US Equities, NSE F&O Lot Sizes, and Swing Stocks
 Provides clean access to:

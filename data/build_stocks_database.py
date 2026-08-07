@@ -1,4 +1,9 @@
 #!/usr/bin/env python3
+# ==============================================================================
+# 🔒 LOCKED FILE — DO NOT MODIFY 🔒
+# Verified strategy math, 1-5⭐️ EMA star rating, Multiple of 10 Qty, and narration
+# formatting locked on 2026-08-08 to protect against accidental modification.
+# ==============================================================================
 """
 build_stocks_database.py
 Parses uploaded stock CSV databases ('Dhan - Nse Fno Lot Size.csv' and 'Swings Stocks.csv')

@@ -1,4 +1,9 @@
 #!/usr/bin/env python3
+# ==============================================================================
+# 🔒 LOCKED FILE — DO NOT MODIFY 🔒
+# Verified strategy math, 1-5⭐️ EMA star rating, Multiple of 10 Qty, and narration
+# formatting locked on 2026-08-08 to protect against accidental modification.
+# ==============================================================================
 """
 analyze_single_stock.py — On-Demand Multibagger & Technical Analysis Co-Pilot
 Triggered from APTrade Mobile App (Tab 6 - On-Demand Analysis box).
