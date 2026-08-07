@@ -39,14 +39,15 @@ def round_qty_usd_rule(price, sl_price, default_risk=RISK_USD):
     qty = max(1, int(math.floor(default_risk / sl_pts))) if sl_pts > 0 else 0
     return float(price), float(sl_price), sl_pts, qty
 
-def send_telegram_alert(message, title="⚡ ON-DEMAND MULTIBAGGER ANALYSIS ALERT"):
+def send_telegram_alert(message, title=None):
     if not TELEGRAM_BOT_TOKEN or not TELEGRAM_CHAT_ID:
         print("Telegram alert skipped: missing credentials.")
         return False
     url = f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendMessage"
+    text_content = f"<b>{title}</b>\n\n{message}" if title else message
     payload = {
         "chat_id": TELEGRAM_CHAT_ID,
-        "text": f"<b>{title}</b>\n\n{message}",
+        "text": text_content,
         "parse_mode": "HTML"
     }
     try:
@@ -216,7 +217,7 @@ def analyze_stock(symbol, market="IN"):
         f"<i>{risk_label} Applied • {ist_now.strftime('%d %b %Y %I:%M %p IST')}</i>"
     )
 
-    send_telegram_alert(msg, title=f"⚡ ON-DEMAND ANALYSIS • {clean_sym}")
+    send_telegram_alert(msg, title=f"ON-DEMAND ANALYSIS • {clean_sym}")
     print("✅ Analysis completed and sent to Telegram!")
     return True
 

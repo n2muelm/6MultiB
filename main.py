@@ -147,13 +147,14 @@ def update_tradingview_watchlist(payload_symbols, accounts, watchlist_name=WATCH
 
     return success_count > 0
 
-def send_telegram_alert(message, title="⚡ MULTIBAGGERS • CANSLIM & ELLIOTT WAVE BASE ALERT"):
+def send_telegram_alert(message, title=None):
     if not TELEGRAM_BOT_TOKEN or not TELEGRAM_CHAT_ID:
         return False
     url = f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendMessage"
+    text_content = f"<b>{title}</b>\n\n{message}" if title else message
     payload = {
         "chat_id": TELEGRAM_CHAT_ID,
-        "text": f"<b>{title}</b>\n\n{message}",
+        "text": text_content,
         "parse_mode": "HTML"
     }
     try:
@@ -389,28 +390,26 @@ def main():
     for idx, p in enumerate(qualified[:15], 1):
         if p["stars"] != current_star:
             current_star = p["stars"]
-            header = star_headers.get(current_star, "###STAR-RANKED STOCKS")
-            telegram_lines.append(f"\n<b>{header}</b>")
+            header = star_headers.get(current_star, "STAR-RANKED STOCKS")
             watchlist_payload.append(f"###{header}")
+            clean_header = f"{current_star}-STAR STOCKS" if isinstance(current_star, int) else "STAR-RANKED STOCKS"
+            telegram_lines.append(f"<b>{clean_header}</b>")
             
         watchlist_payload.append(f"###{p['tv_line']}")
         watchlist_payload.append(p["symbol"])
         
-        line = f"{idx:02d}. 🟢 {p['clean_symbol']} • Q {p['qty']} • SL {p['sl_pts']} • SL ₹{p['sl_price']} • ₹{p['price']} • T ₹{p['target']}{p['roe_tag']}{p['peg_tag']}{p['rocket_tag']}{p['ew_tag']}{p['screener_tag']}"
+        line = f"{idx:02d}. 🟢 {p['clean_symbol']} • Q {p['qty']} • SL {p['sl_pts']} • SL ₹{p['sl_price']} • ₹{p['price']}"
         telegram_lines.append(line)
 
     accounts = get_tradingview_accounts()
     update_tradingview_watchlist(watchlist_payload, accounts, WATCHLIST_NAME)
 
     tg_msg = (
-        f"🏆 <b>MULTIBAGGERS (200-10,000 CR) • SCREENER.IN &amp; GITHUB FILTER</b>\n"
-        f"• 7-Condition CANSLIM + EMA50/200 Trend OR Elliott Wave B Base\n"
-        f"• Filter: 3★ to 5★ Only (0 1★/2★ Symbols, 0 Oil Stocks)\n" +
-        ("\n".join(telegram_lines) if telegram_lines else "\nNo stocks matched CANSLIM / Elliott Wave criteria today.") +
-        f"\n\n<i>Universal 5K Risk Rule Applied • {ist_now.strftime('%d %b %Y %I:%M %p IST')}</i>"
-    )
+        f"<b>10MULTI • MULTIBAGGERS</b>\n\n" +
+        ("\n".join(telegram_lines) if telegram_lines else "No stocks matched CANSLIM / Elliott Wave criteria today.")
+    ).strip()
 
-    send_telegram_alert(tg_msg, title="⚡ MULTIBAGGERS • CANSLIM & ELLIOTT WAVE BASE ALERT")
+    send_telegram_alert(tg_msg, title=None)
 
     # Save results json
     output_data = {
