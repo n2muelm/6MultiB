@@ -388,7 +388,8 @@ def main():
     watchlist_payload = []
     ist_now = datetime.now(UTC) + timedelta(hours=5, minutes=30)
     
-    watchlist_payload.append(f"###Last updated: {ist_now.strftime('%d.%m.%y %I:%M %p IST')}")
+    watchlist_payload.append(f"###Last updated: {ist_now.strftime('%d.%m.%y %I:%M %p IST')
+    watchlist_payload.append("###5K Risk per stock")}", "###5K Risk per stock")
     watchlist_payload.append(f"###MULTIBAGGERS (Screener.in 7-Condition + MyScreen • CANSLIM & Elliott Wave)")
 
     current_star = None
