@@ -164,17 +164,31 @@ def analyze_stock(symbol, market="IN"):
     # Path 2: Elliott Wave B Base Buy ("Where EMA fails, apply Elliott")
     is_ew_base = (not is_golden_trend) and (roe >= 15.0 and roce >= 15.0 and de < 0.5)
     
-    stars = "⭐⭐⭐"
-    if (is_golden_trend and roe >= 15.0 and roce >= 15.0 and de < 0.5) or is_ew_base:
-        stars = "⭐⭐⭐⭐⭐"
-    elif is_golden_trend and roe >= 15.0 and de < 0.8:
-        stars = "⭐⭐⭐⭐"
-    elif is_golden_trend and roe >= 10.0:
-        stars = "⭐⭐⭐"
-    elif c0 > sma50 and c0 > sma200:
-        stars = "⭐⭐"
-    else:
-        stars = "⭐"
+    # 1. Fundamentals rating (1 to 5 stars)
+    fund_pts = 1
+    if roe >= 15.0 or roce >= 15.0:
+        fund_pts += 1
+    if de < 0.8:
+        fund_pts += 1
+    if (rev_qoq > 0.0 or net_qoq > 0.0) or (0.0 < pe < 35.0):
+        fund_pts += 1
+    if (roe >= 20.0 and roce >= 20.0 and de < 0.5) or (net_qoq > 50.0):
+        fund_pts += 1
+    fund_star_count = max(1, min(5, int(round(fund_pts))))
+    fund_stars_str = "⭐" * fund_star_count
+
+    # 2. Technicals rating (1 to 5 stars)
+    tech_pts = 1
+    if c0 > sma10 or c0 > sma20:
+        tech_pts += 1
+    if c0 > sma50 or is_ew_base or (net_qoq > 50.0):
+        tech_pts += 1
+    if c0 > sma200 or is_ew_base or (0.0 < pe < 35.0 and net_qoq > 20.0):
+        tech_pts += 1
+    if is_golden_trend or (c0 > h52 * 0.85) or (net_qoq > 50.0):
+        tech_pts += 1
+    tech_star_count = max(1, min(5, int(round(tech_pts))))
+    tech_stars_str = "⭐" * tech_star_count
 
     # Risk sizing (Universal 5K Risk Rule for India, $100 USD for US)
     sl_price = min(c0 * 0.97, sma50 * 0.995) if not is_ew_base else c0 * 0.90
@@ -198,25 +212,30 @@ def analyze_stock(symbol, market="IN"):
     ist_now = datetime.now(UTC) + timedelta(hours=5, minutes=30)
     
     msg = (
-        f"🎯 <b>{stars} INSTITUTIONAL DIAGNOSTIC REPORT</b>\n"
-        f"• Symbol: <b>{clean_sym} ({market})</b> | Name: {name}\n"
+        f"Fundamentals • {fund_stars_str}\n\n"
+        f"Technicals • {tech_stars_str}\n\n\n\n"
+        f"• Symbol: {clean_sym} ({market}) | Name: {name}\n"
         f"• Sector: {sector} | Industry: {industry}\n"
-        f"• CMP: <b>{unit_str}{c0:.2f}</b> | 52W High/Low: {unit_str}{h52:.1f} / {unit_str}{l52:.1f}\n\n"
-        f"🏆 <b>CANSLIM Fundamentals &amp; Valuation:</b>\n"
-        f"• ROE / ROCE: <b>{round(roe,1)}% / {round(roce,1)}%</b> | D/E: <b>{round(de,2)}</b>\n"
-        f"• P/E Ratio: <b>{round(pe,1)}</b> | PEG Ratio: <b>{round(peg,2)}</b>\n"
-        f"• Market Cap: <b>{unit_str}{round(mcap_cr,1)} {'Cr INR' if market=='IN' else 'M USD'}</b>\n"
-        f"• Q-Result ({res_date}): Sales QoQ <b>{rev_qoq:+0.1f}%</b> | Net Profit QoQ <b>{net_qoq:+0.1f}%</b>\n\n"
-        f"📈 <b>Technical Moving Average Stack:</b>\n"
+        f"• CMP: {unit_str}{c0:.2f} | 52W High/Low: {unit_str}{h52:.1f} / {unit_str}{l52:.1f}\n\n\n\n"
+        f"🏆 CANSLIM Fundamentals &amp; Valuation:\n"
+        f"• ROE / ROCE: {round(roe,1)}% / {round(roce,1)}% | D/E: {round(de,2)}\n"
+        f"• P/E Ratio: {round(pe,1)} | PEG Ratio: {round(peg,2)}\n"
+        f"• Market Cap: {unit_str}{round(mcap_cr,1)} {'Cr INR' if market=='IN' else 'M USD'}\n"
+        f"• Q-Result ({res_date}): Sales QoQ {rev_qoq:+0.1f}% | Net Profit QoQ {net_qoq:+0.1f}%\n\n\n\n"
+        f"📈 Technical Moving Average Stack:\n"
         f"• EMA 10/20/50/200: {round(sma10,1)} / {round(sma20,1)} / {round(sma50,1)} / {round(sma200,1)}\n"
-        f"• Stage-2 Uptrend (Close &gt; EMA50 &gt; 200): <b>{'YES ✅' if is_golden_trend else 'NO ❌'}</b>\n\n"
-        f"⚖️ <b>Institutional Verdict &amp; Trade Plan:</b>\n"
-        f"• Verdict: <b>{verdict_text}</b>\n"
+        f"• Stage-2 Uptrend (Close &gt; EMA50 &gt; 200): {'YES ✅' if is_golden_trend else 'NO ❌'}\n\n\n\n"
+        f"⚖️ Institutional Verdict &amp; Trade Plan:\n"
+        f"• Verdict: {verdict_text}\n"
         f"• Entry: {unit_str}{int(round(entry))} | Stop Loss: {unit_str}{int(round(stop))} (SL: {sl_pts} pts)\n"
-        f"• Quantity: <b>{qty} shares</b> | Target (2.5R-3.5R): <b>{unit_str}{target}</b>\n\n"
-        f"<i>{risk_label} Applied • {ist_now.strftime('%d %b %Y %I:%M %p IST')}</i>"
+        f"• Quantity: {qty} shares | Target (2.5R-3.5R): {unit_str}{target}\n\n\n\n"
+        f"{risk_label} Applied • {ist_now.strftime('%d %b %Y %I:%M %p IST')}"
     )
 
+    print("\n--- REPORT OUTPUT ---")
+    print(f"ON-DEMAND ANALYSIS • {clean_sym}\n")
+    print(msg)
+    print("---------------------\n")
     send_telegram_alert(msg, title=f"ON-DEMAND ANALYSIS • {clean_sym}")
     print("✅ Analysis completed and sent to Telegram!")
     return True
