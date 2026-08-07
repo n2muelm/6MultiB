@@ -22,6 +22,12 @@ import pandas as pd
 import yfinance as yf
 from datetime import datetime, timedelta, UTC
 
+try:
+    from tradingview_api import fetch_ohlcv_robust
+    _TV_API_AVAILABLE = True
+except Exception:
+    _TV_API_AVAILABLE = False
+
 RISK_APPETITE = int(os.environ.get("DEFAULT_RISK_PER_STOCK", 5000))
 RISK_USD = 100.0
 
@@ -143,7 +149,14 @@ def analyze_stock(symbol, market="IN"):
         pass
 
     # 3. Technical OHLCV & Moving Averages
-    df = yf.download(yf_sym, period="300d", interval="1d", progress=False, multi_level_index=False).dropna(subset=["Close"])
+    df = None
+    if _TV_API_AVAILABLE:
+        try:
+            df = fetch_ohlcv_robust(symbol, exchange=("NSE" if market=="IN" else "NASDAQ"), interval="1D", n_bars=300)
+        except Exception:
+            pass
+    if df is None or df.empty:
+        df = yf.download(yf_sym, period="300d", interval="1d", progress=False, multi_level_index=False).dropna(subset=["Close"])
     if df.empty:
         print(f"❌ Error: Could not fetch price history for {yf_sym}")
         return False

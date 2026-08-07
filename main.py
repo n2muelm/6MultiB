@@ -24,6 +24,12 @@ import pandas as pd
 import yfinance as yf
 from datetime import datetime, timedelta, UTC
 
+try:
+    from tradingview_api import fetch_ohlcv_robust
+    _TV_API_AVAILABLE = True
+except Exception:
+    _TV_API_AVAILABLE = False
+
 RISK_APPETITE = int(os.environ.get("DEFAULT_RISK_PER_STOCK", 5000))
 WATCHLIST_NAME = os.environ.get("TV_WATCHLIST_NAME", "Multibaggers")
 
