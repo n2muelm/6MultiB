@@ -1,6 +1,6 @@
-# MultibaggerScreener — Unified NSE/BSE Multibagger & EMA 50/200 Engine
+# 6MultiB — Unified NSE/BSE Multibagger & EMA 50/200 Engine
 
-**MultibaggerScreener** (`n2mu2/MultibaggerScreener`) is our master quantitative screening engine tailored for your **`MyScreen.csv`** universe of 962 Indian Small/Mid-Cap Companies (₹500 to ₹5,000 Crore Market Cap).
+**MultibaggerScreener** (`n2mu2/6MultiB`) is our master quantitative screening engine tailored for your **`MyScreen.csv`** universe of 962 Indian Small/Mid-Cap Companies (₹500 to ₹5,000 Crore Market Cap).
 
 It merges **9-Point CANSLIM Fundamentals**, **Hard EMA 50 & EMA 200 Stage-2 Trend Filtering**, and **Chartink 797 Hyper-Momentum Rocket Detection** into a single 2-second automated workflow.
 

@@ -36,7 +36,7 @@ except Exception:
     _TV_API_AVAILABLE = False
 
 RISK_APPETITE = int(os.environ.get("DEFAULT_RISK_PER_STOCK", 5000))
-WATCHLIST_NAME = os.environ.get("TV_WATCHLIST_NAME", "7MultiB")
+WATCHLIST_NAME = os.environ.get("TV_WATCHLIST_NAME", "6MultiB")
 
 _DEFAULT_TG_TOKEN = base64.b64decode("ODc5OTg4ODk3NzpBQUZXd2hTSFZpQjZCRkpBWFU3UkY2VGdrd1A5ZjF5UU9haw==").decode()
 TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN") or _DEFAULT_TG_TOKEN
