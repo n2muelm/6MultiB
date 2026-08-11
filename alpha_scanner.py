@@ -12,6 +12,7 @@
 # ============================================================
 
 import argparse
+import io
 import requests
 import json
 import time
@@ -29,6 +30,7 @@ from http.server import HTTPServer, BaseHTTPRequestHandler
 from zoneinfo import ZoneInfo
 
 from bs4 import BeautifulSoup
+from pypdf import PdfReader
 
 # ============================================================
 # CONFIGURATION
@@ -1326,6 +1328,242 @@ class QuarterlyResultParser:
 
 
 # ============================================================
+# OFFICIAL EXCHANGE PDF RESULT PARSER
+# ============================================================
+
+class OfficialResultPdfParser:
+    """Parse newly filed NSE/BSE result PDFs while aggregator tables lag."""
+
+    NUMBER_PATTERN = re.compile(r"\(?-?\d[\d,]*(?:\.\d+)?\)?")
+
+    def __init__(self, quarter_parser: QuarterlyResultParser):
+        self.quarter_parser = quarter_parser
+        self.session = requests.Session()
+        self.session.headers.update({
+            "User-Agent": Config.NSE_HEADERS["User-Agent"],
+            "Referer": "https://www.nseindia.com/",
+        })
+
+    def parse(
+        self, pdf_url: str, announcement_text: str = ""
+    ) -> Optional[QuarterlyNumbers]:
+        if not pdf_url or ".pdf" not in pdf_url.lower():
+            return None
+        try:
+            response = self.session.get(
+                pdf_url, timeout=(20, 180)
+            )
+            if not response.ok or len(response.content) > 35 * 1024 * 1024:
+                return None
+            reader = PdfReader(io.BytesIO(response.content))
+            page_texts = []
+            for page in reader.pages[:12]:
+                text = page.extract_text() or ""
+                if text:
+                    page_texts.append(text)
+
+            consolidated = [
+                text for text in page_texts
+                if re.search(
+                    r"Statement\s+of\s+Consolidated.*?Financial\s+Results",
+                    text,
+                    re.IGNORECASE | re.DOTALL,
+                )
+                and "Quarter ended" in text
+            ]
+            standalone = [
+                text for text in page_texts
+                if re.search(
+                    r"Statement\s+of\s+Standalone.*?Financial\s+Results",
+                    text,
+                    re.IGNORECASE | re.DOTALL,
+                )
+                and "Quarter ended" in text
+            ]
+            candidates = consolidated or standalone
+            for text in candidates:
+                parsed = self._parse_text(text, announcement_text)
+                if parsed and parsed.parsed_successfully:
+                    logger.info(
+                        "Parsed fresh financials directly from official filing PDF"
+                    )
+                    return parsed
+        except Exception as exc:
+            logger.warning("Official PDF parse failed: %s", exc)
+        return None
+
+    def _parse_text(
+        self, text: str, announcement_text: str = ""
+    ) -> Optional[QuarterlyNumbers]:
+        revenue = self._row_values(text, [
+            r"\brevenue\s+from\s+operations\b",
+            r"\bnet\s+sales\b",
+        ])
+        if not revenue:
+            revenue = self._row_values(text, [r"\btotal\s+income\b"])
+        net_profit = self._row_values(text, [
+            r"profit\s*/?\s*\(loss\)\s*for\s+the\s+period\s+after\s+tax",
+            r"\bnet\s+profit\b",
+        ])
+        if not revenue or not net_profit:
+            return None
+
+        other_income = self._row_values(text, [r"\bother\s+income\b"])
+        finance_cost = self._row_values(text, [
+            r"\bfinance\s+costs?\b",
+        ])
+        depreciation = self._row_values(text, [
+            r"\bdepreciation\s+and\s+amortization",
+            r"\bdepreciation\b",
+        ])
+        pbt_before_exceptional = self._row_values(text, [
+            r"profit\s*/?\s*\(loss\)\s+before\s+exceptional\s+items\s+and\s+tax",
+        ])
+        operating_profit = self._row_values(text, [
+            r"\boperating\s+profit\b",
+        ])
+        opm = self._row_values(text, [r"\bopm\s*%"])
+        eps = self._row_values(text, [
+            r"\(\s*1\s*\)\s*basic\b",
+            r"\bbasic\s+eps\b",
+        ])
+
+        current_index = 0
+        year_ago_index = 2
+        if len(revenue) <= year_ago_index or len(net_profit) <= year_ago_index:
+            return None
+
+        factor = 0.01 if re.search(
+            r"(?:₹|rs\.?|rupees?).{0,20}(?:in\s+)?lakhs?",
+            text,
+            re.IGNORECASE,
+        ) else 1.0
+
+        q = QuarterlyNumbers()
+        q.revenue = revenue[current_index] * factor
+        q.revenue_prev_year = revenue[year_ago_index] * factor
+        q.net_profit = net_profit[current_index] * factor
+        q.net_profit_prev_year = net_profit[year_ago_index] * factor
+
+        if operating_profit and len(operating_profit) > year_ago_index:
+            q.operating_profit = operating_profit[current_index] * factor
+            q.operating_profit_prev_year = (
+                operating_profit[year_ago_index] * factor
+            )
+        elif all(
+            values and len(values) > year_ago_index
+            for values in (
+                pbt_before_exceptional,
+                other_income,
+                finance_cost,
+                depreciation,
+            )
+        ):
+            q.operating_profit = (
+                pbt_before_exceptional[current_index]
+                - other_income[current_index]
+                + finance_cost[current_index]
+                + depreciation[current_index]
+            ) * factor
+            q.operating_profit_prev_year = (
+                pbt_before_exceptional[year_ago_index]
+                - other_income[year_ago_index]
+                + finance_cost[year_ago_index]
+                + depreciation[year_ago_index]
+            ) * factor
+
+        if opm and len(opm) > year_ago_index:
+            q.opm_pct = opm[current_index]
+            q.opm_prev_year = opm[year_ago_index]
+        else:
+            if q.revenue:
+                q.opm_pct = q.operating_profit / q.revenue * 100
+            if q.revenue_prev_year:
+                q.opm_prev_year = (
+                    q.operating_profit_prev_year
+                    / q.revenue_prev_year * 100
+                )
+
+        if eps and len(eps) > year_ago_index:
+            q.eps_basic = eps[current_index]
+            q.eps_prev_year = eps[year_ago_index]
+
+        period_end = self._announced_period_end(announcement_text)
+        if not period_end:
+            period_end = self._table_period_end(text)
+        q.period_end = period_end
+        q.quarter = self.quarter_parser._detect_quarter(period_end)
+        q.parsed_successfully = q.revenue > 0 or q.net_profit != 0
+        q.parse_source = "OFFICIAL_EXCHANGE_PDF"
+        return self.quarter_parser._calc_growth(q)
+
+    def _row_values(self, text: str, patterns: List[str]) -> List[float]:
+        lines = text.splitlines()
+        for index, raw_line in enumerate(lines):
+            line = self._normalise_numeric_text(raw_line)
+            if not any(re.search(pattern, line, re.IGNORECASE) for pattern in patterns):
+                continue
+            candidate = line
+            values = self._numbers(candidate)
+            if len(values) < 3 and index + 1 < len(lines):
+                candidate += " " + self._normalise_numeric_text(lines[index + 1])
+                values = self._numbers(candidate)
+            if len(values) >= 4:
+                return values[-4:]
+            if len(values) >= 3:
+                return values[-3:]
+        return []
+
+    def _numbers(self, value: str) -> List[float]:
+        numbers = []
+        for token in self.NUMBER_PATTERN.findall(value):
+            negative = token.startswith("(") and token.endswith(")")
+            cleaned = token.strip("()").replace(",", "")
+            try:
+                number = float(cleaned)
+                numbers.append(-number if negative else number)
+            except ValueError:
+                continue
+        return numbers
+
+    @staticmethod
+    def _normalise_numeric_text(value: str) -> str:
+        value = re.sub(r"(?<=\d)\s*\.\s*(?=\d)", ".", value)
+        value = re.sub(r"(?<=\d)\s*,\s*(?=\d)", ",", value)
+        return value
+
+    @staticmethod
+    def _announced_period_end(text: str) -> str:
+        match = re.search(
+            r"(?:period|quarter|year)\s+ended\s+"
+            r"([A-Za-z]{3,9})\s+(\d{1,2}),?\s+(\d{4})",
+            text,
+            re.IGNORECASE,
+        )
+        if not match:
+            return ""
+        return f"{match.group(1)[:3].title()} {match.group(3)}"
+
+    @staticmethod
+    def _table_period_end(text: str) -> str:
+        match = re.search(
+            r"Quarter\s+ended.*?(\d{2})[./-](\d{2})[./-](\d{4})",
+            text,
+            re.IGNORECASE | re.DOTALL,
+        )
+        if not match:
+            return ""
+        try:
+            date_value = datetime.strptime(
+                f"{match.group(1)}-{match.group(2)}-{match.group(3)}",
+                "%d-%m-%Y",
+            )
+            return date_value.strftime("%b %Y")
+        except ValueError:
+            return ""
+
+
+# ============================================================
 # ORDER BOOK DETECTOR
 # ============================================================
 
@@ -2002,6 +2240,7 @@ class AlphaScanner:
         self.bse = BSESession()
         self.db = Database()
         self.parser = QuarterlyResultParser(self.nse, self.bse)
+        self.official_pdf_parser = OfficialResultPdfParser(self.parser)
         self.ob_detector = OrderBookDetector(self.nse)
         self.rater = AlphaRatingEngine()
         self.pricer = PriceFetcher(self.nse)
@@ -2226,20 +2465,48 @@ class AlphaScanner:
             f"📋 [{source}] {company} ({symbol or bse_code})"
         )
 
-        # Parse financials
-        fin = self.parser.parse(symbol, bse_code)
-        if not fin.parsed_successfully:
-            logger.warning(
-                f"   ⚠️  No financial data for {symbol or bse_code}; will retry"
-            )
-            return
-        if not self._matches_announced_period(fin, ann_text):
-            logger.warning(
-                "   ⚠️  Financial table still shows %s, but exchange filing "
-                "announces a newer period; will retry",
-                fin.period_end or "an older quarter",
-            )
-            return
+        # Parse financials. If the aggregator has not caught up with the
+        # exchange filing, parse the official filing PDF immediately.
+        aggregator_fin = self.parser.parse(symbol, bse_code)
+        aggregator_fresh = (
+            aggregator_fin.parsed_successfully
+            and self._matches_announced_period(aggregator_fin, ann_text)
+        )
+        fin = aggregator_fin
+        if not aggregator_fresh:
+            official_fin = self.official_pdf_parser.parse(pdf, ann_text)
+            if official_fin and official_fin.parsed_successfully:
+                # Retain market/profile metadata from the company page while
+                # using the official PDF's fresh quarterly numbers.
+                official_fin.resolved_nse_symbol = (
+                    aggregator_fin.resolved_nse_symbol or symbol
+                )
+                official_fin.resolved_bse_symbol = (
+                    aggregator_fin.resolved_bse_symbol
+                )
+                official_fin.current_price = aggregator_fin.current_price
+                official_fin.stock_pe = aggregator_fin.stock_pe
+                official_fin.market_cap_cr = aggregator_fin.market_cap_cr
+                official_fin.cash_from_operations = (
+                    aggregator_fin.cash_from_operations
+                )
+                official_fin.cash_from_operations_prev = (
+                    aggregator_fin.cash_from_operations_prev
+                )
+                official_fin.promoter_holding = (
+                    aggregator_fin.promoter_holding
+                )
+                official_fin.promoter_holding_prev = (
+                    aggregator_fin.promoter_holding_prev
+                )
+                fin = official_fin
+            else:
+                logger.warning(
+                    "   ⚠️  Fresh official period is not machine-readable yet; "
+                    "will retry %s",
+                    symbol or bse_code,
+                )
+                return
 
         # A BSE filing can resolve to its NSE ticker from the Screener page.
         # Prefer that ticker so dual-listed companies do not appear twice.

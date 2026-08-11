@@ -36,6 +36,19 @@ QUARTER_HTML = """
 </section>
 """
 
+OFFICIAL_RESULT_TEXT = """
+Statement of Consolidated Unaudited Financial Results for the Quarter ended 30th June 2026
+Quarter ended Year ended
+30.06.2026 31.03.2026 30.06.2025 31.03.2026
+Revenue from operations 632.62 575.12 526.60 2,201.85
+Other income 15.61 23.47 6.82 63.06
+Finance costs 6.62 9.39 6.54 31.59
+Depreciation and amortization expenses 29.94 30.61 31.79 125.12
+Profit/ (Loss) before exceptional items and tax (III-IV+V) 48.99 31.15 (9.02) 90.52
+Profit/ (Loss) for the period after tax (VIII-IX) 41.47 10.91 (10.47) 252.84
+(1) Basic 5.89 1.55 (1.49) 35.91
+"""
+
 
 class AlphaScannerTests(unittest.TestCase):
     def setUp(self):
@@ -144,6 +157,26 @@ class AlphaScannerTests(unittest.TestCase):
         self.assertEqual(payload.count("NSE:FIVE"), 1)
         self.assertEqual(payload.count("BSE:400001"), 1)
         self.assertLess(payload.index("BSE:400001"), payload.index("NSE:FIVE"))
+
+    def test_official_pdf_text_is_parsed_before_aggregator_updates(self):
+        quarter_parser = alpha.QuarterlyResultParser(
+            alpha.NSESession(), alpha.BSESession()
+        )
+        pdf_parser = alpha.OfficialResultPdfParser(quarter_parser)
+        result = pdf_parser._parse_text(
+            OFFICIAL_RESULT_TEXT,
+            "financial results for the period ended Jun 30, 2026",
+        )
+        self.assertIsNotNone(result)
+        self.assertEqual(result.period_end, "Jun 2026")
+        self.assertAlmostEqual(result.revenue, 632.62)
+        self.assertAlmostEqual(result.revenue_prev_year, 526.60)
+        self.assertAlmostEqual(result.operating_profit, 69.94)
+        self.assertAlmostEqual(result.operating_profit_prev_year, 22.49)
+        self.assertAlmostEqual(result.net_profit, 41.47)
+        self.assertAlmostEqual(result.net_profit_prev_year, -10.47)
+        self.assertAlmostEqual(result.eps_basic, 5.89)
+        self.assertEqual(result.profit_growth_yoy, 999.0)
 
     def test_lagging_financial_table_is_retried(self):
         stale = alpha.QuarterlyNumbers(period_end="Mar 2026")

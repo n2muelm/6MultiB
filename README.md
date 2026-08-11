@@ -24,7 +24,9 @@ The previous multibagger engine and workflows are retained under
 1. Requests recent corporate announcements from NSE and BSE.
 2. Keeps only quarterly/annual financial-result filings.
 3. Deduplicates by exchange, company, and filing day.
-4. Fetches quarterly figures only for newly filing companies.
+4. Fetches quarterly figures only for newly filing companies. If an aggregator
+   still shows an older quarter, it immediately parses the official exchange PDF
+   instead of waiting for the secondary table to update.
 5. Compares sales, operating profit, OPM, net profit and EPS with the comparable
    year-ago period.
 6. Shortlists strong results using the scanner's internal 4-star/5-star rules,
