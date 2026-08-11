@@ -32,6 +32,13 @@ from zoneinfo import ZoneInfo
 from bs4 import BeautifulSoup
 from pypdf import PdfReader
 
+from intelligence import (
+    OrderBookEngine,
+    OutcomeLedger,
+    apply_confidence_cap,
+    evaluate_financial_confidence,
+)
+
 # ============================================================
 # CONFIGURATION
 # ============================================================
@@ -50,8 +57,11 @@ class Config:
     )
     REQUEST_DELAY_SECONDS = float(os.environ.get("REQUEST_DELAY_SECONDS", "0.10"))
     ENABLE_ORDER_BOOK_LOOKUP = os.environ.get(
-        "ENABLE_ORDER_BOOK_LOOKUP", "false"
+        "ENABLE_ORDER_BOOK_LOOKUP", "true"
     ).strip().lower() in {"1", "true", "yes", "on"}
+    MAX_ORDER_FILINGS = max(
+        1, int(os.environ.get("MAX_ORDER_FILINGS", "15"))
+    )
     ENABLE_PRICE_LOOKUP = os.environ.get(
         "ENABLE_PRICE_LOOKUP", "false"
     ).strip().lower() in {"1", "true", "yes", "on"}
@@ -117,6 +127,7 @@ class Config:
     TV_FILE_4STAR = os.path.join(OUTPUT_DIR, "watchlist_4star.txt")
     TV_FILE_ALL = os.path.join(OUTPUT_DIR, "watchlist_6MultiB.txt")
     LATEST_ALERTS_PATH = os.path.join(OUTPUT_DIR, "latest_alerts.json")
+    OUTCOME_REPORT_PATH = os.path.join(OUTPUT_DIR, "outcome_calibration.json")
     DB_PATH = os.environ.get(
         "ALPHA_DB_PATH", os.path.join(STATE_DIR, "alpha_v4.db")
     )
@@ -249,6 +260,11 @@ class FinancialResult:
     recognized_on: str = ""
     profile_cautions: List[str] = field(default_factory=list)
     profile_remark: str = ""
+    trigger_type: str = "RESULT"
+    data_confidence: int = 0
+    data_confidence_grade: str = ""
+    confidence_issues: List[str] = field(default_factory=list)
+    result_id: str = ""
 
 
 # ============================================================
@@ -356,6 +372,9 @@ class TradingViewManager:
             "recognized_at": datetime.now(timezone.utc).isoformat(),
             "recognized_on": result.recognized_on,
             "importance": f"{result.star_rating}⭐",
+            "confidence": result.data_confidence,
+            "confidence_grade": result.data_confidence_grade,
+            "trigger_type": result.trigger_type,
             "cautions": result.profile_cautions,
             "remark": result.profile_remark,
             "price": result.price,
@@ -425,6 +444,31 @@ class TradingViewManager:
         except requests.RequestException:
             pass
         return None
+
+    @staticmethod
+    def tradingview_quotes(symbols) -> Dict[str, float]:
+        candidates = sorted({symbol for symbol in symbols if symbol})
+        if not candidates:
+            return {}
+        try:
+            response = requests.post(
+                Config.TV_SCANNER_API,
+                json={
+                    "symbols": {"tickers": candidates},
+                    "columns": ["close"],
+                },
+                headers={"User-Agent": Config.NSE_HEADERS["User-Agent"]},
+                timeout=20,
+            )
+            if response.ok:
+                return {
+                    row["s"]: float(row["d"][0])
+                    for row in response.json().get("data", [])
+                    if row.get("s") and row.get("d") and row["d"][0]
+                }
+        except (requests.RequestException, TypeError, ValueError):
+            pass
+        return {}
 
     def resolve_tv_symbol(self, result: FinancialResult) -> str:
         candidates = []
@@ -617,7 +661,11 @@ class TradingViewManager:
         importance = detail.get("importance") or (
             "5⭐" if symbol in self._watchlists[5] else "4⭐"
         )
-        parts = [recognized_on, importance, result_label]
+        trigger_type = str(detail.get("trigger_type") or "RESULT").upper()
+        parts = [recognized_on, importance]
+        if trigger_type != "RESULT":
+            parts.append(trigger_type)
+        parts.append(result_label)
         price = detail.get("price") or 0
         if price:
             price_text = f"{price:,.2f}".rstrip("0").rstrip(".")
@@ -625,6 +673,10 @@ class TradingViewManager:
         valuation = detail.get("valuation")
         if valuation:
             parts.append(valuation)
+        confidence = detail.get("confidence")
+        grade = detail.get("confidence_grade")
+        if confidence:
+            parts.append(f"Data {confidence}% {grade}".strip())
         cautions = detail.get("cautions") or []
         if cautions:
             parts.append("Caution: " + "; ".join(cautions))
@@ -1414,24 +1466,24 @@ class OfficialResultPdfParser:
             "Referer": "https://www.nseindia.com/",
         })
 
+    def extract_pages(self, pdf_url: str, max_pages: int = 12) -> List[str]:
+        if not pdf_url or ".pdf" not in pdf_url.lower():
+            return []
+        response = self.session.get(pdf_url, timeout=(20, 180))
+        if not response.ok or len(response.content) > 35 * 1024 * 1024:
+            return []
+        reader = PdfReader(io.BytesIO(response.content))
+        return [
+            text for text in (
+                (page.extract_text() or "") for page in reader.pages[:max_pages]
+            ) if text
+        ]
+
     def parse(
         self, pdf_url: str, announcement_text: str = ""
     ) -> Optional[QuarterlyNumbers]:
-        if not pdf_url or ".pdf" not in pdf_url.lower():
-            return None
         try:
-            response = self.session.get(
-                pdf_url, timeout=(20, 180)
-            )
-            if not response.ok or len(response.content) > 35 * 1024 * 1024:
-                return None
-            reader = PdfReader(io.BytesIO(response.content))
-            page_texts = []
-            for page in reader.pages[:12]:
-                text = page.extract_text() or ""
-                if text:
-                    page_texts.append(text)
-
+            page_texts = self.extract_pages(pdf_url)
             consolidated = [
                 text for text in page_texts
                 if re.search(
@@ -1909,6 +1961,24 @@ class AlphaRatingEngine:
             result.conviction_level = "LOW"
             result.suggested_action = "Not selected for 6MultiB."
 
+        confidence = evaluate_financial_confidence(f)
+        result.data_confidence = confidence.score
+        result.data_confidence_grade = confidence.grade
+        result.confidence_issues = confidence.issues
+        provisional_stars = result.star_rating
+        result.star_rating = apply_confidence_cap(
+            result.star_rating, confidence.score
+        )
+        if result.star_rating < provisional_stars:
+            tags.append(
+                f"RATING CAPPED BY DATA CONFIDENCE {confidence.score}%"
+            )
+            if result.star_rating < 4:
+                result.rating_label = "PENDING DATA VERIFICATION"
+                result.suggested_action = "Not selected until data confidence improves."
+            elif provisional_stars == 5:
+                result.rating_label = "GOOD RESULTS • CONFIDENCE-CAPPED"
+
         result.exceptional_tags = list(dict.fromkeys(tags))
         result.why_exceptional = " | ".join(
             result.exceptional_tags
@@ -2033,6 +2103,7 @@ class Database:
                 CREATE INDEX IF NOT EXISTS idx_ts
                     ON results(created_at DESC);
             ''')
+        OutcomeLedger.init_schema(self.conn)
 
     def is_seen(self, h: str) -> bool:
         with self._lock:
@@ -2065,8 +2136,9 @@ class Database:
 
     def save(self, r: FinancialResult) -> str:
         rid = hashlib.md5(
-            f"{r.symbol}{r.filing_time}".encode()
+            f"{r.symbol}{r.filing_time}{r.trigger_type}".encode()
         ).hexdigest()
+        r.result_id = rid
         data = self._to_dict(r)
         values = (
             rid, r.company_name, r.symbol, r.bse_code,
@@ -2184,6 +2256,36 @@ class Database:
                 )
             self.conn.commit()
 
+    def backfill_outcome_events(self, days: int):
+        entries = self.get_active_watchlist_entries(days)
+        with self._lock:
+            for symbol, payload in entries.items():
+                event_id = payload.get("result_id") or hashlib.sha256(
+                    f"{symbol}|{payload.get('filing_time', '')}|{payload.get('trigger_type', 'RESULT')}".encode()
+                ).hexdigest()[:24]
+                rating = int(payload.get("rating", {}).get("stars", 0))
+                confidence = int(payload.get("data_confidence") or 0)
+                self.conn.execute(
+                    """INSERT OR IGNORE INTO event_ledger
+                       (event_id,tv_symbol,company,trigger_type,detected_at,initial_stars,confidence,entry_price)
+                       VALUES(?,?,?,?,?,?,?,?)""",
+                    (
+                        event_id,
+                        symbol,
+                        payload.get("company", ""),
+                        payload.get("trigger_type", "RESULT"),
+                        payload.get("_created_at") or datetime.now(timezone.utc).isoformat(),
+                        rating,
+                        confidence,
+                        float(payload.get("price") or 0),
+                    ),
+                )
+                self.conn.execute(
+                    "INSERT OR IGNORE INTO paper_trades(event_id,status) VALUES(?, 'PENDING')",
+                    (event_id,),
+                )
+            self.conn.commit()
+
     def get_stale_tv_symbols(self, days: int) -> List[str]:
         cutoff = (
             datetime.now(timezone.utc) - timedelta(days=days)
@@ -2201,6 +2303,7 @@ class Database:
     def _to_dict(r: FinancialResult) -> dict:
         f = r.financials
         return {
+            "result_id": r.result_id,
             "company": r.company_name,
             "symbol": r.symbol,
             "bse_code": r.bse_code,
@@ -2208,6 +2311,10 @@ class Database:
             "source": r.source,
             "filing_time": r.filing_time,
             "tv_symbol": r.tv_symbol,
+            "trigger_type": r.trigger_type,
+            "data_confidence": r.data_confidence,
+            "data_confidence_grade": r.data_confidence_grade,
+            "confidence_issues": r.confidence_issues,
             "quarter": f.quarter,
             "financials": {
                 "revenue_cr": round(f.revenue, 2),
@@ -2242,6 +2349,9 @@ class Database:
                 "result": r.profile_result,
                 "importance": f"{r.star_rating}⭐",
                 "recognized_on": r.recognized_on,
+                "trigger_type": r.trigger_type,
+                "confidence": r.data_confidence,
+                "confidence_grade": r.data_confidence_grade,
                 "valuation": r.valuation_label,
                 "cautions": r.profile_cautions,
                 "remark": r.profile_remark,
@@ -2322,6 +2432,7 @@ class AlphaScanner:
         self.db = Database()
         self.parser = QuarterlyResultParser(self.nse, self.bse)
         self.official_pdf_parser = OfficialResultPdfParser(self.parser)
+        self.order_engine = OrderBookEngine()
         self.ob_detector = OrderBookDetector(self.nse)
         self.rater = AlphaRatingEngine()
         self.pricer = PriceFetcher(self.nse)
@@ -2445,13 +2556,131 @@ class AlphaScanner:
                     break
                 time.sleep(Config.REQUEST_DELAY_SECONDS)
 
+            if Config.ENABLE_ORDER_BOOK_LOOKUP:
+                self._poll_nse_orders(announcements)
             logger.info(
                 "NSE: processed %d unseen result filing(s)", processed_count
             )
         except Exception as exc:
             logger.error("NSE poll failed: %s", exc)
 
+    @staticmethod
+    def _is_order_announcement(text: str) -> bool:
+        return any(re.search(pattern, text, re.IGNORECASE) for pattern in (
+            r"purchase\s+order", r"work\s+order", r"letter\s+of\s+award",
+            r"letter\s+of\s+intent", r"\bloa\b", r"\bloi\b",
+            r"\bl1\s+bidder", r"lowest\s+bidder", r"signed\s+contract",
+            r"memorandum\s+of\s+understanding", r"\bmou\b",
+        ))
+
+    def _poll_nse_orders(self, announcements: list):
+        processed = 0
+        for announcement in announcements:
+            if processed >= Config.MAX_ORDER_FILINGS:
+                break
+            symbol = str(announcement.get("symbol", "")).strip().upper()
+            summary = (
+                f"{announcement.get('desc', '')} "
+                f"{announcement.get('attchmntText', '')}"
+            ).strip()
+            if not symbol or not self._is_order_announcement(summary):
+                continue
+            filing_id = announcement.get("seq_id") or announcement.get("an_dt")
+            event_hash = self._hash("NSE_ORDER", symbol, filing_id)
+            if self.db.is_seen(event_hash):
+                continue
+            pdf_url = str(announcement.get("attchmntFile", ""))
+            try:
+                pages = self.official_pdf_parser.extract_pages(pdf_url, 8)
+            except Exception as exc:
+                logger.warning("Order PDF unavailable for %s: %s", symbol, exc)
+                continue
+            full_text = "\n".join([summary, *pages])
+            metadata = self.parser.parse(symbol)
+            ttm_revenue = metadata.revenue * 4 if metadata.revenue > 0 else 0.0
+            signal = self.order_engine.evaluate(full_text, ttm_revenue)
+            if not signal:
+                logger.info("Order announcement for %s lacks executable amount/status", symbol)
+                self.db.mark_seen(event_hash)
+                continue
+            if signal.stars < 4:
+                logger.info(
+                    "Order signal below threshold: %s %s %d⭐",
+                    symbol, signal.status, signal.stars,
+                )
+                self.db.mark_seen(event_hash)
+                continue
+
+            result = FinancialResult(
+                company_name=announcement.get("sm_name", symbol),
+                symbol=symbol,
+                bse_symbol=metadata.resolved_bse_symbol,
+                source="NSE_ORDER",
+                filing_time=announcement.get(
+                    "an_dt", datetime.now(timezone.utc).isoformat()
+                ),
+                financials=metadata,
+                order_book=OrderBookData(
+                    total_order_book_cr=signal.amount_cr,
+                    new_orders_cr=signal.amount_cr,
+                    order_to_revenue_ratio=signal.total_order_ratio,
+                    revenue_visibility_years=(signal.execution_months or 12) / 12,
+                    order_book_rating=signal.status,
+                    detection_confidence=str(signal.confidence),
+                ),
+                star_rating=signal.stars,
+                rating_label=f"{signal.status} ORDER",
+                why_exceptional=(
+                    f"₹{signal.amount_cr:,.0f} Cr • annual impact "
+                    f"{signal.annual_impact_ratio:.2f}x revenue"
+                ),
+                exceptional_tags=signal.evidence,
+                price=metadata.current_price,
+                market_cap_cr=metadata.market_cap_cr,
+                pdf_link=pdf_url,
+                recognized_on=self.tv.recognition_date_label(),
+                profile_result=f"{signal.status} Order",
+                valuation_label=(
+                    f"₹{signal.amount_cr:,.0f} Cr • "
+                    f"{signal.annual_impact_ratio:.2f}x annual revenue"
+                ),
+                profile_cautions=signal.cautions,
+                profile_remark=f"Order score {signal.score}/100",
+                trigger_type="ORDER",
+                data_confidence=signal.confidence,
+                data_confidence_grade=(
+                    "A" if signal.confidence >= 90 else
+                    "B" if signal.confidence >= 80 else
+                    "C" if signal.confidence >= 70 else "D"
+                ),
+            )
+            result.tv_symbol = self.tv.resolve_tv_symbol(result)
+            self.db.save(result)
+            if not result.tv_symbol:
+                continue
+            OutcomeLedger.register_event(
+                self.db.conn, result, result.data_confidence, "ORDER"
+            )
+            self.db.mark_seen(event_hash)
+            self.tv.add_stock(result)
+            self._alert(result)
+            self._send_telegram_alert(result)
+            self._write_json()
+            processed += 1
+
     # ---- POLL BSE ----
+
+    @staticmethod
+    def _bse_attachment_url(value: str) -> str:
+        value = str(value or "").strip()
+        if not value:
+            return ""
+        if value.startswith(("http://", "https://")):
+            return value
+        return (
+            "https://www.bseindia.com/xml-data/corpfiling/AttachLive/"
+            + value.lstrip("/")
+        )
 
     def poll_bse(self):
         """Process only unseen companies with fresh BSE result filings."""
@@ -2522,7 +2751,9 @@ class AlphaScanner:
                     filing_time=filing_time,
                     source="BSE",
                     ann_text=subject,
-                    pdf=announcement.get("ATTACHMENTNAME", ""),
+                    pdf=self._bse_attachment_url(
+                        announcement.get("ATTACHMENTNAME", "")
+                    ),
                     h=filing_hash,
                 )
                 processed_count += 1
@@ -2530,11 +2761,122 @@ class AlphaScanner:
                     break
                 time.sleep(Config.REQUEST_DELAY_SECONDS)
 
+            if Config.ENABLE_ORDER_BOOK_LOOKUP:
+                self._poll_bse_orders(from_date, today)
             logger.info(
                 "BSE: processed %d unseen result filing(s)", processed_count
             )
         except Exception as exc:
             logger.error("BSE poll failed: %s", exc)
+
+    def _poll_bse_orders(self, from_date: str, to_date: str):
+        data = self.bse.get(
+            Config.BSE_ANNOUNCEMENTS,
+            params={
+                "pageno": 1,
+                "strCat": "-1",
+                "subcategory": "-1",
+                "strPrevDate": from_date,
+                "strToDate": to_date,
+                "strSearch": "P",
+                "strscrip": None,
+                "strType": "C",
+            },
+        )
+        announcements = data.get("Table", []) if isinstance(data, dict) else []
+        processed = 0
+        for announcement in announcements:
+            if processed >= Config.MAX_ORDER_FILINGS:
+                break
+            bse_code = str(announcement.get("SCRIP_CD", "")).strip()
+            subject = str(announcement.get("NEWSSUB", "") or "")
+            if not bse_code or not self._is_order_announcement(subject):
+                continue
+            event_hash = self._hash(
+                "BSE_ORDER", bse_code,
+                announcement.get("NEWSID") or announcement.get("NEWS_DT"),
+            )
+            if self.db.is_seen(event_hash):
+                continue
+            pdf_url = self._bse_attachment_url(
+                announcement.get("ATTACHMENTNAME", "")
+            )
+            try:
+                pages = self.official_pdf_parser.extract_pages(pdf_url, 8)
+            except Exception as exc:
+                logger.warning("BSE order PDF unavailable for %s: %s", bse_code, exc)
+                continue
+            full_text = "\n".join([subject, *pages])
+            metadata = self.parser.parse("", bse_code)
+            ttm_revenue = metadata.revenue * 4 if metadata.revenue > 0 else 0.0
+            signal = self.order_engine.evaluate(full_text, ttm_revenue)
+            if not signal:
+                self.db.mark_seen(event_hash)
+                continue
+            if signal.stars < 4:
+                logger.info(
+                    "BSE order below threshold: %s %s %d⭐",
+                    bse_code, signal.status, signal.stars,
+                )
+                self.db.mark_seen(event_hash)
+                continue
+            result = FinancialResult(
+                company_name=announcement.get("SLONGNAME", bse_code),
+                symbol=metadata.resolved_nse_symbol,
+                bse_code=bse_code,
+                bse_symbol=metadata.resolved_bse_symbol,
+                source="BSE_ORDER",
+                filing_time=announcement.get(
+                    "NEWS_DT", datetime.now(timezone.utc).isoformat()
+                ),
+                financials=metadata,
+                order_book=OrderBookData(
+                    total_order_book_cr=signal.amount_cr,
+                    new_orders_cr=signal.amount_cr,
+                    order_to_revenue_ratio=signal.total_order_ratio,
+                    revenue_visibility_years=(signal.execution_months or 12) / 12,
+                    order_book_rating=signal.status,
+                    detection_confidence=str(signal.confidence),
+                ),
+                star_rating=signal.stars,
+                rating_label=f"{signal.status} ORDER",
+                why_exceptional=(
+                    f"₹{signal.amount_cr:,.0f} Cr • annual impact "
+                    f"{signal.annual_impact_ratio:.2f}x revenue"
+                ),
+                exceptional_tags=signal.evidence,
+                price=metadata.current_price,
+                market_cap_cr=metadata.market_cap_cr,
+                pdf_link=pdf_url,
+                recognized_on=self.tv.recognition_date_label(),
+                profile_result=f"{signal.status} Order",
+                valuation_label=(
+                    f"₹{signal.amount_cr:,.0f} Cr • "
+                    f"{signal.annual_impact_ratio:.2f}x annual revenue"
+                ),
+                profile_cautions=signal.cautions,
+                profile_remark=f"Order score {signal.score}/100",
+                trigger_type="ORDER",
+                data_confidence=signal.confidence,
+                data_confidence_grade=(
+                    "A" if signal.confidence >= 90 else
+                    "B" if signal.confidence >= 80 else
+                    "C" if signal.confidence >= 70 else "D"
+                ),
+            )
+            result.tv_symbol = self.tv.resolve_tv_symbol(result)
+            self.db.save(result)
+            if not result.tv_symbol:
+                continue
+            OutcomeLedger.register_event(
+                self.db.conn, result, result.data_confidence, "ORDER"
+            )
+            self.db.mark_seen(event_hash)
+            self.tv.add_stock(result)
+            self._alert(result)
+            self._send_telegram_alert(result)
+            self._write_json()
+            processed += 1
 
     # ---- CORE PROCESSING ----
 
@@ -2650,6 +2992,13 @@ class AlphaScanner:
                 "   → Qualified result waiting for a live TradingView ticker"
             )
             return
+        if result.star_rating >= 4:
+            OutcomeLedger.register_event(
+                self.db.conn,
+                result,
+                result.data_confidence,
+                result.trigger_type,
+            )
         self.db.mark_seen(h)
 
         # TradingView + Alert
@@ -2691,15 +3040,28 @@ class AlphaScanner:
             f"₹{result.price:,.2f}" if result.price else "CMP unavailable"
         )
         lines = [
-            "🏆 6MultiB • Top Quarterly Results",
+            "🏆 6MultiB • Results & Order Intelligence",
             f"{result.recognized_on} • {result.star_rating}⭐ • "
             f"{result.profile_result}",
             f"{result.tv_symbol} • {result.company_name}",
             f"{price_text} • {result.valuation_label}",
-            f"Sales YoY {financials.revenue_growth_yoy:+.1f}% • "
-            f"Profit YoY {financials.profit_growth_yoy:+.1f}% • "
-            f"OPM {financials.opm_pct:.1f}%",
         ]
+        if result.trigger_type == "ORDER":
+            lines.append(
+                f"Status {result.order_book.order_book_rating} • "
+                f"Order ₹{result.order_book.new_orders_cr:,.0f} Cr • "
+                f"Total ratio {result.order_book.order_to_revenue_ratio:.2f}x"
+            )
+        else:
+            lines.append(
+                f"Sales YoY {financials.revenue_growth_yoy:+.1f}% • "
+                f"Profit YoY {financials.profit_growth_yoy:+.1f}% • "
+                f"OPM {financials.opm_pct:.1f}%"
+            )
+        lines.append(
+            f"Data confidence {result.data_confidence}% "
+            f"({result.data_confidence_grade})"
+        )
         if result.profile_cautions:
             lines.append("Caution: " + "; ".join(result.profile_cautions))
         lines.append("For study purposes only")
@@ -2750,6 +3112,17 @@ class AlphaScanner:
         self.poll_bse()
         self.tv.refresh_from_db(self.db)
         stale = self.tv.remove_stale_stocks(self.db)
+        active_symbols = self.tv._watchlists[4] | self.tv._watchlists[5]
+        self.db.backfill_outcome_events(Config.WATCHLIST_EXPIRY_DAYS)
+        quotes = self.tv.tradingview_quotes(active_symbols | {"NSE:NIFTY"})
+        OutcomeLedger.snapshot(
+            self.db.conn,
+            {symbol: price for symbol, price in quotes.items() if symbol != "NSE:NIFTY"},
+            quotes.get("NSE:NIFTY", 0.0),
+            datetime.now(ZoneInfo("Asia/Kolkata")).date().isoformat(),
+        )
+        with open(Config.OUTCOME_REPORT_PATH, "w", encoding="utf-8") as handle:
+            json.dump(OutcomeLedger.export(self.db.conn), handle, indent=2)
         self._write_json()
 
         fingerprint = self.tv.managed_fingerprint()
@@ -2820,6 +3193,8 @@ class AlphaScanner:
                     })
                 elif path == "/api/watchlist":
                     self._j(200, tv_ref.get_watchlist_summary())
+                elif path == "/api/outcomes":
+                    self._j(200, OutcomeLedger.export(db_ref.conn))
                 elif path == "/api/tv/5star":
                     # Returns symbols ready to paste into TradingView
                     syms = db_ref.get_tv_symbols(5)
@@ -2847,6 +3222,7 @@ class AlphaScanner:
                         "endpoints": [
                             "/api/alerts",
                             "/api/watchlist",
+                            "/api/outcomes",
                             "/api/tv/5star",
                             "/api/tv/4star",
                             "/api/status",

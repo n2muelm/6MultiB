@@ -84,7 +84,8 @@ jobs:
           TV_SYNC_MAX_AGE_HOURS: "6"
           SCAN_LOOKBACK_DAYS: ${{ inputs.lookback_days || '5' }}
           MAX_FILINGS_PER_EXCHANGE: ${{ inputs.max_filings_per_exchange || '50' }}
-          ENABLE_ORDER_BOOK_LOOKUP: "false"
+          ENABLE_ORDER_BOOK_LOOKUP: "true"
+          MAX_ORDER_FILINGS: "15"
           ENABLE_PRICE_LOOKUP: "false"
         run: python alpha_scanner.py --once --require-tv-success
 

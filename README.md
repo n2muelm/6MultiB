@@ -1,9 +1,9 @@
 # 6MultiB — Top Quarterly Results Scanner
 
-`6MultiB` runs 24x7 on a five-minute GitHub Actions schedule. It watches the
-latest NSE and BSE financial-result filings, evaluates only the companies that
-filed, and automatically updates the TradingView watchlist named `6MultiB` in
-both configured accounts.
+`6MultiB` runs 24x7 on a five-minute GitHub Actions schedule. It watches fresh
+NSE/BSE financial-result and material order/contract filings, applies confidence-
+gated ratings, tracks forward outcomes and paper trades, and automatically updates
+the TradingView watchlist named `6MultiB` in both configured accounts.
 
 Its active output follows the **Top Quarterly Results** profile style:
 
@@ -22,8 +22,9 @@ The previous multibagger engine and workflows are retained under
 ## What the active scanner does
 
 1. Requests recent corporate announcements from NSE and BSE.
-2. Keeps only quarterly/annual financial-result filings.
-3. Deduplicates by exchange, company, and filing day.
+2. Keeps quarterly/annual results plus order events classified as signed contract,
+   purchase/work order, LoA, LoI, L1 or MoU.
+3. Deduplicates by exchange, company, filing and trigger type.
 4. Fetches quarterly figures only for newly filing companies. If an aggregator
    still shows an older quarter, it immediately parses the official exchange PDF
    instead of waiting for the secondary table to update.
@@ -67,6 +68,36 @@ recommendations, or place trades.
 
 All output is marked **for study purposes only**.
 
+## Data confidence and star calibration
+
+- Every result receives field-level completeness checks and an overall `A/B/C/D`
+  confidence grade.
+- A definitive 5⭐ requires confidence ≥85%; 4⭐ requires confidence ≥75%.
+  Lower-confidence candidates are automatically capped pending better data.
+- OPM is arithmetically reconciled against operating profit and revenue; OCR
+  anomalies create explicit issues rather than silently increasing confidence.
+- Each qualified event is recorded in a point-in-time ledger. Daily snapshots
+  calculate D1/D5/D10/D20 return, NIFTY-relative excess return, and feed a
+  calibration report.
+- Star thresholds are not statistically changed until at least 100 events exist
+  in both the 4⭐ and 5⭐ tiers.
+
+## Order-book intelligence
+
+Order ratings are separate from result ratings. The engine extracts contract
+status, value, execution period, customer class and annualized revenue impact.
+Status caps prevent an MoU (maximum 2⭐) or L1 bid (maximum 3⭐) from being treated
+like a signed contract. Missing margin, customer, payment/working-capital terms or
+execution period are shown as cautions. Only 4⭐/5⭐ confirmed order signals enter
+6MultiB.
+
+## Paper-trade outcome model
+
+No broker orders are placed. New events enter a paper ledger at the next daily
+snapshot using ₹5,000 simulated risk, a 5% close-based stop, a 12.5% target and a
+10-day maximum hold. This exists to validate the rating mechanism before any live
+execution layer is considered.
+
 ## 24x7 GitHub Actions operation
 
 The workflow runs every five minutes, every hour, every day. Each scheduled run
@@ -103,6 +134,8 @@ repository, never from source code):
 - `TV_SESSIONID_SIGN`
 - `TV_SESSIONID_2`
 - `TV_SESSIONID_SIGN_2`
+- `TELEGRAM_BOT_TOKEN`
+- `TELEGRAM_CHAT_ID`
 
 The workflow uses `TV_WATCHLIST_NAME=6MultiB` and
 `TV_PRESERVE_EXISTING=true`.
@@ -130,13 +163,17 @@ Useful flags:
 
 - `state/alpha_v4.db`: seen filing IDs and active result details. GitHub Actions
   restores/saves it through the Actions cache.
-- `output/latest_alerts.json`: structured Top Quarterly Results report.
+- `output/latest_alerts.json`: structured result/order report.
+- `output/outcome_calibration.json`: D1/D5/D10/D20 calibration and paper P&L.
 - `output/watchlist_6MultiB.txt`: TradingView-compatible symbols and comments.
 - `output/alpha_v4.log`: execution log.
 
 State and output are runtime files and are ignored by Git.
 
 ## Security
+
+See [`SECURITY.md`](SECURITY.md) for credential rotation, the automated secret/test
+gate and the current GitHub-plan branch-protection limitation.
 
 TradingView cookies must remain in GitHub Actions secrets or local environment
 variables. Do not commit cookies, GitHub tokens, or Telegram credentials. Session

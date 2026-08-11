@@ -75,6 +75,7 @@ class AlphaScannerTests(unittest.TestCase):
         alpha.Config.TV_FILE_4STAR = str(root / "output" / "four.txt")
         alpha.Config.TV_FILE_ALL = str(root / "output" / "all.txt")
         alpha.Config.LATEST_ALERTS_PATH = str(root / "output" / "latest.json")
+        alpha.Config.OUTCOME_REPORT_PATH = str(root / "output" / "outcomes.json")
         Path(alpha.Config.OUTPUT_DIR).mkdir(parents=True, exist_ok=True)
         Path(alpha.Config.STATE_DIR).mkdir(parents=True, exist_ok=True)
 
@@ -110,6 +111,10 @@ class AlphaScannerTests(unittest.TestCase):
             revenue_growth_yoy=80,
             profit_growth_yoy=200,
             opm_change_bps=1000,
+            eps_basic=3,
+            eps_prev_year=1,
+            period_end="Mar 2026",
+            parse_source="SCREENER",
             parsed_successfully=True,
         )
         result = alpha.FinancialResult(
