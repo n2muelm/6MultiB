@@ -59,9 +59,9 @@ jobs:
         uses: actions/cache@v4
         with:
           path: state/alpha_v4.db
-          key: alpha-state-${{ runner.os }}-${{ github.run_id }}
+          key: top-results-v2-${{ runner.os }}-${{ github.run_id }}
           restore-keys: |
-            alpha-state-${{ runner.os }}-
+            top-results-v2-${{ runner.os }}-
 
       - name: Query new NSE/BSE filings and update 6MultiB
         env:

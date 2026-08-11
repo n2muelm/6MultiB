@@ -1,9 +1,17 @@
-# 6MultiB — Alpha Scanner
+# 6MultiB — Top Quarterly Results Scanner
 
-`6MultiB` now runs only the **Alpha Scanner**. It watches the latest NSE and BSE
-financial-result filings, evaluates only the companies that filed, and copies
-qualifying **4-star and 5-star** results into the TradingView watchlist named
-`6MultiB` in both configured TradingView accounts.
+`6MultiB` watches the latest NSE and BSE financial-result filings, evaluates only
+the companies that filed, and updates the TradingView watchlist named `6MultiB`
+in both configured accounts.
+
+Its active output follows the **Top Quarterly Results** profile style:
+
+- Stock name and TradingView symbol
+- Current market price (CMP)
+- `Best Results` or `Good Results`
+- `Low`, `Fair`, `High`, `Over`, or `N/A` valuation
+- Material cautions such as falling OPM, operating profit, cash flow, or promoter
+  holding
 
 The previous multibagger engine and workflows are retained under
 [`archive/legacy-multibagger/`](archive/legacy-multibagger/) and do not run.
@@ -13,15 +21,34 @@ The previous multibagger engine and workflows are retained under
 1. Requests recent corporate announcements from NSE and BSE.
 2. Keeps only quarterly/annual financial-result filings.
 3. Deduplicates by exchange, company, and filing day.
-4. Fetches quarterly figures only for those newly filing companies.
-5. Calculates YoY sales, profit, margin and EPS changes.
-6. Rates each filing with the Alpha Scanner rules.
-7. Adds active 4-star and 5-star symbols to `6MultiB` in TradingView account 1
-   and account 2.
-8. Preserves symbols that were already in either account's `6MultiB` list.
+4. Fetches quarterly figures only for newly filing companies.
+5. Compares sales, operating profit, OPM, net profit and EPS with the comparable
+   year-ago period.
+6. Shortlists strong results using the scanner's internal 4-star/5-star rules,
+   exposed as `Good Results` and `Best Results`.
+7. Reads CMP, P/E, market cap, operating cash flow and promoter holding from the
+   same company page.
+8. Writes a profile-style detail comment immediately before each symbol in
+   TradingView.
+9. Synchronizes the exact `6MultiB` list in TradingView account 1 and account 2,
+   preserving symbols that were already present.
 
-It does **not** crawl a stock universe, run the old EMA/CANSLIM scanner, send
-Telegram messages, or place trades.
+It does **not** crawl a stock universe, track general corporate developments,
+track PPT/concall price movement, run the old EMA/CANSLIM scanner, send Telegram
+messages, make buy/sell recommendations, or place trades.
+
+## Result and valuation labels
+
+- Internal 5-star qualification → `Best Results`
+- Internal 4-star qualification → `Good Results`
+- P/E unavailable → `Valuation N/A`
+- Valuation otherwise uses P/E plus a conservative growth-adjusted P/E ratio:
+  - `Low valuation`: P/E ≤ 15 or growth-adjusted ratio ≤ 0.50
+  - `Fair valuation`: P/E ≤ 30 or growth-adjusted ratio ≤ 1.00
+  - `High valuation`: P/E ≤ 60 or growth-adjusted ratio ≤ 1.50
+  - `Over valuation`: above those limits
+
+All output is marked **for study purposes only**.
 
 ## Run from GitHub Actions
 
@@ -69,10 +96,10 @@ Useful flags:
 
 ## State and output
 
-- `state/alpha_v4.db`: seen filing IDs and active Alpha results. GitHub Actions
+- `state/alpha_v4.db`: seen filing IDs and active result details. GitHub Actions
   restores/saves it through the Actions cache.
-- `output/latest_alerts.json`: latest structured report.
-- `output/watchlist_6MultiB.txt`: TradingView-compatible active Alpha symbols.
+- `output/latest_alerts.json`: structured Top Quarterly Results report.
+- `output/watchlist_6MultiB.txt`: TradingView-compatible symbols and comments.
 - `output/alpha_v4.log`: execution log.
 
 State and output are runtime files and are ignored by Git.

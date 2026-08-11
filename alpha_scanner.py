@@ -180,6 +180,13 @@ class QuarterlyNumbers:
     quarter: str = ""
     period_end: str = ""
     resolved_nse_symbol: str = ""
+    current_price: float = 0.0
+    stock_pe: float = 0.0
+    market_cap_cr: float = 0.0
+    cash_from_operations: float = 0.0
+    cash_from_operations_prev: float = 0.0
+    promoter_holding: float = 0.0
+    promoter_holding_prev: float = 0.0
     parsed_successfully: bool = False
     parse_source: str = ""
 
@@ -222,6 +229,10 @@ class FinancialResult:
     market_cap_cr: float = 0.0
     pdf_link: str = ""
     tv_symbol: str = ""  # e.g. "NSE:MAZDOCK"
+    profile_result: str = ""
+    valuation_label: str = ""
+    profile_cautions: List[str] = field(default_factory=list)
+    profile_remark: str = ""
 
 
 # ============================================================
@@ -235,6 +246,7 @@ class TradingViewManager:
         self._accounts = self._load_accounts()
         self._api_mode = bool(self._accounts)
         self._watchlists = {5: set(), 4: set()}
+        self._details = {}
         self._load_existing()
         if self._api_mode:
             logger.info(
@@ -298,6 +310,13 @@ class TradingViewManager:
             self._watchlists[4].add(tv_symbol)
         elif result.star_rating == 4:
             self._watchlists[4].add(tv_symbol)
+        self._details[tv_symbol] = {
+            "result": result.profile_result,
+            "valuation": result.valuation_label,
+            "cautions": result.profile_cautions,
+            "remark": result.profile_remark,
+            "price": result.price,
+        }
         logger.info(
             "TradingView: queued %s for %s",
             tv_symbol,
@@ -308,15 +327,24 @@ class TradingViewManager:
             self.sync()
 
     def refresh_from_db(self, db):
-        """Rebuild managed sets from non-expired database results."""
-        active = db.get_active_tv_symbols(Config.WATCHLIST_EXPIRY_DAYS)
+        """Rebuild managed sets and profile-style details from active results."""
+        entries = db.get_active_watchlist_entries(
+            Config.WATCHLIST_EXPIRY_DAYS
+        )
         self._watchlists = {5: set(), 4: set()}
-        for symbol, rating in active.items():
+        self._details = {}
+        for symbol, entry in entries.items():
+            rating = int(entry.get("rating", {}).get("stars", 0))
             if rating >= 5:
                 self._watchlists[5].add(symbol)
                 self._watchlists[4].add(symbol)
             elif rating >= 4:
                 self._watchlists[4].add(symbol)
+            else:
+                continue
+            profile = dict(entry.get("profile") or {})
+            profile["price"] = entry.get("price", 0)
+            self._details[symbol] = profile
         self._update_files()
 
     def remove_stale_stocks(self, db):
@@ -324,6 +352,7 @@ class TradingViewManager:
         for symbol in stale:
             self._watchlists[5].discard(symbol)
             self._watchlists[4].discard(symbol)
+            self._details.pop(symbol, None)
         if stale:
             self._update_files()
         return stale
@@ -332,6 +361,10 @@ class TradingViewManager:
         return {
             "watchlist_name": Config.TV_WATCHLIST_NAME,
             "account_count": len(self._accounts),
+            "best_results_count": len(self._watchlists[5]),
+            "good_results_count": len(
+                self._watchlists[4] - self._watchlists[5]
+            ),
             "five_star_count": len(self._watchlists[5]),
             "four_star_count": len(self._watchlists[4] - self._watchlists[5]),
             "total_count": len(self._watchlists[4] | self._watchlists[5]),
@@ -355,27 +388,27 @@ class TradingViewManager:
             self._write_watchlist_file(
                 Config.TV_FILE_5STAR,
                 self._watchlists[5],
-                "ALPHA SCANNER - 5 STAR",
+                "TOP QUARTERLY RESULTS - BEST RESULTS",
             )
             self._write_watchlist_file(
                 Config.TV_FILE_4STAR,
                 self._watchlists[4] - self._watchlists[5],
-                "ALPHA SCANNER - 4 STAR",
+                "TOP QUARTERLY RESULTS - GOOD RESULTS",
             )
             self._write_watchlist_file(
                 Config.TV_FILE_ALL,
                 self._watchlists[4] | self._watchlists[5],
-                f"ALPHA SCANNER - {Config.TV_WATCHLIST_NAME}",
+                f"TOP QUARTERLY RESULTS - {Config.TV_WATCHLIST_NAME}",
             )
         except Exception as exc:
             logger.error("Watchlist file write failed: %s", exc)
 
-    @staticmethod
-    def _write_watchlist_file(filepath: str, symbols: set, title: str):
+    def _write_watchlist_file(self, filepath: str, symbols: set, title: str):
         os.makedirs(os.path.dirname(filepath) or ".", exist_ok=True)
         with open(filepath, "w", encoding="utf-8") as handle:
             handle.write(f"###{title}\n")
             for symbol in sorted(symbols):
+                handle.write(f"{self._detail_comment(symbol)}\n")
                 handle.write(f"{symbol}\n")
 
     def _load_existing(self):
@@ -391,22 +424,43 @@ class TradingViewManager:
                     if line and not line.startswith("###") and ":" in line:
                         self._watchlists[rating].add(line)
 
+    def _detail_comment(self, symbol: str) -> str:
+        detail = self._details.get(symbol, {})
+        result_label = detail.get("result") or (
+            "Best Results" if symbol in self._watchlists[5] else "Good Results"
+        )
+        parts = [result_label]
+        price = detail.get("price") or 0
+        if price:
+            price_text = f"{price:,.2f}".rstrip("0").rstrip(".")
+            parts.append(f"CMP ₹{price_text}")
+        valuation = detail.get("valuation")
+        if valuation:
+            parts.append(valuation)
+        cautions = detail.get("cautions") or []
+        if cautions:
+            parts.append("Caution: " + "; ".join(cautions))
+        return "###" + " • ".join(parts)
+
     def _managed_payload(self) -> list:
         now_ist = datetime.now(ZoneInfo("Asia/Kolkata"))
-        five = sorted(self._watchlists[5])
-        four = sorted(self._watchlists[4] - self._watchlists[5])
+        best = sorted(self._watchlists[5])
+        good = sorted(self._watchlists[4] - self._watchlists[5])
         payload = [
-            "###ALPHA SCANNER",
+            "###TOP QUARTERLY RESULTS",
             f"###Last updated: {now_ist.strftime('%d.%m.%y %I:%M %p IST')}",
+            "###For study purposes only",
         ]
-        if five:
-            payload.append("###5-STAR ULTRA ALPHA")
-            payload.extend(five)
-        if four:
-            payload.append("###4-STAR HIGH ALPHA")
-            payload.extend(four)
-        if not five and not four:
-            payload.append("###No active 4-star or 5-star Alpha results")
+        if best:
+            payload.append("###BEST RESULTS")
+            for symbol in best:
+                payload.extend([self._detail_comment(symbol), symbol])
+        if good:
+            payload.append("###GOOD RESULTS")
+            for symbol in good:
+                payload.extend([self._detail_comment(symbol), symbol])
+        if not best and not good:
+            payload.append("###No qualifying quarterly results")
         return payload
 
     def sync(self, remove_symbols=None) -> list:
@@ -470,11 +524,9 @@ class TradingViewManager:
             active = self._watchlists[4] | self._watchlists[5]
             preserved = []
             if Config.TV_PRESERVE_EXISTING:
-                for item in existing:
-                    symbol = self._normalise_symbol(item)
+                for symbol in self._manual_existing_symbols(existing):
                     if (
-                        symbol
-                        and symbol not in active
+                        symbol not in active
                         and symbol not in remove
                         and symbol not in preserved
                     ):
@@ -529,6 +581,29 @@ class TradingViewManager:
             return {"account": label, "ok": False, "error": str(exc)}
         finally:
             session.close()
+
+    @classmethod
+    def _manual_existing_symbols(cls, existing: list) -> List[str]:
+        """Preserve manual items, not symbols managed by an earlier scan."""
+        managed_markers = {"###ALPHA SCANNER", "###TOP QUARTERLY RESULTS"}
+        has_managed_section = any(
+            isinstance(item, str) and item.strip().upper() in managed_markers
+            for item in existing
+        )
+        preserve_section = not has_managed_section
+        symbols = []
+        for item in existing:
+            if isinstance(item, str) and item.strip().upper() == (
+                "###PRESERVED EXISTING SYMBOLS"
+            ):
+                preserve_section = True
+                continue
+            if not preserve_section:
+                continue
+            symbol = cls._normalise_symbol(item)
+            if symbol and symbol not in symbols:
+                symbols.append(symbol)
+        return symbols
 
     @staticmethod
     def _normalise_symbol(value) -> Optional[str]:
@@ -930,6 +1005,55 @@ class QuarterlyResultParser:
                 if nse_match:
                     q.resolved_nse_symbol = nse_match.group(1).upper()
 
+            # Profile-style details: CMP, P/E and market cap come from the
+            # same company page, so no full-market scan is needed.
+            top_ratios = {}
+            for item in soup.select("#top-ratios li"):
+                name_node = item.select_one(".name")
+                number_node = item.select_one(".number")
+                if name_node and number_node:
+                    name = name_node.get_text(" ", strip=True).casefold()
+                    top_ratios[name] = self._sf(
+                        number_node.get_text(" ", strip=True)
+                    )
+            q.current_price = top_ratios.get("current price", 0.0)
+            q.stock_pe = top_ratios.get("stock p/e", 0.0)
+            q.market_cap_cr = top_ratios.get("market cap", 0.0)
+
+            def section_values(section_id, row_name):
+                section_node = soup.find(id=section_id)
+                section_table = section_node.find("table") if section_node else None
+                if section_table is None:
+                    return []
+                for section_row in section_table.select("tbody tr"):
+                    cells = section_row.find_all(["th", "td"])
+                    if len(cells) < 2:
+                        continue
+                    label = cells[0].get_text(" ", strip=True)
+                    label = label.replace("+", "").strip().casefold()
+                    if label == row_name.casefold():
+                        return [
+                            self._sf(cell.get_text(" ", strip=True))
+                            for cell in cells[1:]
+                        ]
+                return []
+
+            cash_flow = section_values(
+                "cash-flow", "Cash from Operating Activity"
+            )
+            if cash_flow:
+                q.cash_from_operations = cash_flow[-1]
+                q.cash_from_operations_prev = (
+                    cash_flow[-2] if len(cash_flow) > 1 else 0.0
+                )
+
+            promoter = section_values("shareholding", "Promoters")
+            if promoter:
+                q.promoter_holding = promoter[-1]
+                q.promoter_holding_prev = (
+                    promoter[-2] if len(promoter) > 1 else 0.0
+                )
+
             q.revenue = at(sales, latest_idx)
             q.revenue_prev_year = at(sales, previous_idx)
             q.operating_profit = at(op, latest_idx)
@@ -1251,7 +1375,6 @@ class OrderBookDetector:
 class AlphaRatingEngine:
     def rate(self, result: FinancialResult) -> FinancialResult:
         f = result.financials
-        ob = result.order_book
         sg = f.revenue_growth_yoy
         pg = f.profit_growth_yoy
         mg = f.opm_change_bps
@@ -1277,11 +1400,7 @@ class AlphaRatingEngine:
         if mg >= 1000 and pg >= 100:
             is5 = True
             tags.append("MARGIN EXPLOSION 📈")
-        if (ob.is_exceptional and
-                ob.order_to_revenue_ratio >= 4.0 and
-                sg >= 30 and pg >= 50):
-            is5 = True
-            tags.append("ORDER BOOK GOLDMINE ⛏️")
+        # Selection is based only on quarterly-result figures.
 
         # 4-Star criteria
         if not is5:
@@ -1294,11 +1413,6 @@ class AlphaRatingEngine:
             if is_turnaround and sg >= 10:
                 is4 = True
                 tags.append("TURNAROUND PLAY 🔄")
-            if (ob.is_exceptional and
-                    ob.total_order_book_cr >= 3000 and
-                    sg >= 20):
-                is4 = True
-                tags.append("ORDER BOOK DRIVEN")
             if (f.eps_basic > 0 and f.eps_prev_year > 0 and
                     ((f.eps_basic - f.eps_prev_year) /
                      abs(f.eps_prev_year)) * 100 >= 80):
@@ -1307,38 +1421,92 @@ class AlphaRatingEngine:
 
         if is5:
             result.star_rating = 5
-            result.rating_label = "⭐⭐⭐⭐⭐ ULTRA ALPHA"
-            result.gap_up_signal = "🟢 EXPECT 10-25%+ MOVE"
-            result.conviction_level = "VERY HIGH"
-            result.suggested_action = (
-                "BUY at open / on dips. Hold 5-15 sessions."
-            )
+            result.rating_label = "BEST RESULTS"
+            result.conviction_level = "BEST"
+            result.suggested_action = "For study purposes only."
         elif is4:
             result.star_rating = 4
-            result.rating_label = "⭐⭐⭐⭐ HIGH ALPHA"
-            result.gap_up_signal = "🟡 EXPECT 5-12% MOVE"
-            result.conviction_level = "HIGH"
-            result.suggested_action = (
-                "BUY on gap-up confirmation. SL at 5%."
-            )
+            result.rating_label = "GOOD RESULTS"
+            result.conviction_level = "GOOD"
+            result.suggested_action = "For study purposes only."
         elif sg >= 25 and pg >= 40:
             result.star_rating = 3
-            result.rating_label = "⭐⭐⭐ STRONG GROWTH"
-            result.gap_up_signal = "🔵 MODERATE POSITIVE"
+            result.rating_label = "IMPROVING RESULTS"
             result.conviction_level = "MODERATE"
-            result.suggested_action = "Watchlist only."
+            result.suggested_action = "Not selected for 6MultiB."
         else:
             result.star_rating = 2
-            result.rating_label = "⭐⭐ BELOW THRESHOLD"
-            result.gap_up_signal = "⚪ NO SIGNAL"
+            result.rating_label = "BELOW RESULT THRESHOLD"
             result.conviction_level = "LOW"
-            result.suggested_action = "SKIP"
+            result.suggested_action = "Not selected for 6MultiB."
 
         result.exceptional_tags = list(dict.fromkeys(tags))
         result.why_exceptional = " | ".join(
             result.exceptional_tags
         )
+        self._add_profile_details(result)
         return result
+
+    @staticmethod
+    def _valuation_label(financials: QuarterlyNumbers) -> str:
+        """Growth-adjusted valuation label matching the profile's output style."""
+        pe = financials.stock_pe
+        if pe <= 0:
+            return "Valuation N/A"
+        growth = max(financials.profit_growth_yoy, 1.0)
+        # Cap growth at 100 for a conservative, readable PEG-like comparison.
+        growth_adjusted = pe / min(growth, 100.0)
+        if pe <= 15 or growth_adjusted <= 0.50:
+            return "Low valuation"
+        if pe <= 30 or growth_adjusted <= 1.00:
+            return "Fair valuation"
+        if pe <= 60 or growth_adjusted <= 1.50:
+            return "High valuation"
+        return "Over valuation"
+
+    def _add_profile_details(self, result: FinancialResult):
+        financials = result.financials
+        if result.star_rating >= 5:
+            result.profile_result = "Best Results"
+        elif result.star_rating >= 4:
+            result.profile_result = "Good Results"
+        else:
+            result.profile_result = "Not selected"
+
+        result.valuation_label = self._valuation_label(financials)
+        cautions = []
+        if financials.revenue_growth_yoy < 0:
+            cautions.append("Sales down")
+        if (
+            financials.operating_profit_prev_year > 0
+            and financials.operating_profit < financials.operating_profit_prev_year
+        ):
+            cautions.append("Operating profit down")
+        if financials.opm_change_bps <= -150:
+            cautions.append(
+                f"OPM down {abs(financials.opm_change_bps):.0f} bps"
+            )
+        if financials.cash_from_operations < 0:
+            cautions.append("Operating cash flow negative")
+        elif (
+            financials.cash_from_operations_prev > 0
+            and financials.cash_from_operations
+            < financials.cash_from_operations_prev * 0.80
+        ):
+            cautions.append("Operating cash flow down")
+        promoter_drop = (
+            financials.promoter_holding_prev - financials.promoter_holding
+        )
+        if financials.promoter_holding > 0 and promoter_drop >= 0.50:
+            cautions.append(f"Promoter holding down {promoter_drop:.1f} pp")
+        if financials.market_cap_cr >= 50000:
+            cautions.append("Large cap")
+
+        result.profile_cautions = cautions
+        parts = [result.profile_result, result.valuation_label]
+        if cautions:
+            parts.append("; ".join(cautions))
+        result.profile_remark = " • ".join(parts)
 
 
 # ============================================================
@@ -1480,6 +1648,28 @@ class Database:
             ).fetchall()
         return {row[0]: int(row[1]) for row in rows if row[0]}
 
+    def get_active_watchlist_entries(self, days: int) -> Dict[str, dict]:
+        """Return the latest structured result for each active TV symbol."""
+        cutoff = (
+            datetime.now(timezone.utc) - timedelta(days=days)
+        ).isoformat()
+        with self._lock:
+            rows = self.conn.execute(
+                "SELECT tv_symbol, full_json FROM results "
+                "WHERE star_rating >= 4 AND tv_symbol != '' "
+                "AND created_at >= ? ORDER BY created_at DESC",
+                (cutoff,),
+            ).fetchall()
+        entries = {}
+        for symbol, raw_json in rows:
+            if not symbol or symbol in entries:
+                continue
+            try:
+                entries[symbol] = json.loads(raw_json)
+            except (TypeError, json.JSONDecodeError):
+                continue
+        return entries
+
     def get_stale_tv_symbols(self, days: int) -> List[str]:
         cutoff = (
             datetime.now(timezone.utc) - timedelta(days=days)
@@ -1496,7 +1686,6 @@ class Database:
     @staticmethod
     def _to_dict(r: FinancialResult) -> dict:
         f = r.financials
-        ob = r.order_book
         return {
             "company": r.company_name,
             "symbol": r.symbol,
@@ -1517,22 +1706,16 @@ class Database:
                 "margin_change_bps": round(f.opm_change_bps, 0),
                 "eps": round(f.eps_basic, 2),
                 "eps_prev": round(f.eps_prev_year, 2),
+                "operating_cash_flow_cr": round(f.cash_from_operations, 2),
+                "operating_cash_flow_prev_cr": round(
+                    f.cash_from_operations_prev, 2
+                ),
+                "promoter_holding_pct": round(f.promoter_holding, 2),
+                "promoter_holding_prev_pct": round(
+                    f.promoter_holding_prev, 2
+                ),
+                "stock_pe": round(f.stock_pe, 2),
                 "parse_source": f.parse_source,
-            },
-            "order_book": {
-                "total_cr": round(ob.total_order_book_cr, 0),
-                "new_orders_cr": round(ob.new_orders_cr, 0),
-                "ob_to_revenue_ratio": round(
-                    ob.order_to_revenue_ratio, 1
-                ),
-                "visibility_years": round(
-                    ob.revenue_visibility_years, 1
-                ),
-                "govt_orders_cr": round(ob.govt_orders_cr, 0),
-                "export_orders_cr": round(ob.export_orders_cr, 0),
-                "rating": ob.order_book_rating,
-                "is_exceptional": ob.is_exceptional,
-                "notable": ob.notable_orders[:5],
             },
             "rating": {
                 "stars": r.star_rating,
@@ -1540,10 +1723,12 @@ class Database:
                 "why": r.why_exceptional,
                 "tags": r.exceptional_tags,
             },
-            "swing_trade": {
-                "signal": r.gap_up_signal,
-                "conviction": r.conviction_level,
-                "action": r.suggested_action,
+            "profile": {
+                "result": r.profile_result,
+                "valuation": r.valuation_label,
+                "cautions": r.profile_cautions,
+                "remark": r.profile_remark,
+                "study_only": True,
             },
             "price": r.price,
             "market_cap_cr": round(r.market_cap_cr, 0),
@@ -1823,26 +2008,22 @@ class AlphaScanner:
             f"(YoY {fin.profit_growth_yoy:+.1f}%)"
         )
 
-        # Detect order book
-        ob = self.ob_detector.detect(
-            symbol=symbol,
-            announcement_text=ann_text,
-            revenue=fin.revenue,
-        )
+        # This scanner intentionally ignores orders and other developments.
+        ob = OrderBookData()
 
-        if ob.total_order_book_cr > 0:
-            logger.info(
-                f"   Order Book: ₹{ob.total_order_book_cr:,.0f} Cr "
-                f"({ob.order_book_rating})"
-            )
-
-        # Price is not required for Alpha qualification or watchlist sync.
+        # CMP and valuation details come from the filing company's page.
         # Keep it opt-in to avoid an extra quote request for every new filing.
-        price_data = (
-            self.pricer.fetch(symbol)
-            if Config.ENABLE_PRICE_LOOKUP and symbol
-            else {"price": 0.0, "market_cap_cr": 0.0, "volume": 0}
-        )
+        price_data = {
+            "price": fin.current_price,
+            "market_cap_cr": fin.market_cap_cr,
+            "volume": 0,
+        }
+        if Config.ENABLE_PRICE_LOOKUP and symbol:
+            live_price = self.pricer.fetch(symbol)
+            if live_price.get("price"):
+                price_data["price"] = live_price["price"]
+            if live_price.get("market_cap_cr"):
+                price_data["market_cap_cr"] = live_price["market_cap_cr"]
 
         # Build result
         result = FinancialResult(
@@ -1878,40 +2059,22 @@ class AlphaScanner:
         else:
             logger.info("   → Below threshold. Skipped.")
 
-    def _alert(self, r: FinancialResult):
+    def _alert(self, result: FinancialResult):
+        """Print only the profile-style quarterly-result details."""
         self._count += 1
-        f = r.financials
-        ob = r.order_book
-
-        print(f"""
-╔══════════════════════════════════════════════════════════════╗
-║  🚨 ALPHA ALERT #{self._count}  –  {r.rating_label}
-╠══════════════════════════════════════════════════════════════╣
-║  {r.company_name} ({r.symbol})  [{r.source}]
-║  Quarter: {f.quarter}
-╠══════════════════════════════════════════════════════════════╣
-║  FINANCIALS
-║  Revenue : ₹{f.revenue:>10,.0f} Cr  (YoY {f.revenue_growth_yoy:>+6.1f}%)
-║  Profit  : ₹{f.net_profit:>10,.0f} Cr  (YoY {f.profit_growth_yoy:>+6.1f}%)
-║  OPM     : {f.opm_pct:>6.1f}%          (Δ {f.opm_change_bps:>+5.0f} bps)
-║  EPS     : ₹{f.eps_basic:>8.2f}
-╠══════════════════════════════════════════════════════════════╣
-║  ORDER BOOK
-║  Total   : ₹{ob.total_order_book_cr:>10,.0f} Cr
-║  New     : ₹{ob.new_orders_cr:>10,.0f} Cr
-║  O/R     : {ob.order_to_revenue_ratio:>5.1f}x  Visibility: {ob.revenue_visibility_years:.1f} yrs
-║  Rating  : {ob.order_book_rating}
-╠══════════════════════════════════════════════════════════════╣
-║  WHY EXCEPTIONAL: {r.why_exceptional}
-╠══════════════════════════════════════════════════════════════╣
-║  SWING SIGNAL : {r.gap_up_signal}
-║  ACTION       : {r.suggested_action}
-║  CONVICTION   : {r.conviction_level}
-║  PRICE        : ₹{r.price:,.2f}  |  MCap: ₹{r.market_cap_cr:,.0f} Cr
-╠══════════════════════════════════════════════════════════════╣
-║  📺 TradingView: {r.tv_symbol}
-║     Added to watchlist automatically ✅
-╚══════════════════════════════════════════════════════════════╝""")
+        financials = result.financials
+        cautions = (
+            "; ".join(result.profile_cautions)
+            if result.profile_cautions else "None"
+        )
+        print(
+            f"{self._count:02d}. {result.company_name} ({result.tv_symbol}) | "
+            f"CMP ₹{result.price:,.2f} | {result.profile_result} | "
+            f"{result.valuation_label} | Sales YoY "
+            f"{financials.revenue_growth_yoy:+.1f}% | Profit YoY "
+            f"{financials.profit_growth_yoy:+.1f}% | OPM "
+            f"{financials.opm_pct:.1f}% | Caution: {cautions}"
+        )
 
     def _write_json(self):
         try:
@@ -2104,8 +2267,8 @@ class AlphaScanner:
 ║                    ALPHA SCANNER v4                         ║
 ╠══════════════════════════════════════════════════════════════╣
 ║  Fresh NSE/BSE financial-result filings only                ║
-║  Screener quarter parsing and Alpha rating                   ║
-║  4-star and 5-star results                                  ║
+║  Best/Good Results, CMP, valuation and cautions              ║
+║  No general developments or PPT/concall tracking             ║
 ║  TradingView list: 6MultiB across configured accounts        ║
 ║  Existing watchlist symbols preserved                        ║
 ╚══════════════════════════════════════════════════════════════╝

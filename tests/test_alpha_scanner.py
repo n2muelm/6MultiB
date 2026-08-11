@@ -12,6 +12,11 @@ import alpha_scanner as alpha
 
 
 QUARTER_HTML = """
+<section id="top"><div id="top-ratios"><ul>
+  <li><span class="name">Market Cap</span><span class="number">1,500</span></li>
+  <li><span class="name">Current Price</span><span class="number">250</span></li>
+  <li><span class="name">Stock P/E</span><span class="number">20</span></li>
+</ul></div></section>
 <section id="quarters">
   <table>
     <thead><tr>
@@ -59,6 +64,9 @@ class AlphaScannerTests(unittest.TestCase):
         self.assertEqual(quarter.net_profit, 15)
         self.assertEqual(quarter.net_profit_prev_year, 5)
         self.assertEqual(quarter.quarter, "Q4FY26")
+        self.assertEqual(quarter.current_price, 250)
+        self.assertEqual(quarter.stock_pe, 20)
+        self.assertEqual(quarter.market_cap_cr, 1500)
 
     def test_rating_and_database_keep_tv_symbol(self):
         financials = alpha.QuarterlyNumbers(
@@ -83,6 +91,8 @@ class AlphaScannerTests(unittest.TestCase):
         )
         result = alpha.AlphaRatingEngine().rate(result)
         self.assertEqual(result.star_rating, 5)
+        self.assertEqual(result.profile_result, "Best Results")
+        self.assertEqual(result.valuation_label, "Valuation N/A")
 
         database = alpha.Database()
         database.save(result)
@@ -97,11 +107,62 @@ class AlphaScannerTests(unittest.TestCase):
             5: {"NSE:FIVE"},
             4: {"NSE:FIVE", "BSE:400001"},
         }
+        manager._details = {
+            "NSE:FIVE": {
+                "result": "Best Results",
+                "price": 100,
+                "valuation": "Low valuation",
+                "cautions": [],
+            },
+            "BSE:400001": {
+                "result": "Good Results",
+                "price": 50,
+                "valuation": "Fair valuation",
+                "cautions": ["OPM down 200 bps"],
+            },
+        }
         payload = manager._managed_payload()
-        self.assertIn("###5-STAR ULTRA ALPHA", payload)
-        self.assertIn("###4-STAR HIGH ALPHA", payload)
+        self.assertIn("###BEST RESULTS", payload)
+        self.assertIn("###GOOD RESULTS", payload)
+        self.assertIn(
+            "###Best Results • CMP ₹100 • Low valuation", payload
+        )
+        self.assertIn(
+            "###Good Results • CMP ₹50 • Fair valuation • "
+            "Caution: OPM down 200 bps",
+            payload,
+        )
         self.assertEqual(payload.count("NSE:FIVE"), 1)
         self.assertEqual(payload.count("BSE:400001"), 1)
+
+    def test_growth_adjusted_valuation_labels(self):
+        engine = alpha.AlphaRatingEngine()
+        financials = alpha.QuarterlyNumbers(
+            stock_pe=70, profit_growth_yoy=120
+        )
+        self.assertEqual(engine._valuation_label(financials), "Fair valuation")
+        financials.stock_pe = 65
+        financials.profit_growth_yoy = 40
+        self.assertEqual(engine._valuation_label(financials), "Over valuation")
+        financials.stock_pe = 12
+        self.assertEqual(engine._valuation_label(financials), "Low valuation")
+
+    def test_only_manual_existing_symbols_are_preserved(self):
+        existing = [
+            "###ALPHA SCANNER",
+            "###5-STAR ULTRA ALPHA",
+            "NSE:OLD_MANAGED",
+            "###PRESERVED EXISTING SYMBOLS",
+            "NSE:MANUAL",
+        ]
+        self.assertEqual(
+            alpha.TradingViewManager._manual_existing_symbols(existing),
+            ["NSE:MANUAL"],
+        )
+        self.assertEqual(
+            alpha.TradingViewManager._manual_existing_symbols(["NSE:LEGACY"]),
+            ["NSE:LEGACY"],
+        )
 
     def test_symbol_normalisation(self):
         normalise = alpha.TradingViewManager._normalise_symbol
