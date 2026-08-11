@@ -70,11 +70,10 @@ All output is marked **for study purposes only**.
 
 ## Data confidence and star calibration
 
-- Every result receives an internal field-level confidence score and `A/B/C/D`
-  grade, but the percentage/grade is hidden from normal TradingView and Telegram
-  narration to avoid confusing data reliability with return probability.
+- Every result receives field-level completeness checks and an overall `A/B/C/D`
+  confidence grade.
 - A definitive 5⭐ requires confidence ≥85%; 4⭐ requires confidence ≥75%.
-  A confidence-capped candidate is shown simply as `5⭐ Candidate • Verify Data`.
+  Lower-confidence candidates are automatically capped pending better data.
 - OPM is arithmetically reconciled against operating profit and revenue; OCR
   anomalies create explicit issues rather than silently increasing confidence.
 - Each qualified event is recorded in a point-in-time ledger. Daily snapshots
@@ -82,10 +81,6 @@ All output is marked **for study purposes only**.
   calibration report.
 - Star thresholds are not statistically changed until at least 100 events exist
   in both the 4⭐ and 5⭐ tiers.
-- A high-confidence 5⭐ result receives the highlighted label
-  `5⭐✅ • Exceptional Results` when revenue/profit/margin expansion is genuinely
-  multi-fold under the exceptional-rule combinations. Normal high-confidence
-  5⭐ results remain `5⭐ • Best Results`.
 
 ## Order-book intelligence
 

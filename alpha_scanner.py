@@ -261,8 +261,6 @@ class FinancialResult:
     profile_cautions: List[str] = field(default_factory=list)
     profile_remark: str = ""
     trigger_type: str = "RESULT"
-    provisional_stars: int = 0
-    exceptional_result: bool = False
     data_confidence: int = 0
     data_confidence_grade: str = ""
     confidence_issues: List[str] = field(default_factory=list)
@@ -373,12 +371,7 @@ class TradingViewManager:
             "valuation": result.valuation_label,
             "recognized_at": datetime.now(timezone.utc).isoformat(),
             "recognized_on": result.recognized_on,
-            "importance": (
-                f"{result.star_rating}⭐✅" if result.exceptional_result
-                else f"{result.provisional_stars or result.star_rating}⭐"
-                if "Verify Data" in result.profile_result
-                else f"{result.star_rating}⭐"
-            ),
+            "importance": f"{result.star_rating}⭐",
             "confidence": result.data_confidence,
             "confidence_grade": result.data_confidence_grade,
             "trigger_type": result.trigger_type,
@@ -560,9 +553,7 @@ class TradingViewManager:
                 profile.get("recognized_on")
                 or self.recognition_date_label(profile["recognized_at"])
             )
-            profile["importance"] = (
-                profile.get("importance") or f"{rating}⭐"
-            )
+            profile["importance"] = f"{rating}⭐"
             self._details[symbol] = profile
         self._update_files()
 
@@ -682,6 +673,10 @@ class TradingViewManager:
         valuation = detail.get("valuation")
         if valuation:
             parts.append(valuation)
+        confidence = detail.get("confidence")
+        grade = detail.get("confidence_grade")
+        if confidence:
+            parts.append(f"Data {confidence}% {grade}".strip())
         cautions = detail.get("cautions") or []
         if cautions:
             parts.append("Caution: " + "; ".join(cautions))
@@ -1971,7 +1966,6 @@ class AlphaRatingEngine:
         result.data_confidence_grade = confidence.grade
         result.confidence_issues = confidence.issues
         provisional_stars = result.star_rating
-        result.provisional_stars = provisional_stars
         result.star_rating = apply_confidence_cap(
             result.star_rating, confidence.score
         )
@@ -2011,38 +2005,7 @@ class AlphaRatingEngine:
 
     def _add_profile_details(self, result: FinancialResult):
         financials = result.financials
-        confidence_capped = (
-            result.provisional_stars >= 4
-            and result.star_rating < result.provisional_stars
-        )
-        exceptional = (
-            result.star_rating >= 5
-            and result.data_confidence >= 85
-            and (
-                (
-                    financials.revenue_growth_yoy >= 50
-                    and financials.profit_growth_yoy >= 200
-                )
-                or (
-                    financials.revenue_growth_yoy >= 20
-                    and financials.profit_growth_yoy >= 500
-                )
-                or (
-                    financials.revenue_growth_yoy >= 100
-                    and financials.profit_growth_yoy >= 100
-                )
-                or (
-                    financials.opm_change_bps >= 1000
-                    and financials.profit_growth_yoy >= 200
-                )
-            )
-        )
-        result.exceptional_result = exceptional
-        if confidence_capped and result.star_rating >= 4:
-            result.profile_result = "Candidate • Verify Data"
-        elif exceptional:
-            result.profile_result = "Exceptional Results"
-        elif result.star_rating >= 5:
+        if result.star_rating >= 5:
             result.profile_result = "Best Results"
         elif result.star_rating >= 4:
             result.profile_result = "Good Results"
@@ -2349,8 +2312,6 @@ class Database:
             "filing_time": r.filing_time,
             "tv_symbol": r.tv_symbol,
             "trigger_type": r.trigger_type,
-            "provisional_stars": r.provisional_stars,
-            "exceptional_result": r.exceptional_result,
             "data_confidence": r.data_confidence,
             "data_confidence_grade": r.data_confidence_grade,
             "confidence_issues": r.confidence_issues,
@@ -2386,13 +2347,7 @@ class Database:
             },
             "profile": {
                 "result": r.profile_result,
-                "importance": (
-                    f"{r.star_rating}⭐✅" if r.exceptional_result
-                    else f"{r.provisional_stars or r.star_rating}⭐"
-                    if "Verify Data" in r.profile_result
-                    else f"{r.star_rating}⭐"
-                ),
-                "exceptional": r.exceptional_result,
+                "importance": f"{r.star_rating}⭐",
                 "recognized_on": r.recognized_on,
                 "trigger_type": r.trigger_type,
                 "confidence": r.data_confidence,
@@ -3084,15 +3039,9 @@ class AlphaScanner:
         price_text = (
             f"₹{result.price:,.2f}" if result.price else "CMP unavailable"
         )
-        importance = (
-            f"{result.star_rating}⭐✅" if result.exceptional_result
-            else f"{result.provisional_stars or result.star_rating}⭐"
-            if "Verify Data" in result.profile_result
-            else f"{result.star_rating}⭐"
-        )
         lines = [
             "🏆 6MultiB • Results & Order Intelligence",
-            f"{result.recognized_on} • {importance} • "
+            f"{result.recognized_on} • {result.star_rating}⭐ • "
             f"{result.profile_result}",
             f"{result.tv_symbol} • {result.company_name}",
             f"{price_text} • {result.valuation_label}",
@@ -3109,8 +3058,10 @@ class AlphaScanner:
                 f"Profit YoY {financials.profit_growth_yoy:+.1f}% • "
                 f"OPM {financials.opm_pct:.1f}%"
             )
-        if "Verify Data" in result.profile_result:
-            lines.append("Verify source data before relying on this candidate")
+        lines.append(
+            f"Data confidence {result.data_confidence}% "
+            f"({result.data_confidence_grade})"
+        )
         if result.profile_cautions:
             lines.append("Caution: " + "; ".join(result.profile_cautions))
         lines.append("For study purposes only")
