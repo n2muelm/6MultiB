@@ -156,7 +156,15 @@ class AlphaScannerTests(unittest.TestCase):
             },
         }
         payload = manager._managed_payload()
-        self.assertIn("###LATEST RESULTS • NEWEST FIRST", payload)
+        self.assertRegex(
+            payload[0],
+            r"^###Top Quarterly Results • Updated: "
+            r"\d{2}\.\d{2}\.\d{2} \d{2}:\d{2} IST$",
+        )
+        self.assertNotIn("AM", payload[0])
+        self.assertNotIn("PM", payload[0])
+        self.assertFalse(any("For study purposes only" in x for x in payload))
+        self.assertFalse(any("LATEST RESULTS" in x for x in payload))
         self.assertIn(
             "###11Aug • 5⭐ • Best Results • CMP ₹100 • Low valuation",
             payload,

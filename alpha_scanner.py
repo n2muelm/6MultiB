@@ -571,12 +571,10 @@ class TradingViewManager:
             self._watchlists[4] | self._watchlists[5]
         )
         payload = [
-            "###TOP QUARTERLY RESULTS",
-            f"###Last updated: {now_ist.strftime('%d.%m.%y %I:%M %p IST')}",
-            "###For study purposes only",
+            f"###Top Quarterly Results • Updated: "
+            f"{now_ist.strftime('%d.%m.%y %H:%M')} IST"
         ]
         if ranked:
-            payload.append("###LATEST RESULTS • NEWEST FIRST")
             for symbol in ranked:
                 payload.extend([self._detail_comment(symbol), symbol])
         else:

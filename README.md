@@ -35,8 +35,9 @@ The previous multibagger engine and workflows are retained under
    same company page.
 8. Resolves BSE scrip codes to canonical TradingView tickers (for example,
    `505504` → `BSE:GHVINFRA`) so BSE-only stocks display correctly.
-9. Writes a profile-style comment before each symbol, starting with recognition
-   date and importance—for example `11Aug • 5⭐ • Best Results`.
+9. Uses one compact TradingView header in 24-hour IST format, for example
+   `Top Quarterly Results • Updated: 11.08.26 14:34 IST`, followed immediately
+   by profile-style stock comments such as `11Aug • 5⭐ • Best Results`.
 10. Orders scanner results by recognition time: newly detected symbols go to the
     top and older symbols move down; explicitly preserved symbols remain below.
 11. Synchronizes the exact `6MultiB` list in TradingView account 1 and account 2,
