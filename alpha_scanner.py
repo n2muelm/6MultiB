@@ -609,11 +609,9 @@ class TradingViewManager:
             preserved = []
             if Config.TV_PRESERVE_EXISTING:
                 for symbol in self._manual_existing_symbols(existing):
-                    if (
-                        symbol not in active
-                        and symbol not in remove
-                        and symbol not in preserved
-                    ):
+                    if symbol not in active and symbol not in preserved:
+                        # An explicitly preserved/manual symbol wins even if an
+                        # old scanner result for the same ticker has expired.
                         preserved.append(symbol)
 
             payload = self._managed_payload()
