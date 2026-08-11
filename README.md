@@ -35,11 +35,13 @@ The previous multibagger engine and workflows are retained under
    `505504` → `BSE:GHVINFRA`) so BSE-only stocks display correctly.
 9. Writes a profile-style comment before each symbol, starting with recognition
    date and importance—for example `11Aug • 5⭐ • Best Results`.
-10. Synchronizes the exact `6MultiB` list in TradingView account 1 and account 2,
-   preserving symbols that were already present.
-11. Polls every five minutes, retries filings whose financial table is not yet
+10. Orders scanner results by recognition time: newly detected symbols go to the
+    top and older symbols move down; explicitly preserved symbols remain below.
+11. Synchronizes the exact `6MultiB` list in TradingView account 1 and account 2,
+    preserving symbols that were already present.
+12. Polls every five minutes, retries filings whose financial table is not yet
     available, and skips TradingView writes when managed content is unchanged.
-12. Performs a safety resynchronization at least once every six hours.
+13. Performs a safety resynchronization at least once every six hours.
 
 It does **not** crawl a stock universe, track general corporate developments,
 track PPT/concall price movement, run the old EMA/CANSLIM scanner, send Telegram
@@ -61,9 +63,9 @@ All output is marked **for study purposes only**.
 ## 24x7 GitHub Actions operation
 
 The workflow runs every five minutes, every hour, every day. Each scheduled run
-checks two calendar days of exchange filings and processes at most
-50 unseen result filings per exchange. Persistent cache state prevents previously
-handled filings from being rescanned.
+checks five calendar days of exchange filings and processes at most 50 unseen
+result filings per exchange. Persistent cache state prevents previously handled
+filings from being rescanned.
 
 GitHub Actions cron is **near-real-time**, not exchange-grade real-time: five
 minutes is GitHub's minimum interval and GitHub may occasionally delay a scheduled
@@ -74,7 +76,7 @@ Run workflow** for a manual run.
 
 Manual inputs:
 
-- `lookback_days`: 1, 2, or 3 calendar days of filings.
+- `lookback_days`: 1, 2, 3, 5, or 7 calendar days of filings (default: 5).
 - `max_filings_per_exchange`: safety limit for one run.
 - `dry_run`: verifies both TradingView sessions without writing.
 

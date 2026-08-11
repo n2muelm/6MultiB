@@ -9,12 +9,14 @@ on:
       lookback_days:
         description: "Calendar days of exchange filings to check"
         required: true
-        default: "1"
+        default: "5"
         type: choice
         options:
           - "1"
           - "2"
           - "3"
+          - "5"
+          - "7"
       max_filings_per_exchange:
         description: "Maximum unseen result filings to scan per exchange"
         required: true
@@ -77,7 +79,7 @@ jobs:
           TV_DRY_RUN: ${{ inputs.dry_run || 'false' }}
           TV_FORCE_SYNC: ${{ github.event_name == 'workflow_dispatch' && 'true' || 'false' }}
           TV_SYNC_MAX_AGE_HOURS: "6"
-          SCAN_LOOKBACK_DAYS: ${{ inputs.lookback_days || '2' }}
+          SCAN_LOOKBACK_DAYS: ${{ inputs.lookback_days || '5' }}
           MAX_FILINGS_PER_EXCHANGE: ${{ inputs.max_filings_per_exchange || '50' }}
           ENABLE_ORDER_BOOK_LOOKUP: "false"
           ENABLE_PRICE_LOOKUP: "false"

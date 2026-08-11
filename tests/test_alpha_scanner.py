@@ -104,7 +104,7 @@ class AlphaScannerTests(unittest.TestCase):
         )
         database.conn.close()
 
-    def test_watchlist_payload_has_separate_four_and_five_star_sections(self):
+    def test_watchlist_payload_puts_newest_result_first(self):
         manager = alpha.TradingViewManager()
         manager._watchlists = {
             5: {"NSE:FIVE"},
@@ -114,6 +114,7 @@ class AlphaScannerTests(unittest.TestCase):
             "NSE:FIVE": {
                 "result": "Best Results",
                 "recognized_on": "11Aug",
+                "recognized_at": "2026-08-11T10:00:00+00:00",
                 "importance": "5⭐",
                 "price": 100,
                 "valuation": "Low valuation",
@@ -122,6 +123,7 @@ class AlphaScannerTests(unittest.TestCase):
             "BSE:400001": {
                 "result": "Good Results",
                 "recognized_on": "11Aug",
+                "recognized_at": "2026-08-11T11:00:00+00:00",
                 "importance": "4⭐",
                 "price": 50,
                 "valuation": "Fair valuation",
@@ -129,8 +131,7 @@ class AlphaScannerTests(unittest.TestCase):
             },
         }
         payload = manager._managed_payload()
-        self.assertIn("###5⭐ BEST RESULTS", payload)
-        self.assertIn("###4⭐ GOOD RESULTS", payload)
+        self.assertIn("###LATEST RESULTS • NEWEST FIRST", payload)
         self.assertIn(
             "###11Aug • 5⭐ • Best Results • CMP ₹100 • Low valuation",
             payload,
@@ -142,6 +143,7 @@ class AlphaScannerTests(unittest.TestCase):
         )
         self.assertEqual(payload.count("NSE:FIVE"), 1)
         self.assertEqual(payload.count("BSE:400001"), 1)
+        self.assertLess(payload.index("BSE:400001"), payload.index("NSE:FIVE"))
 
     def test_recognition_date_is_rendered_in_ist(self):
         self.assertEqual(

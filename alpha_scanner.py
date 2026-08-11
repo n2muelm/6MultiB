@@ -42,7 +42,7 @@ class Config:
     # Polling / scan window
     NSE_POLL_INTERVAL = int(os.environ.get("NSE_POLL_INTERVAL", "300"))
     BSE_POLL_INTERVAL = int(os.environ.get("BSE_POLL_INTERVAL", "300"))
-    SCAN_LOOKBACK_DAYS = max(1, int(os.environ.get("SCAN_LOOKBACK_DAYS", "1")))
+    SCAN_LOOKBACK_DAYS = max(1, int(os.environ.get("SCAN_LOOKBACK_DAYS", "5")))
     MAX_FILINGS_PER_EXCHANGE = max(
         1, int(os.environ.get("MAX_FILINGS_PER_EXCHANGE", "50"))
     )
@@ -346,6 +346,7 @@ class TradingViewManager:
         self._details[tv_symbol] = {
             "result": result.profile_result,
             "valuation": result.valuation_label,
+            "recognized_at": datetime.now(timezone.utc).isoformat(),
             "recognized_on": result.recognized_on,
             "importance": f"{result.star_rating}⭐",
             "cautions": result.profile_cautions,
@@ -434,9 +435,12 @@ class TradingViewManager:
                 continue
             profile = dict(entry.get("profile") or {})
             profile["price"] = entry.get("price", 0)
+            profile["recognized_at"] = (
+                profile.get("recognized_at") or entry.get("_created_at", "")
+            )
             profile["recognized_on"] = (
                 profile.get("recognized_on")
-                or self.recognition_date_label(entry.get("_created_at", ""))
+                or self.recognition_date_label(profile["recognized_at"])
             )
             profile["importance"] = f"{rating}⭐"
             self._details[symbol] = profile
@@ -498,11 +502,27 @@ class TradingViewManager:
         except Exception as exc:
             logger.error("Watchlist file write failed: %s", exc)
 
+    def _symbols_newest_first(self, symbols) -> List[str]:
+        def sort_key(symbol: str):
+            detail = self._details.get(symbol, {})
+            raw_time = str(detail.get("recognized_at", ""))
+            try:
+                observed = datetime.fromisoformat(raw_time.replace("Z", "+00:00"))
+                if observed.tzinfo is None:
+                    observed = observed.replace(tzinfo=timezone.utc)
+                timestamp = observed.timestamp()
+            except (TypeError, ValueError):
+                timestamp = 0.0
+            importance = 5 if symbol in self._watchlists[5] else 4
+            return timestamp, importance, symbol
+
+        return sorted(symbols, key=sort_key, reverse=True)
+
     def _write_watchlist_file(self, filepath: str, symbols: set, title: str):
         os.makedirs(os.path.dirname(filepath) or ".", exist_ok=True)
         with open(filepath, "w", encoding="utf-8") as handle:
             handle.write(f"###{title}\n")
-            for symbol in sorted(symbols):
+            for symbol in self._symbols_newest_first(symbols):
                 handle.write(f"{self._detail_comment(symbol)}\n")
                 handle.write(f"{symbol}\n")
 
@@ -545,22 +565,19 @@ class TradingViewManager:
 
     def _managed_payload(self) -> list:
         now_ist = datetime.now(ZoneInfo("Asia/Kolkata"))
-        best = sorted(self._watchlists[5])
-        good = sorted(self._watchlists[4] - self._watchlists[5])
+        ranked = self._symbols_newest_first(
+            self._watchlists[4] | self._watchlists[5]
+        )
         payload = [
             "###TOP QUARTERLY RESULTS",
             f"###Last updated: {now_ist.strftime('%d.%m.%y %I:%M %p IST')}",
             "###For study purposes only",
         ]
-        if best:
-            payload.append("###5⭐ BEST RESULTS")
-            for symbol in best:
+        if ranked:
+            payload.append("###LATEST RESULTS • NEWEST FIRST")
+            for symbol in ranked:
                 payload.extend([self._detail_comment(symbol), symbol])
-        if good:
-            payload.append("###4⭐ GOOD RESULTS")
-            for symbol in good:
-                payload.extend([self._detail_comment(symbol), symbol])
-        if not best and not good:
+        else:
             payload.append("###No qualifying quarterly results")
         return payload
 
