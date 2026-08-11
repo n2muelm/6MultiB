@@ -74,8 +74,11 @@ jobs:
           TV_SESSIONID_SIGN: ${{ secrets.TV_SESSIONID_SIGN }}
           TV_SESSIONID_2: ${{ secrets.TV_SESSIONID_2 }}
           TV_SESSIONID_SIGN_2: ${{ secrets.TV_SESSIONID_SIGN_2 }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           TV_WATCHLIST_NAME: 6MultiB
           TV_PRESERVE_EXISTING: "true"
+          WATCHLIST_EXPIRY_DAYS: "3650"
           TV_DRY_RUN: ${{ inputs.dry_run || 'false' }}
           TV_FORCE_SYNC: ${{ github.event_name == 'workflow_dispatch' && 'true' || 'false' }}
           TV_SYNC_MAX_AGE_HOURS: "6"

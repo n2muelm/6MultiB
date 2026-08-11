@@ -89,6 +89,7 @@ class Config:
     TV_WATCHLIST_NAME = os.environ.get("TV_WATCHLIST_NAME", "6MultiB").strip() or "6MultiB"
     TV_ACCOUNTS_MAX = max(1, int(os.environ.get("TV_ACCOUNTS_MAX", "10")))
     TV_CUSTOM_LIST_API = "https://www.tradingview.com/api/v1/symbols_list/custom/"
+    TV_SCANNER_API = "https://scanner.tradingview.com/india/scan"
     TV_PRESERVE_EXISTING = os.environ.get(
         "TV_PRESERVE_EXISTING", "true"
     ).strip().lower() in {"1", "true", "yes", "on"}
@@ -126,8 +127,12 @@ class Config:
     # Auto-remove scanner-managed stocks older than N days. Existing manual
     # symbols are preserved unless TV_PRESERVE_EXISTING=false.
     WATCHLIST_EXPIRY_DAYS = max(
-        1, int(os.environ.get("WATCHLIST_EXPIRY_DAYS", "30"))
+        1, int(os.environ.get("WATCHLIST_EXPIRY_DAYS", "3650"))
     )
+
+    # Optional Telegram delivery for newly qualified results.
+    TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+    TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
 
     # NSE Headers
     NSE_HEADERS = {
@@ -332,7 +337,7 @@ class TradingViewManager:
         return session
 
     def add_stock(self, result: FinancialResult):
-        tv_symbol = self._make_tv_symbol(result)
+        tv_symbol = result.tv_symbol or self.resolve_tv_symbol(result)
         result.tv_symbol = tv_symbol
         if not tv_symbol:
             logger.warning(
@@ -396,28 +401,88 @@ class TradingViewManager:
                 continue
         return ""
 
+    @staticmethod
+    def _tradingview_available(symbols) -> set:
+        candidates = sorted({symbol for symbol in symbols if symbol})
+        if not candidates:
+            return set()
+        try:
+            response = requests.post(
+                Config.TV_SCANNER_API,
+                json={
+                    "symbols": {"tickers": candidates},
+                    "columns": ["name", "description", "close", "exchange"],
+                },
+                headers={"User-Agent": Config.NSE_HEADERS["User-Agent"]},
+                timeout=20,
+            )
+            if response.ok:
+                return {
+                    row.get("s")
+                    for row in response.json().get("data", [])
+                    if row.get("s")
+                }
+        except requests.RequestException:
+            pass
+        return None
+
+    def resolve_tv_symbol(self, result: FinancialResult) -> str:
+        candidates = []
+        symbol = result.symbol.strip().upper()
+        if symbol and symbol != "UNKNOWN":
+            candidates.append(f"NSE:{symbol}")
+        bse_symbol = result.bse_symbol.strip().upper()
+        if bse_symbol:
+            candidates.append(f"BSE:{bse_symbol}")
+        available = self._tradingview_available(candidates)
+        if available is None:
+            logger.warning("TradingView symbol validation request failed")
+            return ""
+        for candidate in candidates:
+            if candidate in available:
+                return candidate
+        logger.warning(
+            "TradingView has no live symbol for %s (%s)",
+            result.company_name,
+            ", ".join(candidates) or "no candidates",
+        )
+        return ""
+
     def refresh_from_db(self, db):
-        """Rebuild managed sets and migrate old numeric BSE symbols."""
+        """Rebuild managed sets and migrate unavailable exchange symbols."""
         entries = db.get_active_watchlist_entries(
             Config.WATCHLIST_EXPIRY_DAYS
         )
+        available_symbols = self._tradingview_available(entries.keys())
+        if available_symbols is None:
+            available_symbols = set(entries.keys())
         self._watchlists = {5: set(), 4: set()}
         self._details = {}
         for stored_symbol, entry in entries.items():
             symbol = stored_symbol
             numeric_bse = re.fullmatch(r"BSE:(\d{6})", symbol)
-            if numeric_bse:
+            if numeric_bse or symbol not in available_symbols:
+                identifier = (
+                    numeric_bse.group(1) if numeric_bse
+                    else str(entry.get("bse_code") or entry.get("symbol") or "")
+                )
                 ticker = (
                     str(entry.get("bse_symbol", "")).strip().upper()
-                    or self._resolve_bse_ticker(numeric_bse.group(1))
+                    or self._resolve_bse_ticker(identifier)
                 )
-                if not ticker:
+                replacement = f"BSE:{ticker}" if ticker else ""
+                replacement_available = self._tradingview_available([replacement])
+                if (
+                    not replacement
+                    or replacement_available is None
+                    or replacement not in replacement_available
+                ):
                     logger.warning(
-                        "Skipping unresolved BSE scrip code %s",
-                        numeric_bse.group(1),
+                        "Skipping unavailable TradingView symbol %s",
+                        stored_symbol,
                     )
                     continue
-                symbol = f"BSE:{ticker}"
+                symbol = replacement
                 entry["tv_symbol"] = symbol
                 entry["bse_symbol"] = ticker
                 db.migrate_tv_symbol(stored_symbol, symbol, ticker)
@@ -2560,21 +2625,27 @@ class AlphaScanner:
 
         # Rate and assign the final TradingView symbol before persistence.
         result = self.rater.rate(result)
-        result.tv_symbol = self.tv._make_tv_symbol(result)
+        result.tv_symbol = (
+            self.tv.resolve_tv_symbol(result)
+            if result.star_rating >= 4 else self.tv._make_tv_symbol(result)
+        )
 
-        # Save
+        # Save. A qualified result without a live TradingView ticker remains
+        # unseen so a later run can retry after exchange/symbol activation.
         self.db.save(result)
+        if result.star_rating >= 4 and not result.tv_symbol:
+            logger.warning(
+                "   → Qualified result waiting for a live TradingView ticker"
+            )
+            return
         self.db.mark_seen(h)
 
         # TradingView + Alert
-        if result.star_rating >= 4 and result.tv_symbol:
+        if result.star_rating >= 4:
             self.tv.add_stock(result)
             self._alert(result)
+            self._send_telegram_alert(result)
             self._write_json()
-        elif result.star_rating >= 4:
-            logger.warning(
-                "   → Qualified result skipped: no canonical TradingView ticker"
-            )
         elif result.star_rating == 3:
             logger.info(
                 f"   → {result.rating_label} – Logged only."
@@ -2598,6 +2669,49 @@ class AlphaScanner:
             f"{financials.profit_growth_yoy:+.1f}% | OPM "
             f"{financials.opm_pct:.1f}% | Caution: {cautions}"
         )
+
+    def _send_telegram_alert(self, result: FinancialResult) -> bool:
+        if not Config.TELEGRAM_BOT_TOKEN or not Config.TELEGRAM_CHAT_ID:
+            logger.info("Telegram alert skipped: credentials are not configured")
+            return False
+        financials = result.financials
+        price_text = (
+            f"₹{result.price:,.2f}" if result.price else "CMP unavailable"
+        )
+        lines = [
+            "🏆 6MultiB • Top Quarterly Results",
+            f"{result.recognized_on} • {result.star_rating}⭐ • "
+            f"{result.profile_result}",
+            f"{result.tv_symbol} • {result.company_name}",
+            f"{price_text} • {result.valuation_label}",
+            f"Sales YoY {financials.revenue_growth_yoy:+.1f}% • "
+            f"Profit YoY {financials.profit_growth_yoy:+.1f}% • "
+            f"OPM {financials.opm_pct:.1f}%",
+        ]
+        if result.profile_cautions:
+            lines.append("Caution: " + "; ".join(result.profile_cautions))
+        lines.append("For study purposes only")
+        try:
+            response = requests.post(
+                f"https://api.telegram.org/bot{Config.TELEGRAM_BOT_TOKEN}/sendMessage",
+                json={
+                    "chat_id": Config.TELEGRAM_CHAT_ID,
+                    "text": "\n".join(lines),
+                    "disable_web_page_preview": True,
+                },
+                timeout=15,
+            )
+            if response.ok:
+                logger.info("Telegram alert sent for %s", result.tv_symbol)
+                return True
+            logger.warning(
+                "Telegram alert failed for %s: HTTP %s",
+                result.tv_symbol,
+                response.status_code,
+            )
+        except requests.RequestException as exc:
+            logger.warning("Telegram alert failed: %s", exc)
+        return False
 
     def _write_json(self):
         try:

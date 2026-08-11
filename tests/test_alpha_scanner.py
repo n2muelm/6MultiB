@@ -2,6 +2,7 @@ import os
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import Mock, patch
 
 # Keep import-time logs and state out of the repository.
 _TEMP_ROOT = tempfile.TemporaryDirectory()
@@ -341,6 +342,60 @@ class AlphaScannerTests(unittest.TestCase):
             database.get_active_tv_symbols(30), {"BSE:GHVINFRA": 5}
         )
         database.conn.close()
+
+    def test_unavailable_nse_symbol_falls_back_to_live_bse_ticker(self):
+        result = alpha.FinancialResult(
+            company_name="Dharani Sugars",
+            symbol="DHARSUGAR",
+            bse_code="507442",
+            bse_symbol="DHARSUGAR",
+        )
+        response = Mock()
+        response.ok = True
+        response.json.return_value = {
+            "data": [{"s": "BSE:DHARSUGAR", "d": ["DHARSUGAR"]}]
+        }
+        with patch("alpha_scanner.requests.post", return_value=response):
+            manager = alpha.TradingViewManager()
+            self.assertEqual(
+                manager.resolve_tv_symbol(result), "BSE:DHARSUGAR"
+            )
+
+    def test_telegram_alert_contains_result_narration(self):
+        scanner = alpha.AlphaScanner()
+        result = alpha.FinancialResult(
+            company_name="Example Ltd",
+            symbol="EXAMPLE",
+            tv_symbol="NSE:EXAMPLE",
+            recognized_on="11Aug",
+            star_rating=5,
+            profile_result="Best Results",
+            valuation_label="Low valuation",
+            price=100,
+            financials=alpha.QuarterlyNumbers(
+                revenue_growth_yoy=80,
+                profit_growth_yoy=150,
+                opm_pct=20,
+            ),
+        )
+        old_token = alpha.Config.TELEGRAM_BOT_TOKEN
+        old_chat = alpha.Config.TELEGRAM_CHAT_ID
+        alpha.Config.TELEGRAM_BOT_TOKEN = "test-token"
+        alpha.Config.TELEGRAM_CHAT_ID = "test-chat"
+        response = Mock()
+        response.ok = True
+        try:
+            with patch(
+                "alpha_scanner.requests.post", return_value=response
+            ) as mocked_post:
+                self.assertTrue(scanner._send_telegram_alert(result))
+                message = mocked_post.call_args.kwargs["json"]["text"]
+        finally:
+            alpha.Config.TELEGRAM_BOT_TOKEN = old_token
+            alpha.Config.TELEGRAM_CHAT_ID = old_chat
+            scanner.db.conn.close()
+        self.assertIn("11Aug • 5⭐ • Best Results", message)
+        self.assertIn("NSE:EXAMPLE • Example Ltd", message)
 
     def test_bse_scrip_code_is_replaced_by_canonical_ticker(self):
         result = alpha.FinancialResult(

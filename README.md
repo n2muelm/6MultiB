@@ -33,22 +33,26 @@ The previous multibagger engine and workflows are retained under
    exposed as `Good Results` and `Best Results`.
 7. Reads CMP, P/E, market cap, operating cash flow and promoter holding from the
    same company page.
-8. Resolves BSE scrip codes to canonical TradingView tickers (for example,
+8. Validates every ticker against TradingView before saving it. If an NSE symbol
+   is suspended but its BSE ticker is live, it automatically uses BSE instead
+   (for example `NSE:DHARSUGAR` → `BSE:DHARSUGAR`).
+9. Resolves BSE scrip codes to canonical TradingView tickers (for example,
    `505504` → `BSE:GHVINFRA`) so BSE-only stocks display correctly.
-9. Uses one compact TradingView header in 24-hour IST format, for example
+10. Uses one compact TradingView header in 24-hour IST format, for example
    `Top Quarterly Results • Updated: 11.08.26 14:34 IST`, followed immediately
    by profile-style stock comments such as `11Aug • 5⭐ • Best Results`.
-10. Orders scanner results by recognition time: newly detected symbols go to the
+11. Orders scanner results by recognition time: newly detected symbols go to the
     top and older symbols move down; explicitly preserved symbols remain below.
-11. Synchronizes the exact `6MultiB` list in TradingView account 1 and account 2,
-    preserving symbols that were already present.
-12. Polls every five minutes, retries filings whose financial table is not yet
-    available, and skips TradingView writes when managed content is unchanged.
-13. Performs a safety resynchronization at least once every six hours.
+12. Retains qualifying symbols for up to ten years instead of dropping recent
+    history after 30 days; TradingView capacity is used as the practical limit.
+13. Synchronizes the exact `6MultiB` list in TradingView account 1 and account 2.
+14. Sends an instant Telegram alert for every newly qualified 4⭐ or 5⭐ result.
+15. Polls every five minutes, retries unavailable data/tickers, and performs a
+    safety TradingView reconciliation at least once every six hours.
 
 It does **not** crawl a stock universe, track general corporate developments,
-track PPT/concall price movement, run the old EMA/CANSLIM scanner, send Telegram
-messages, make buy/sell recommendations, or place trades.
+track PPT/concall price movement, run the old EMA/CANSLIM scanner, make buy/sell
+recommendations, or place trades.
 
 ## Result and valuation labels
 
