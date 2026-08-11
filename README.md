@@ -29,13 +29,15 @@ The previous multibagger engine and workflows are retained under
    exposed as `Good Results` and `Best Results`.
 7. Reads CMP, P/E, market cap, operating cash flow and promoter holding from the
    same company page.
-8. Writes a profile-style detail comment immediately before each symbol in
+8. Resolves BSE scrip codes to canonical TradingView tickers (for example,
+   `505504` → `BSE:GHVINFRA`) so BSE-only stocks display correctly.
+9. Writes a profile-style detail comment immediately before each symbol in
    TradingView.
-9. Synchronizes the exact `6MultiB` list in TradingView account 1 and account 2,
+10. Synchronizes the exact `6MultiB` list in TradingView account 1 and account 2,
    preserving symbols that were already present.
-10. Polls every five minutes, retries filings whose financial table is not yet
+11. Polls every five minutes, retries filings whose financial table is not yet
     available, and skips TradingView writes when managed content is unchanged.
-11. Performs a safety resynchronization at least once every six hours.
+12. Performs a safety resynchronization at least once every six hours.
 
 It does **not** crawl a stock universe, track general corporate developments,
 track PPT/concall price movement, run the old EMA/CANSLIM scanner, send Telegram

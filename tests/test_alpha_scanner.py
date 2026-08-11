@@ -12,7 +12,9 @@ import alpha_scanner as alpha
 
 
 QUARTER_HTML = """
-<section id="top"><div id="top-ratios"><ul>
+<section id="top">
+<a href="https://www.bseindia.com/stock-share-price/example/EXAMPLEBSE/500001/">BSE: 500001</a>
+<div id="top-ratios"><ul>
   <li><span class="name">Market Cap</span><span class="number">1,500</span></li>
   <li><span class="name">Current Price</span><span class="number">250</span></li>
   <li><span class="name">Stock P/E</span><span class="number">20</span></li>
@@ -67,6 +69,7 @@ class AlphaScannerTests(unittest.TestCase):
         self.assertEqual(quarter.current_price, 250)
         self.assertEqual(quarter.stock_pe, 20)
         self.assertEqual(quarter.market_cap_cr, 1500)
+        self.assertEqual(quarter.resolved_bse_symbol, "EXAMPLEBSE")
 
     def test_rating_and_database_keep_tv_symbol(self):
         financials = alpha.QuarterlyNumbers(
@@ -211,6 +214,47 @@ class AlphaScannerTests(unittest.TestCase):
         self.assertEqual(
             alpha.TradingViewManager._manual_existing_symbols(["NSE:LEGACY"]),
             ["NSE:LEGACY"],
+        )
+
+    def test_numeric_bse_database_symbol_is_migrated(self):
+        financials = alpha.QuarterlyNumbers(parsed_successfully=True)
+        result = alpha.FinancialResult(
+            company_name="GHV Infra",
+            symbol="",
+            bse_code="505504",
+            financials=financials,
+            star_rating=5,
+            rating_label="BEST RESULTS",
+            tv_symbol="BSE:505504",
+            profile_result="Best Results",
+            valuation_label="Low valuation",
+        )
+        database = alpha.Database()
+        database.save(result)
+        manager = alpha.TradingViewManager()
+        manager._resolve_bse_ticker = lambda code: "GHVINFRA"
+        manager.refresh_from_db(database)
+        self.assertIn("BSE:GHVINFRA", manager._watchlists[5])
+        self.assertNotIn("BSE:505504", manager._watchlists[5])
+        self.assertEqual(
+            database.get_active_tv_symbols(30), {"BSE:GHVINFRA": 5}
+        )
+        database.conn.close()
+
+    def test_bse_scrip_code_is_replaced_by_canonical_ticker(self):
+        result = alpha.FinancialResult(
+            company_name="GHV Infra",
+            symbol="",
+            bse_code="505504",
+            bse_symbol="GHVINFRA",
+        )
+        self.assertEqual(
+            alpha.TradingViewManager._make_tv_symbol(result),
+            "BSE:GHVINFRA",
+        )
+        result.bse_symbol = ""
+        self.assertEqual(
+            alpha.TradingViewManager._make_tv_symbol(result), ""
         )
 
     def test_symbol_normalisation(self):

@@ -186,6 +186,7 @@ class QuarterlyNumbers:
     quarter: str = ""
     period_end: str = ""
     resolved_nse_symbol: str = ""
+    resolved_bse_symbol: str = ""
     current_price: float = 0.0
     stock_pe: float = 0.0
     market_cap_cr: float = 0.0
@@ -216,6 +217,7 @@ class FinancialResult:
     company_name: str
     symbol: str
     bse_code: str = ""
+    bse_symbol: str = ""
     source: str = "NSE"
     filing_time: str = ""
     financials: QuarterlyNumbers = field(
@@ -311,6 +313,12 @@ class TradingViewManager:
     def add_stock(self, result: FinancialResult):
         tv_symbol = self._make_tv_symbol(result)
         result.tv_symbol = tv_symbol
+        if not tv_symbol:
+            logger.warning(
+                "TradingView: skipped %s because no canonical ticker resolved",
+                result.company_name,
+            )
+            return False
         if result.star_rating == 5:
             self._watchlists[5].add(tv_symbol)
             self._watchlists[4].add(tv_symbol)
@@ -331,15 +339,70 @@ class TradingViewManager:
         self._update_files()
         if Config.TV_SYNC_ON_ADD and self._api_mode:
             self.sync()
+        return True
+
+    @staticmethod
+    def _resolve_bse_ticker(bse_code: str) -> str:
+        """Resolve a six-digit BSE code to TradingView's canonical ticker."""
+        for suffix in ("consolidated/", ""):
+            try:
+                response = requests.get(
+                    Config.SCREENER_URL.format(bse_code) + suffix,
+                    headers={"User-Agent": Config.NSE_HEADERS["User-Agent"]},
+                    timeout=10,
+                )
+                if not response.ok:
+                    continue
+                soup = BeautifulSoup(response.text, "html.parser")
+                top = soup.find(id="top")
+                if not top:
+                    continue
+                for link in top.select(
+                    'a[href*="bseindia.com/stock-share-price"]'
+                ):
+                    parts = [
+                        part for part in link.get("href", "").split("/")
+                        if part
+                    ]
+                    if len(parts) >= 2:
+                        ticker = parts[-2].strip().upper()
+                        if re.fullmatch(r"[A-Z0-9&_-]+", ticker):
+                            return ticker
+            except requests.RequestException:
+                continue
+        return ""
 
     def refresh_from_db(self, db):
-        """Rebuild managed sets and profile-style details from active results."""
+        """Rebuild managed sets and migrate old numeric BSE symbols."""
         entries = db.get_active_watchlist_entries(
             Config.WATCHLIST_EXPIRY_DAYS
         )
         self._watchlists = {5: set(), 4: set()}
         self._details = {}
-        for symbol, entry in entries.items():
+        for stored_symbol, entry in entries.items():
+            symbol = stored_symbol
+            numeric_bse = re.fullmatch(r"BSE:(\d{6})", symbol)
+            if numeric_bse:
+                ticker = (
+                    str(entry.get("bse_symbol", "")).strip().upper()
+                    or self._resolve_bse_ticker(numeric_bse.group(1))
+                )
+                if not ticker:
+                    logger.warning(
+                        "Skipping unresolved BSE scrip code %s",
+                        numeric_bse.group(1),
+                    )
+                    continue
+                symbol = f"BSE:{ticker}"
+                entry["tv_symbol"] = symbol
+                entry["bse_symbol"] = ticker
+                db.migrate_tv_symbol(stored_symbol, symbol, ticker)
+                logger.info(
+                    "Migrated TradingView symbol %s → %s",
+                    stored_symbol,
+                    symbol,
+                )
+
             rating = int(entry.get("rating", {}).get("stars", 0))
             if rating >= 5:
                 self._watchlists[5].add(symbol)
@@ -647,8 +710,11 @@ class TradingViewManager:
         symbol = result.symbol.strip().upper()
         if symbol and symbol != "UNKNOWN":
             return f"NSE:{symbol}"
-        if result.bse_code:
-            return f"BSE:{result.bse_code}"
+        bse_symbol = result.bse_symbol.strip().upper()
+        if bse_symbol:
+            return f"BSE:{bse_symbol}"
+        # Never send a raw numeric BSE scrip code to TradingView: it renders as
+        # an unresolved red number instead of a tradable symbol.
         return ""
 
 
@@ -1025,6 +1091,22 @@ class QuarterlyResultParser:
                 )
                 if nse_match:
                     q.resolved_nse_symbol = nse_match.group(1).upper()
+
+                # TradingView expects the BSE ticker (for example GHVINFRA),
+                # not the six-digit BSE scrip code. Screener's BSE link carries
+                # the canonical ticker in the path immediately before the code.
+                for link in top.select(
+                    'a[href*="bseindia.com/stock-share-price"]'
+                ):
+                    parts = [
+                        part for part in link.get("href", "").split("/")
+                        if part
+                    ]
+                    if len(parts) >= 2:
+                        candidate = parts[-2].strip().upper()
+                        if re.fullmatch(r"[A-Z0-9&_-]+", candidate):
+                            q.resolved_bse_symbol = candidate
+                            break
 
             # Profile-style details: CMP, P/E and market cap come from the
             # same company page, so no full-market scan is needed.
@@ -1711,6 +1793,30 @@ class Database:
                 continue
         return entries
 
+    def migrate_tv_symbol(
+        self, old_symbol: str, new_symbol: str, bse_symbol: str = ""
+    ):
+        """Persist a canonical ticker migration in columns and JSON payloads."""
+        with self._lock:
+            rows = self.conn.execute(
+                "SELECT id, full_json FROM results WHERE tv_symbol=?",
+                (old_symbol,),
+            ).fetchall()
+            for result_id, raw_json in rows:
+                try:
+                    payload = json.loads(raw_json)
+                    payload["tv_symbol"] = new_symbol
+                    if bse_symbol:
+                        payload["bse_symbol"] = bse_symbol
+                    raw_json = json.dumps(payload, default=str)
+                except (TypeError, json.JSONDecodeError):
+                    pass
+                self.conn.execute(
+                    "UPDATE results SET tv_symbol=?, full_json=? WHERE id=?",
+                    (new_symbol, raw_json, result_id),
+                )
+            self.conn.commit()
+
     def get_stale_tv_symbols(self, days: int) -> List[str]:
         cutoff = (
             datetime.now(timezone.utc) - timedelta(days=days)
@@ -1731,6 +1837,7 @@ class Database:
             "company": r.company_name,
             "symbol": r.symbol,
             "bse_code": r.bse_code,
+            "bse_symbol": r.bse_symbol,
             "source": r.source,
             "filing_time": r.filing_time,
             "tv_symbol": r.tv_symbol,
@@ -2041,6 +2148,7 @@ class AlphaScanner:
         # Prefer that ticker so dual-listed companies do not appear twice.
         if not symbol and fin.resolved_nse_symbol:
             symbol = fin.resolved_nse_symbol
+        bse_symbol = fin.resolved_bse_symbol if bse_code else ""
 
         logger.info(
             f"   Revenue: ₹{fin.revenue:,.0f} Cr "
@@ -2071,6 +2179,7 @@ class AlphaScanner:
             company_name=company,
             symbol=symbol,
             bse_code=bse_code,
+            bse_symbol=bse_symbol,
             source=source,
             filing_time=filing_time,
             financials=fin,
@@ -2089,10 +2198,14 @@ class AlphaScanner:
         self.db.mark_seen(h)
 
         # TradingView + Alert
-        if result.star_rating >= 4:
-            self.tv.add_stock(result)   # ← AUTO TRADINGVIEW UPDATE
+        if result.star_rating >= 4 and result.tv_symbol:
+            self.tv.add_stock(result)
             self._alert(result)
             self._write_json()
+        elif result.star_rating >= 4:
+            logger.warning(
+                "   → Qualified result skipped: no canonical TradingView ticker"
+            )
         elif result.star_rating == 3:
             logger.info(
                 f"   → {result.rating_label} – Logged only."
