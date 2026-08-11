@@ -751,7 +751,13 @@ class TradingViewManager:
         opm = re.search(r"OPM down ([\d.]+) bps", value, re.IGNORECASE)
         if opm:
             rounded_points = round(float(opm.group(1)) / 100)
-            return f"⚠ OPM↓{rounded_points}%"
+            # Extremely large values are usually OCR/sector-format artifacts;
+            # keep the warning but suppress a misleading numeric percentage.
+            return (
+                f"⚠ OPM↓{rounded_points}%"
+                if 0 <= rounded_points <= 100
+                else "⚠ OPM↓"
+            )
         promoter = re.search(
             r"Promoter holding down ([\d.]+) pp", value, re.IGNORECASE
         )

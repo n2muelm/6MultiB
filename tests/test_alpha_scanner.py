@@ -231,6 +231,10 @@ class AlphaScannerTests(unittest.TestCase):
             ),
             "⚠ CFO−",
         )
+        self.assertEqual(
+            alpha.TradingViewManager._short_caution("OPM down 563400 bps"),
+            "⚠ OPM↓",
+        )
 
     def test_official_pdf_text_is_parsed_before_aggregator_updates(self):
         quarter_parser = alpha.QuarterlyResultParser(
