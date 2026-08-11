@@ -113,30 +113,43 @@ class AlphaScannerTests(unittest.TestCase):
         manager._details = {
             "NSE:FIVE": {
                 "result": "Best Results",
+                "recognized_on": "11Aug",
+                "importance": "5⭐",
                 "price": 100,
                 "valuation": "Low valuation",
                 "cautions": [],
             },
             "BSE:400001": {
                 "result": "Good Results",
+                "recognized_on": "11Aug",
+                "importance": "4⭐",
                 "price": 50,
                 "valuation": "Fair valuation",
                 "cautions": ["OPM down 200 bps"],
             },
         }
         payload = manager._managed_payload()
-        self.assertIn("###BEST RESULTS", payload)
-        self.assertIn("###GOOD RESULTS", payload)
+        self.assertIn("###5⭐ BEST RESULTS", payload)
+        self.assertIn("###4⭐ GOOD RESULTS", payload)
         self.assertIn(
-            "###Best Results • CMP ₹100 • Low valuation", payload
+            "###11Aug • 5⭐ • Best Results • CMP ₹100 • Low valuation",
+            payload,
         )
         self.assertIn(
-            "###Good Results • CMP ₹50 • Fair valuation • "
+            "###11Aug • 4⭐ • Good Results • CMP ₹50 • Fair valuation • "
             "Caution: OPM down 200 bps",
             payload,
         )
         self.assertEqual(payload.count("NSE:FIVE"), 1)
         self.assertEqual(payload.count("BSE:400001"), 1)
+
+    def test_recognition_date_is_rendered_in_ist(self):
+        self.assertEqual(
+            alpha.TradingViewManager.recognition_date_label(
+                "2026-08-10T20:00:00+00:00"
+            ),
+            "11Aug",
+        )
 
     def test_growth_adjusted_valuation_labels(self):
         engine = alpha.AlphaRatingEngine()

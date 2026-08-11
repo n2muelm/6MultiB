@@ -8,6 +8,8 @@ both configured accounts.
 Its active output follows the **Top Quarterly Results** profile style:
 
 - Stock name and TradingView symbol
+- Filter-recognition date in compact IST format, such as `11Aug`
+- Importance as `5⭐` or `4⭐`
 - Current market price (CMP)
 - `Best Results` or `Good Results`
 - `Low`, `Fair`, `High`, `Over`, or `N/A` valuation
@@ -31,8 +33,8 @@ The previous multibagger engine and workflows are retained under
    same company page.
 8. Resolves BSE scrip codes to canonical TradingView tickers (for example,
    `505504` → `BSE:GHVINFRA`) so BSE-only stocks display correctly.
-9. Writes a profile-style detail comment immediately before each symbol in
-   TradingView.
+9. Writes a profile-style comment before each symbol, starting with recognition
+   date and importance—for example `11Aug • 5⭐ • Best Results`.
 10. Synchronizes the exact `6MultiB` list in TradingView account 1 and account 2,
    preserving symbols that were already present.
 11. Polls every five minutes, retries filings whose financial table is not yet

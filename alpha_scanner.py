@@ -239,6 +239,7 @@ class FinancialResult:
     tv_symbol: str = ""  # e.g. "NSE:MAZDOCK"
     profile_result: str = ""
     valuation_label: str = ""
+    recognized_on: str = ""
     profile_cautions: List[str] = field(default_factory=list)
     profile_remark: str = ""
 
@@ -290,6 +291,24 @@ class TradingViewManager:
     def configured_account_count(self) -> int:
         return len(self._accounts)
 
+    @staticmethod
+    def recognition_date_label(value: str = "") -> str:
+        """Return the filter-recognition date in compact IST form, e.g. 11Aug."""
+        observed = datetime.now(timezone.utc)
+        if value:
+            try:
+                observed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+                if observed.tzinfo is None:
+                    observed = observed.replace(tzinfo=timezone.utc)
+            except (TypeError, ValueError):
+                pass
+        observed = observed.astimezone(ZoneInfo("Asia/Kolkata"))
+        months = (
+            "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+            "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
+        )
+        return f"{observed.day}{months[observed.month - 1]}"
+
     def _new_session(self, account: dict) -> requests.Session:
         session = requests.Session()
         session.headers.update({
@@ -327,6 +346,8 @@ class TradingViewManager:
         self._details[tv_symbol] = {
             "result": result.profile_result,
             "valuation": result.valuation_label,
+            "recognized_on": result.recognized_on,
+            "importance": f"{result.star_rating}⭐",
             "cautions": result.profile_cautions,
             "remark": result.profile_remark,
             "price": result.price,
@@ -413,6 +434,11 @@ class TradingViewManager:
                 continue
             profile = dict(entry.get("profile") or {})
             profile["price"] = entry.get("price", 0)
+            profile["recognized_on"] = (
+                profile.get("recognized_on")
+                or self.recognition_date_label(entry.get("_created_at", ""))
+            )
+            profile["importance"] = f"{rating}⭐"
             self._details[symbol] = profile
         self._update_files()
 
@@ -498,7 +524,13 @@ class TradingViewManager:
         result_label = detail.get("result") or (
             "Best Results" if symbol in self._watchlists[5] else "Good Results"
         )
-        parts = [result_label]
+        recognized_on = (
+            detail.get("recognized_on") or self.recognition_date_label()
+        )
+        importance = detail.get("importance") or (
+            "5⭐" if symbol in self._watchlists[5] else "4⭐"
+        )
+        parts = [recognized_on, importance, result_label]
         price = detail.get("price") or 0
         if price:
             price_text = f"{price:,.2f}".rstrip("0").rstrip(".")
@@ -521,11 +553,11 @@ class TradingViewManager:
             "###For study purposes only",
         ]
         if best:
-            payload.append("###BEST RESULTS")
+            payload.append("###5⭐ BEST RESULTS")
             for symbol in best:
                 payload.extend([self._detail_comment(symbol), symbol])
         if good:
-            payload.append("###GOOD RESULTS")
+            payload.append("###4⭐ GOOD RESULTS")
             for symbol in good:
                 payload.extend([self._detail_comment(symbol), symbol])
         if not best and not good:
@@ -1776,17 +1808,18 @@ class Database:
         ).isoformat()
         with self._lock:
             rows = self.conn.execute(
-                "SELECT tv_symbol, full_json FROM results "
+                "SELECT tv_symbol, full_json, created_at FROM results "
                 "WHERE star_rating >= 4 AND tv_symbol != '' "
                 "AND created_at >= ? ORDER BY created_at DESC",
                 (cutoff,),
             ).fetchall()
         entries = {}
-        for symbol, raw_json in rows:
+        for symbol, raw_json, created_at in rows:
             if not symbol or symbol in entries:
                 continue
             try:
                 entries[symbol] = json.loads(raw_json)
+                entries[symbol]["_created_at"] = created_at
             except (TypeError, json.JSONDecodeError):
                 continue
         return entries
@@ -1871,6 +1904,8 @@ class Database:
             },
             "profile": {
                 "result": r.profile_result,
+                "importance": f"{r.star_rating}⭐",
+                "recognized_on": r.recognized_on,
                 "valuation": r.valuation_label,
                 "cautions": r.profile_cautions,
                 "remark": r.profile_remark,
@@ -2185,6 +2220,7 @@ class AlphaScanner:
             price=price_data["price"],
             market_cap_cr=price_data["market_cap_cr"],
             pdf_link=pdf,
+            recognized_on=self.tv.recognition_date_label(),
         )
 
         # Rate and assign the final TradingView symbol before persistence.
