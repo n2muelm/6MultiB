@@ -714,12 +714,65 @@ class TradingViewManager:
                     if line and not line.startswith("###") and ":" in line:
                         self._watchlists[rating].add(line)
 
+    @staticmethod
+    def _compact_date(value: str) -> str:
+        match = re.fullmatch(r"(\d{1,2})([A-Za-z]{3})", str(value or ""))
+        if not match:
+            return str(value or "")
+        months = {
+            "Jan": "01", "Feb": "02", "Mar": "03", "Apr": "04",
+            "May": "05", "Jun": "06", "Jul": "07", "Aug": "08",
+            "Sep": "09", "Oct": "10", "Nov": "11", "Dec": "12",
+        }
+        month = months.get(match.group(2).title())
+        return f"{int(match.group(1)):02d}.{month}" if month else value
+
+    @staticmethod
+    def _short_result(value: str) -> str:
+        return {
+            "Exceptional Results": "EXC",
+            "Best Results": "BEST",
+            "Good Results": "GOOD",
+            "Improving Results": "IMP",
+        }.get(value, value)
+
+    @staticmethod
+    def _short_valuation(value: str) -> str:
+        return {
+            "Low valuation": "LV",
+            "Fair valuation": "FV",
+            "High valuation": "HV",
+            "Over valuation": "OV",
+            "Valuation N/A": "NA",
+        }.get(value, value)
+
+    @staticmethod
+    def _short_caution(value: str) -> str:
+        opm = re.search(r"OPM down ([\d.]+) bps", value, re.IGNORECASE)
+        if opm:
+            rounded_points = round(float(opm.group(1)) / 100)
+            return f"⚠ OPM↓{rounded_points}%"
+        promoter = re.search(
+            r"Promoter holding down ([\d.]+) pp", value, re.IGNORECASE
+        )
+        if promoter:
+            return f"⚠ Prom↓{round(float(promoter.group(1)))}%"
+        return {
+            "Sales down": "⚠ Sales↓",
+            "Operating profit down": "⚠ OP↓",
+            "Operating cash flow down": "⚠ CFO↓",
+            "Operating cash flow negative": "⚠ CFO−",
+            "Large cap": "⚠ LargeCap",
+        }.get(value, f"⚠ {value}")
+
     def _detail_comment(self, symbol: str) -> str:
         detail = self._details.get(symbol, {})
         result_label = detail.get("result") or (
-            "Best Results" if symbol in self._watchlists[5] else "Good Results"
+            "Best Results" if symbol in self._watchlists[5]
+            else "Good Results" if symbol in self._watchlists[4]
+            else "Improving Results"
         )
-        recognized_on = (
+        recognized_on = self._compact_date(
             detail.get("recognized_on") or self.recognition_date_label()
         )
         exceptional = bool(detail.get("exceptional"))
@@ -733,21 +786,20 @@ class TradingViewManager:
         parts = [recognized_on, importance]
         if trigger_type != "RESULT":
             parts.append(trigger_type)
-        parts.append(result_label)
+        parts.append(self._short_result(result_label))
         price = detail.get("price") or 0
         if price:
             price_text = f"{price:,.2f}".rstrip("0").rstrip(".")
-            parts.append(f"CMP ₹{price_text}")
+            parts.append(f"₹{price_text}")
         valuation = detail.get("valuation")
         if valuation:
-            parts.append(valuation)
+            parts.append(self._short_valuation(valuation))
         confidence = detail.get("confidence")
         grade = detail.get("confidence_grade")
         if confidence:
-            parts.append(f"Data {confidence}% {grade}".strip())
+            parts.append(f"C{confidence}{grade}".strip())
         cautions = detail.get("cautions") or []
-        if cautions:
-            parts.append("Caution: " + "; ".join(cautions))
+        parts.extend(self._short_caution(caution) for caution in cautions)
         return "###" + " • ".join(parts)
 
     def _managed_payload(self) -> list:
@@ -3131,17 +3183,29 @@ class AlphaScanner:
             return False
         financials = result.financials
         price_text = (
-            f"₹{result.price:,.2f}" if result.price else "CMP unavailable"
+            f"₹{result.price:,.2f}".rstrip("0").rstrip(".")
+            if result.price else "NA"
         )
         importance = display_stars(
             result.star_rating, result.exceptional_result
         )
+        confidence = (
+            f"C{result.data_confidence}{result.data_confidence_grade}"
+            if result.data_confidence else ""
+        )
+        compact_summary = " • ".join(
+            part for part in (
+                price_text,
+                self.tv._short_valuation(result.valuation_label),
+                confidence,
+            ) if part
+        )
         lines = [
             "🏆 6MultiB • Results & Order Intelligence",
-            f"{result.recognized_on} • {importance} • "
-            f"{result.profile_result}",
+            f"{self.tv._compact_date(result.recognized_on)} • "
+            f"{importance} • {self.tv._short_result(result.profile_result)}",
             f"{result.tv_symbol} • {result.company_name}",
-            f"{price_text} • {result.valuation_label}",
+            compact_summary,
         ]
         if result.trigger_type == "ORDER":
             lines.append(
@@ -3155,12 +3219,13 @@ class AlphaScanner:
                 f"Profit YoY {financials.profit_growth_yoy:+.1f}% • "
                 f"OPM {financials.opm_pct:.1f}%"
             )
-        lines.append(
-            f"Data confidence {result.data_confidence}% "
-            f"({result.data_confidence_grade})"
-        )
         if result.profile_cautions:
-            lines.append("Caution: " + "; ".join(result.profile_cautions))
+            lines.append(
+                " • ".join(
+                    self.tv._short_caution(caution)
+                    for caution in result.profile_cautions
+                )
+            )
         lines.append("For study purposes only")
         try:
             response = requests.post(

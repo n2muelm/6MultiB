@@ -180,6 +180,8 @@ class AlphaScannerTests(unittest.TestCase):
                 "recognized_on": "11Aug",
                 "recognized_at": "2026-08-11T10:00:00+00:00",
                 "importance": "⭐️⭐️⭐️",
+                "confidence": 96,
+                "confidence_grade": "A",
                 "price": 100,
                 "valuation": "Low valuation",
                 "cautions": [],
@@ -189,6 +191,8 @@ class AlphaScannerTests(unittest.TestCase):
                 "recognized_on": "11Aug",
                 "recognized_at": "2026-08-11T11:00:00+00:00",
                 "importance": "⭐️⭐️",
+                "confidence": 97,
+                "confidence_grade": "A",
                 "price": 50,
                 "valuation": "Fair valuation",
                 "cautions": ["OPM down 200 bps"],
@@ -205,17 +209,28 @@ class AlphaScannerTests(unittest.TestCase):
         self.assertFalse(any("For study purposes only" in x for x in payload))
         self.assertFalse(any("LATEST RESULTS" in x for x in payload))
         self.assertIn(
-            "###11Aug • ⭐️⭐️⭐️ • Best Results • CMP ₹100 • Low valuation",
+            "###11.08 • ⭐️⭐️⭐️ • BEST • ₹100 • LV • C96A",
             payload,
         )
         self.assertIn(
-            "###11Aug • ⭐️⭐️ • Good Results • CMP ₹50 • Fair valuation • "
-            "Caution: OPM down 200 bps",
+            "###11.08 • ⭐️⭐️ • GOOD • ₹50 • FV • C97A • ⚠ OPM↓2%",
             payload,
         )
         self.assertEqual(payload.count("NSE:FIVE"), 1)
         self.assertEqual(payload.count("BSE:400001"), 1)
         self.assertLess(payload.index("BSE:400001"), payload.index("NSE:FIVE"))
+
+    def test_compact_caution_rounds_bps_to_percentage(self):
+        self.assertEqual(
+            alpha.TradingViewManager._short_caution("OPM down 932 bps"),
+            "⚠ OPM↓9%",
+        )
+        self.assertEqual(
+            alpha.TradingViewManager._short_caution(
+                "Operating cash flow negative"
+            ),
+            "⚠ CFO−",
+        )
 
     def test_official_pdf_text_is_parsed_before_aggregator_updates(self):
         quarter_parser = alpha.QuarterlyResultParser(
@@ -443,7 +458,7 @@ class AlphaScannerTests(unittest.TestCase):
             alpha.Config.TELEGRAM_BOT_TOKEN = old_token
             alpha.Config.TELEGRAM_CHAT_ID = old_chat
             scanner.db.conn.close()
-        self.assertIn("11Aug • ⭐️⭐️⭐️ • Best Results", message)
+        self.assertIn("11.08 • ⭐️⭐️⭐️ • BEST", message)
         self.assertIn("NSE:EXAMPLE • Example Ltd", message)
 
     def test_bse_scrip_code_is_replaced_by_canonical_ticker(self):

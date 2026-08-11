@@ -8,12 +8,13 @@ the TradingView watchlist named `6MultiB` in both configured accounts.
 Its active output follows the **Top Quarterly Results** profile style:
 
 - Stock name and TradingView symbol
-- Filter-recognition date in compact IST format, such as `11Aug`
+- Filter-recognition date in compact format, such as `11.08`
 - Compact importance mapping: internal 3 → `⭐️`, 4 → `⭐️⭐️`, 5 → `⭐️⭐️⭐️`
-- Current market price (CMP)
-- `Improving Results`, `Good Results`, `Best Results`, or highlighted
-  `⭐️⭐️⭐️✅ Exceptional Results`
-- `Low`, `Fair`, `High`, `Over`, or `N/A` valuation
+- Compact result labels: `IMP`, `GOOD`, `BEST`, and highlighted
+  `⭐️⭐️⭐️✅ EXC`
+- Price shown directly as `₹254`
+- Valuation shortened to `LV`, `FV`, `HV`, `OV`, or `NA`
+- Confidence shortened to `C96A`
 - Material cautions such as falling OPM, operating profit, cash flow, or promoter
   holding
 
@@ -42,7 +43,7 @@ The previous multibagger engine and workflows are retained under
    `505504` → `BSE:GHVINFRA`) so BSE-only stocks display correctly.
 10. Uses one compact TradingView header in 24-hour IST format, for example
    `Top Quarterly Results • Updated: 11.08.26 14:34 IST`, followed immediately
-   by profile-style stock comments such as `11Aug • ⭐️⭐️⭐️ • Best Results`.
+   by compact stock comments such as `11.08 • ⭐️⭐️⭐️ • BEST • ₹254 • LV • C96A`.
 11. Orders scanner results by recognition time: newly detected symbols go to the
     top and older symbols move down; explicitly preserved symbols remain below.
 12. Retains qualifying symbols for up to ten years instead of dropping recent
@@ -58,17 +59,14 @@ recommendations, or place trades.
 
 ## Result and valuation labels
 
-- Internal 3-star qualification → `⭐️ • Improving Results`
-- Internal 4-star qualification → `⭐️⭐️ • Good Results`
-- Internal 5-star qualification → `⭐️⭐️⭐️ • Best Results`
-- Multi-fold, high-confidence internal 5-star combination →
-  `⭐️⭐️⭐️✅ • Exceptional Results`
-- P/E unavailable → `Valuation N/A`
-- Valuation otherwise uses P/E plus a conservative growth-adjusted P/E ratio:
-  - `Low valuation`: P/E ≤ 15 or growth-adjusted ratio ≤ 0.50
-  - `Fair valuation`: P/E ≤ 30 or growth-adjusted ratio ≤ 1.00
-  - `High valuation`: P/E ≤ 60 or growth-adjusted ratio ≤ 1.50
-  - `Over valuation`: above those limits
+- Internal 3-star qualification → `⭐️ • IMP`
+- Internal 4-star qualification → `⭐️⭐️ • GOOD`
+- Internal 5-star qualification → `⭐️⭐️⭐️ • BEST`
+- Multi-fold, high-confidence internal 5-star combination → `⭐️⭐️⭐️✅ • EXC`
+- Valuation: Low → `LV`, Fair → `FV`, High → `HV`, Over → `OV`, unavailable → `NA`
+- Confidence: 97%, grade A → `C97A`
+- Compact cautions include `⚠ OPM↓9%`, `⚠ Sales↓`, `⚠ OP↓`, `⚠ CFO↓`,
+  `⚠ CFO−`, and `⚠ Prom↓1%`.
 
 All output is marked **for study purposes only**.
 
