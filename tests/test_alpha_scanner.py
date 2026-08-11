@@ -49,6 +49,18 @@ Profit/ (Loss) for the period after tax (VIII-IX) 41.47 10.91 (10.47) 252.84
 (1) Basic 5.89 1.55 (1.49) 35.91
 """
 
+OFFICIAL_MILLION_RESULT_TEXT = """
+STATEMENT OF UNAUDITED CONSOLIDATED FINANCIAL RESULTS FOR THE QUARTER ENDED 30 JUNE 2026
+(All amount in INR millions, except for earning per share)
+Revenue from operations 2,472.47 3,127.91 1,224.67 6,920.03
+Other income 13.68 130.14 38.82 197.75
+Finance costs 62.02 50.49 69.31 259.78
+Depreciation and amortization expense 127.36 114.25 107.41 466.89
+Profit before tax 578.48 1,122.32 93.17 1,349.58
+Profit for the Period/ Year 426.47 820.08 66.48 982.00
+Basic EPS (INR) 4.18 8.08 0.66 9.68
+"""
+
 
 class AlphaScannerTests(unittest.TestCase):
     def setUp(self):
@@ -177,6 +189,23 @@ class AlphaScannerTests(unittest.TestCase):
         self.assertAlmostEqual(result.net_profit_prev_year, -10.47)
         self.assertAlmostEqual(result.eps_basic, 5.89)
         self.assertEqual(result.profit_growth_yoy, 999.0)
+
+    def test_official_pdf_million_units_are_converted_to_crores(self):
+        quarter_parser = alpha.QuarterlyResultParser(
+            alpha.NSESession(), alpha.BSESession()
+        )
+        pdf_parser = alpha.OfficialResultPdfParser(quarter_parser)
+        result = pdf_parser._parse_text(
+            OFFICIAL_MILLION_RESULT_TEXT,
+            "financial results for the period ended Jun 30, 2026",
+        )
+        self.assertIsNotNone(result)
+        self.assertAlmostEqual(result.revenue, 247.247)
+        self.assertAlmostEqual(result.revenue_prev_year, 122.467)
+        self.assertAlmostEqual(result.net_profit, 42.647)
+        self.assertAlmostEqual(result.net_profit_prev_year, 6.648)
+        self.assertGreater(result.revenue_growth_yoy, 100)
+        self.assertGreater(result.profit_growth_yoy, 500)
 
     def test_lagging_financial_table_is_retried(self):
         stale = alpha.QuarterlyNumbers(period_end="Mar 2026")

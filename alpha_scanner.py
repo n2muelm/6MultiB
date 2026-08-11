@@ -882,7 +882,7 @@ class QuarterlyResultParser:
             if not identifier or result.parsed_successfully:
                 continue
             parsed = self._from_screener(identifier)
-            if parsed and parsed.parsed_successfully:
+            if parsed:
                 result = parsed
 
         # If Screener has not published the new table yet, leave this filing
@@ -1085,17 +1085,19 @@ class QuarterlyResultParser:
         """Extract latest and year-ago values from Screener's quarter table."""
         try:
             soup = BeautifulSoup(html, "html.parser")
+            q = QuarterlyNumbers()
+            self._populate_screener_metadata(soup, q)
             section = soup.find(id="quarters")
             table = section.find("table") if section else None
             if table is None:
-                return None
+                return q
 
             headers = [
                 cell.get_text(" ", strip=True)
                 for cell in table.select("thead th")
             ]
             if len(headers) < 6:
-                return None
+                return q
 
             rows = {}
             for row in table.select("tbody tr"):
@@ -1131,81 +1133,6 @@ class QuarterlyResultParser:
             def at(row, index):
                 return self._sf(row[index]) if len(row) > index else 0.0
 
-            q = QuarterlyNumbers()
-            top = soup.find(id="top")
-            if top:
-                top_text = top.get_text(" ", strip=True)
-                nse_match = re.search(
-                    r"\bNSE\s*:\s*([A-Z0-9&_-]+)", top_text, re.IGNORECASE
-                )
-                if nse_match:
-                    q.resolved_nse_symbol = nse_match.group(1).upper()
-
-                # TradingView expects the BSE ticker (for example GHVINFRA),
-                # not the six-digit BSE scrip code. Screener's BSE link carries
-                # the canonical ticker in the path immediately before the code.
-                for link in top.select(
-                    'a[href*="bseindia.com/stock-share-price"]'
-                ):
-                    parts = [
-                        part for part in link.get("href", "").split("/")
-                        if part
-                    ]
-                    if len(parts) >= 2:
-                        candidate = parts[-2].strip().upper()
-                        if re.fullmatch(r"[A-Z0-9&_-]+", candidate):
-                            q.resolved_bse_symbol = candidate
-                            break
-
-            # Profile-style details: CMP, P/E and market cap come from the
-            # same company page, so no full-market scan is needed.
-            top_ratios = {}
-            for item in soup.select("#top-ratios li"):
-                name_node = item.select_one(".name")
-                number_node = item.select_one(".number")
-                if name_node and number_node:
-                    name = name_node.get_text(" ", strip=True).casefold()
-                    top_ratios[name] = self._sf(
-                        number_node.get_text(" ", strip=True)
-                    )
-            q.current_price = top_ratios.get("current price", 0.0)
-            q.stock_pe = top_ratios.get("stock p/e", 0.0)
-            q.market_cap_cr = top_ratios.get("market cap", 0.0)
-
-            def section_values(section_id, row_name):
-                section_node = soup.find(id=section_id)
-                section_table = section_node.find("table") if section_node else None
-                if section_table is None:
-                    return []
-                for section_row in section_table.select("tbody tr"):
-                    cells = section_row.find_all(["th", "td"])
-                    if len(cells) < 2:
-                        continue
-                    label = cells[0].get_text(" ", strip=True)
-                    label = label.replace("+", "").strip().casefold()
-                    if label == row_name.casefold():
-                        return [
-                            self._sf(cell.get_text(" ", strip=True))
-                            for cell in cells[1:]
-                        ]
-                return []
-
-            cash_flow = section_values(
-                "cash-flow", "Cash from Operating Activity"
-            )
-            if cash_flow:
-                q.cash_from_operations = cash_flow[-1]
-                q.cash_from_operations_prev = (
-                    cash_flow[-2] if len(cash_flow) > 1 else 0.0
-                )
-
-            promoter = section_values("shareholding", "Promoters")
-            if promoter:
-                q.promoter_holding = promoter[-1]
-                q.promoter_holding_prev = (
-                    promoter[-2] if len(promoter) > 1 else 0.0
-                )
-
             q.revenue = at(sales, latest_idx)
             q.revenue_prev_year = at(sales, previous_idx)
             q.operating_profit = at(op, latest_idx)
@@ -1228,6 +1155,74 @@ class QuarterlyResultParser:
         except Exception as exc:
             logger.error("Screener HTML parse error: %s", exc)
             return None
+
+    def _populate_screener_metadata(self, soup, q: QuarterlyNumbers):
+        """Populate ticker, CMP and profile fields even if quarters are absent."""
+        top = soup.find(id="top")
+        if top:
+            top_text = top.get_text(" ", strip=True)
+            nse_match = re.search(
+                r"\bNSE\s*:\s*([A-Z0-9&_-]+)", top_text, re.IGNORECASE
+            )
+            if nse_match:
+                q.resolved_nse_symbol = nse_match.group(1).upper()
+            for link in top.select(
+                'a[href*="bseindia.com/stock-share-price"]'
+            ):
+                parts = [
+                    part for part in link.get("href", "").split("/") if part
+                ]
+                if len(parts) >= 2:
+                    candidate = parts[-2].strip().upper()
+                    if re.fullmatch(r"[A-Z0-9&_-]+", candidate):
+                        q.resolved_bse_symbol = candidate
+                        break
+
+        top_ratios = {}
+        for item in soup.select("#top-ratios li"):
+            name_node = item.select_one(".name")
+            number_node = item.select_one(".number")
+            if name_node and number_node:
+                name = name_node.get_text(" ", strip=True).casefold()
+                top_ratios[name] = self._sf(
+                    number_node.get_text(" ", strip=True)
+                )
+        q.current_price = top_ratios.get("current price", 0.0)
+        q.stock_pe = top_ratios.get("stock p/e", 0.0)
+        q.market_cap_cr = top_ratios.get("market cap", 0.0)
+
+        def section_values(section_id, row_name):
+            section_node = soup.find(id=section_id)
+            section_table = section_node.find("table") if section_node else None
+            if section_table is None:
+                return []
+            for section_row in section_table.select("tbody tr"):
+                cells = section_row.find_all(["th", "td"])
+                if len(cells) < 2:
+                    continue
+                label = cells[0].get_text(" ", strip=True)
+                label = label.replace("+", "").strip().casefold()
+                if label == row_name.casefold():
+                    return [
+                        self._sf(cell.get_text(" ", strip=True))
+                        for cell in cells[1:]
+                    ]
+            return []
+
+        cash_flow = section_values(
+            "cash-flow", "Cash from Operating Activity"
+        )
+        if cash_flow:
+            q.cash_from_operations = cash_flow[-1]
+            q.cash_from_operations_prev = (
+                cash_flow[-2] if len(cash_flow) > 1 else 0.0
+            )
+        promoter = section_values("shareholding", "Promoters")
+        if promoter:
+            q.promoter_holding = promoter[-1]
+            q.promoter_holding_prev = (
+                promoter[-2] if len(promoter) > 1 else 0.0
+            )
 
     # ---- HELPERS ----
 
@@ -1365,20 +1360,20 @@ class OfficialResultPdfParser:
             consolidated = [
                 text for text in page_texts
                 if re.search(
-                    r"Statement\s+of\s+Consolidated.*?Financial\s+Results",
+                    r"Statement\s+of.*?Consolidated.*?Financial\s+Results",
                     text,
                     re.IGNORECASE | re.DOTALL,
                 )
-                and "Quarter ended" in text
+                and re.search(r"Quarter\s+Ended", text, re.IGNORECASE)
             ]
             standalone = [
                 text for text in page_texts
                 if re.search(
-                    r"Statement\s+of\s+Standalone.*?Financial\s+Results",
+                    r"Statement\s+of.*?Standalone.*?Financial\s+Results",
                     text,
                     re.IGNORECASE | re.DOTALL,
                 )
-                and "Quarter ended" in text
+                and re.search(r"Quarter\s+Ended", text, re.IGNORECASE)
             ]
             candidates = consolidated or standalone
             for text in candidates:
@@ -1403,6 +1398,7 @@ class OfficialResultPdfParser:
             revenue = self._row_values(text, [r"\btotal\s+income\b"])
         net_profit = self._row_values(text, [
             r"profit\s*/?\s*\(loss\)\s*for\s+the\s+period\s+after\s+tax",
+            r"\bprofit\s+for\s+the\s+period",
             r"\bnet\s+profit\b",
         ])
         if not revenue or not net_profit:
@@ -1418,6 +1414,7 @@ class OfficialResultPdfParser:
         ])
         pbt_before_exceptional = self._row_values(text, [
             r"profit\s*/?\s*\(loss\)\s+before\s+exceptional\s+items\s+and\s+tax",
+            r"\bprofit\s+before\s+tax\b",
         ])
         operating_profit = self._row_values(text, [
             r"\boperating\s+profit\b",
@@ -1433,11 +1430,20 @@ class OfficialResultPdfParser:
         if len(revenue) <= year_ago_index or len(net_profit) <= year_ago_index:
             return None
 
-        factor = 0.01 if re.search(
-            r"(?:₹|rs\.?|rupees?).{0,20}(?:in\s+)?lakhs?",
+        if re.search(
+            r"(?:₹|rs\.?|rupees?|inr).{0,25}(?:in\s+)?lakhs?",
             text,
             re.IGNORECASE,
-        ) else 1.0
+        ):
+            factor = 0.01
+        elif re.search(
+            r"(?:₹|rs\.?|rupees?|inr).{0,25}(?:in\s+)?mil(?:lions?|tions?)",
+            text,
+            re.IGNORECASE,
+        ):
+            factor = 0.10
+        else:
+            factor = 1.0
 
         q = QuarterlyNumbers()
         q.revenue = revenue[current_index] * factor
