@@ -722,10 +722,18 @@ class TradingViewManager:
             active = self._watchlists[4] | self._watchlists[5]
             preserved = []
             if Config.TV_PRESERVE_EXISTING:
-                for symbol in self._manual_existing_symbols(existing):
-                    if symbol not in active and symbol not in preserved:
-                        # An explicitly preserved/manual symbol wins even if an
-                        # old scanner result for the same ticker has expired.
+                manual_symbols = self._manual_existing_symbols(existing)
+                live_manual = self._tradingview_available(manual_symbols)
+                if live_manual is None:
+                    live_manual = set(manual_symbols)
+                for symbol in manual_symbols:
+                    if (
+                        symbol in live_manual
+                        and symbol not in active
+                        and symbol not in preserved
+                    ):
+                        # Preserve valid manual symbols, but discard suspended
+                        # or delisted aliases that TradingView cannot resolve.
                         preserved.append(symbol)
 
             payload = self._managed_payload()
