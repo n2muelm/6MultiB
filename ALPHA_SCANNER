@@ -1,0 +1,2018 @@
+# ============================================================
+# FILE: main.py
+# ALPHA SCANNER v4.0 – WITH TRADINGVIEW WATCHLIST INTEGRATION
+#
+# What's new in v4.0:
+# ✅ Auto-generates TradingView watchlist .txt file
+# ✅ Auto-pushes to TradingView via their internal API
+# ✅ Separate watchlists for 5★ and 4★ stocks
+# ✅ Watchlist auto-updates every time a new alpha is found
+# ✅ Duplicate protection (same stock not added twice)
+# ✅ Old/stale stocks auto-removed after N days
+# ============================================================
+
+import requests
+import json
+import time
+import threading
+import sqlite3
+import hashlib
+import logging
+import os
+import re
+from datetime import datetime, timedelta
+from dataclasses import dataclass, field
+from typing import List, Optional, Dict
+from http.server import HTTPServer, BaseHTTPRequestHandler
+
+# ============================================================
+# CONFIGURATION
+# ============================================================
+
+class Config:
+    # Polling
+    NSE_POLL_INTERVAL = 25
+    BSE_POLL_INTERVAL = 25
+
+    # NSE
+    NSE_BASE = "https://www.nseindia.com"
+    NSE_ANNOUNCEMENTS = f"{NSE_BASE}/api/corporate-announcements"
+    NSE_FINANCIAL_RESULTS = (
+        f"{NSE_BASE}/api/corporates/financial-results"
+    )
+    NSE_QUOTE = f"{NSE_BASE}/api/quote-equity"
+
+    # BSE
+    BSE_BASE = "https://api.bseindia.com/BseIndiaAPI/api"
+    BSE_ANNOUNCEMENTS = (
+        f"{BSE_BASE}/AnnSubCategoryGetData/GetAnnSubCategoryList"
+    )
+    BSE_FINANCIAL = (
+        f"{BSE_BASE}/FinancialResult/FinancialResultData"
+    )
+
+    # Screener
+    SCREENER_URL = "https://www.screener.in/company/{}/"
+
+    # Rating Thresholds
+    FIVE_STAR = {"sales": 60, "profit": 120, "margin_bps": 300}
+    FOUR_STAR  = {"sales": 40, "profit": 70,  "margin_bps": 150}
+    THREE_STAR = {"sales": 25, "profit": 40,  "margin_bps": 0}
+
+    # Order Book
+    ORDER_BOOK_EXCEPTIONAL = 5000
+    ORDER_BOOK_STRONG      = 2000
+    ORDER_BOOK_RATIO       = 3.0
+
+    # TradingView
+    # -------------------------------------------------------
+    # HOW TO GET YOUR TV_SESSION_ID:
+    # 1. Open TradingView in Chrome
+    # 2. Press F12 → Application → Cookies → tradingview.com
+    # 3. Copy the value of "sessionid" cookie
+    # -------------------------------------------------------
+    TV_SESSION_ID  = "YOUR_TRADINGVIEW_SESSION_ID_HERE"
+    TV_SESSION_SIGN = "YOUR_TRADINGVIEW_SESSIONID_SIGN_HERE"
+    TV_BASE        = "https://pine-facade.tradingview.com"
+    TV_WATCHLIST_API = "https://www.tradingview.com/api/v1/symbols_search/"
+    TV_SAVE_LIST   = "https://www.tradingview.com/api/v1/watchlists/"
+
+    # Watchlist names (will be created automatically)
+    TV_FIVE_STAR_LIST  = "🚀 ALPHA 5-STAR (Auto)"
+    TV_FOUR_STAR_LIST  = "⭐ ALPHA 4-STAR (Auto)"
+    TV_COMBINED_LIST   = "📊 ALL ALPHA RESULTS (Auto)"
+
+    # File paths
+    TV_FILE_5STAR  = "watchlist_5star.txt"
+    TV_FILE_4STAR  = "watchlist_4star.txt"
+    TV_FILE_ALL    = "watchlist_all.txt"
+    DB_PATH        = "alpha_v4.db"
+
+    # Auto-remove stocks older than N days from watchlist
+    WATCHLIST_EXPIRY_DAYS = 30
+
+    # Exchange prefix for TradingView
+    TV_EXCHANGE = "NSE"  # "NSE" for NSE stocks, "BSE" for BSE
+
+    # NSE Headers
+    NSE_HEADERS = {
+        "User-Agent": (
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+            "AppleWebKit/537.36 (KHTML, like Gecko) "
+            "Chrome/124.0.0.0 Safari/537.36"
+        ),
+        "Accept": "application/json, text/plain, */*",
+        "Accept-Language": "en-US,en;q=0.9",
+        "Referer": (
+            "https://www.nseindia.com/companies-listing/"
+            "corporate-filings-announcements"
+        ),
+    }
+
+    # API Server
+    API_PORT = 8080
+
+
+# ============================================================
+# LOGGING
+# ============================================================
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s | %(levelname)-8s | %(message)s",
+    datefmt="%H:%M:%S",
+    handlers=[
+        logging.FileHandler("alpha_v4.log", encoding="utf-8"),
+        logging.StreamHandler(),
+    ],
+)
+logger = logging.getLogger("AlphaV4")
+
+
+# ============================================================
+# DATA MODELS
+# ============================================================
+
+@dataclass
+class QuarterlyNumbers:
+    revenue: float = 0.0
+    revenue_prev_year: float = 0.0
+    net_profit: float = 0.0
+    net_profit_prev_year: float = 0.0
+    operating_profit: float = 0.0
+    operating_profit_prev_year: float = 0.0
+    opm_pct: float = 0.0
+    opm_prev_year: float = 0.0
+    eps_basic: float = 0.0
+    eps_prev_year: float = 0.0
+    revenue_growth_yoy: float = 0.0
+    profit_growth_yoy: float = 0.0
+    opm_change_bps: float = 0.0
+    quarter: str = ""
+    parsed_successfully: bool = False
+    parse_source: str = ""
+
+
+@dataclass
+class OrderBookData:
+    total_order_book_cr: float = 0.0
+    new_orders_cr: float = 0.0
+    order_to_revenue_ratio: float = 0.0
+    revenue_visibility_years: float = 0.0
+    export_orders_cr: float = 0.0
+    govt_orders_cr: float = 0.0
+    order_book_rating: str = ""
+    is_exceptional: bool = False
+    notable_orders: List[str] = field(default_factory=list)
+    detection_confidence: str = "LOW"
+
+
+@dataclass
+class FinancialResult:
+    company_name: str
+    symbol: str
+    bse_code: str = ""
+    source: str = "NSE"
+    filing_time: str = ""
+    financials: QuarterlyNumbers = field(
+        default_factory=QuarterlyNumbers
+    )
+    order_book: OrderBookData = field(
+        default_factory=OrderBookData
+    )
+    star_rating: int = 0
+    rating_label: str = ""
+    why_exceptional: str = ""
+    exceptional_tags: List[str] = field(default_factory=list)
+    gap_up_signal: str = ""
+    conviction_level: str = ""
+    suggested_action: str = ""
+    price: float = 0.0
+    market_cap_cr: float = 0.0
+    pdf_link: str = ""
+    tv_symbol: str = ""  # e.g. "NSE:MAZDOCK"
+
+
+# ============================================================
+# TRADINGVIEW WATCHLIST MANAGER
+# ============================================================
+
+class TradingViewManager:
+    """
+    Manages TradingView watchlist integration.
+    
+    Two methods available:
+    1. FILE METHOD (always works, manual import once)
+       → Generates .txt files you import into TradingView
+    
+    2. API METHOD (fully automatic, needs session cookie)
+       → Pushes directly to your TradingView account
+    """
+
+    def __init__(self):
+        self.session = requests.Session()
+        self.session.headers.update({
+            "User-Agent": (
+                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                "AppleWebKit/537.36 (KHTML, like Gecko) "
+                "Chrome/124.0.0.0 Safari/537.36"
+            ),
+            "Accept": "application/json",
+            "Origin": "https://www.tradingview.com",
+            "Referer": "https://www.tradingview.com/",
+        })
+
+        # Set session cookies if available
+        if (Config.TV_SESSION_ID and
+                Config.TV_SESSION_ID != "YOUR_TRADINGVIEW_SESSION_ID_HERE"):
+            self.session.cookies.set(
+                "sessionid", Config.TV_SESSION_ID,
+                domain=".tradingview.com"
+            )
+            self.session.cookies.set(
+                "sessionid_sign", Config.TV_SESSION_SIGN,
+                domain=".tradingview.com"
+            )
+            self._api_mode = True
+            logger.info("TradingView: API mode enabled ✅")
+        else:
+            self._api_mode = False
+            logger.info(
+                "TradingView: File mode (no session cookie set) ✅"
+            )
+
+        # In-memory watchlists
+        self._watchlists = {
+            5: set(),  # 5-star symbols
+            4: set(),  # 4-star symbols
+        }
+
+        # TV Watchlist IDs (fetched from API)
+        self._list_ids = {}
+
+        # Load existing symbols from files
+        self._load_existing()
+
+    # ----------------------------------------------------------
+    # PUBLIC METHODS
+    # ----------------------------------------------------------
+
+    def add_stock(self, result: FinancialResult):
+        """
+        Add a stock to the appropriate watchlist.
+        Called automatically when a 4★ or 5★ result is detected.
+        """
+        tv_symbol = self._make_tv_symbol(result)
+        result.tv_symbol = tv_symbol
+
+        if result.star_rating == 5:
+            self._watchlists[5].add(tv_symbol)
+            # 5-star also goes into 4-star list (combined)
+            self._watchlists[4].add(tv_symbol)
+        elif result.star_rating == 4:
+            self._watchlists[4].add(tv_symbol)
+
+        logger.info(
+            f"📺 TradingView: Added {tv_symbol} to "
+            f"{'5★' if result.star_rating == 5 else '4★'} watchlist"
+        )
+
+        # Update files (always)
+        self._update_files()
+
+        # Push via API if session is available
+        if self._api_mode:
+            threading.Thread(
+                target=self._push_to_tv_api,
+                args=(tv_symbol, result.star_rating),
+                daemon=True
+            ).start()
+
+    def remove_stale_stocks(self, db):
+        """Remove stocks that are older than WATCHLIST_EXPIRY_DAYS."""
+        stale = db.get_stale_symbols(Config.WATCHLIST_EXPIRY_DAYS)
+        for sym in stale:
+            tv_sym = f"NSE:{sym}"
+            self._watchlists[5].discard(tv_sym)
+            self._watchlists[4].discard(tv_sym)
+
+        if stale:
+            self._update_files()
+            logger.info(
+                f"🗑️  Removed {len(stale)} stale stocks from watchlist"
+            )
+
+    def get_watchlist_summary(self) -> dict:
+        """Return current watchlist state."""
+        return {
+            "five_star_count": len(self._watchlists[5]),
+            "four_star_count": len(self._watchlists[4]),
+            "five_star_symbols": sorted(self._watchlists[5]),
+            "four_star_symbols": sorted(self._watchlists[4]),
+            "files": {
+                "5star": Config.TV_FILE_5STAR,
+                "4star": Config.TV_FILE_4STAR,
+                "all":   Config.TV_FILE_ALL,
+            },
+            "api_mode": self._api_mode,
+            "last_updated": datetime.now().isoformat(),
+        }
+
+    # ----------------------------------------------------------
+    # FILE METHOD (Always Available)
+    # ----------------------------------------------------------
+
+    def _update_files(self):
+        """
+        Write TradingView-compatible watchlist files.
+        Format: one symbol per line → "NSE:MAZDOCK"
+        """
+        try:
+            # 5-Star file
+            self._write_watchlist_file(
+                Config.TV_FILE_5STAR,
+                self._watchlists[5],
+                "5-Star Ultra Alpha Results"
+            )
+
+            # 4-Star file
+            self._write_watchlist_file(
+                Config.TV_FILE_4STAR,
+                self._watchlists[4],
+                "4-Star High Alpha Results"
+            )
+
+            # Combined file (all 4★ + 5★)
+            combined = (
+                self._watchlists[5] | self._watchlists[4]
+            )
+            self._write_watchlist_file(
+                Config.TV_FILE_ALL,
+                combined,
+                "All Alpha Results (4★ + 5★)"
+            )
+
+            logger.info(
+                f"📄 Watchlist files updated → "
+                f"5★:{len(self._watchlists[5])} stocks | "
+                f"4★:{len(self._watchlists[4])} stocks"
+            )
+
+        except Exception as e:
+            logger.error(f"File write error: {e}")
+
+    def _write_watchlist_file(
+        self, filepath: str, symbols: set, title: str
+    ):
+        """Write a single watchlist file."""
+        with open(filepath, "w") as f:
+            f.write(f"###,{title}\n")
+            for sym in sorted(symbols):
+                f.write(f"{sym}\n")
+
+    def _load_existing(self):
+        """Load previously saved symbols from files."""
+        for rating, filepath in [
+            (5, Config.TV_FILE_5STAR),
+            (4, Config.TV_FILE_4STAR)
+        ]:
+            if os.path.exists(filepath):
+                with open(filepath, "r") as f:
+                    for line in f:
+                        line = line.strip()
+                        if (line and
+                                not line.startswith("###") and
+                                ":" in line):
+                            self._watchlists[rating].add(line)
+        logger.info(
+            f"Loaded: {len(self._watchlists[5])} 5★ symbols, "
+            f"{len(self._watchlists[4])} 4★ symbols from files"
+        )
+
+    # ----------------------------------------------------------
+    # API METHOD (Requires TradingView Session Cookie)
+    # ----------------------------------------------------------
+
+    def _push_to_tv_api(self, tv_symbol: str, star_rating: int):
+        """
+        Push symbol directly to TradingView watchlist via API.
+        This uses TradingView's internal watchlist API.
+        """
+        try:
+            # Step 1: Get existing watchlists
+            watchlists = self._get_tv_watchlists()
+
+            if not watchlists:
+                logger.warning(
+                    "Could not fetch TV watchlists. "
+                    "Check session cookie."
+                )
+                return
+
+            # Step 2: Find or create the target watchlist
+            target_name = (
+                Config.TV_FIVE_STAR_LIST
+                if star_rating == 5
+                else Config.TV_FOUR_STAR_LIST
+            )
+
+            list_id = self._find_or_create_watchlist(
+                watchlists, target_name
+            )
+
+            if not list_id:
+                return
+
+            # Step 3: Add symbol to watchlist
+            self._add_symbol_to_watchlist(list_id, tv_symbol)
+
+            # Step 4: Also add to combined list
+            combined_id = self._find_or_create_watchlist(
+                watchlists, Config.TV_COMBINED_LIST
+            )
+            if combined_id:
+                self._add_symbol_to_watchlist(
+                    combined_id, tv_symbol
+                )
+
+        except Exception as e:
+            logger.error(f"TV API push error: {e}")
+
+    def _get_tv_watchlists(self) -> Optional[list]:
+        """Fetch all watchlists from TradingView account."""
+        try:
+            r = self.session.get(
+                Config.TV_SAVE_LIST,
+                timeout=10
+            )
+            if r.status_code == 200:
+                data = r.json()
+                return data if isinstance(data, list) else []
+            elif r.status_code == 401:
+                logger.error(
+                    "❌ TradingView session expired. "
+                    "Please update TV_SESSION_ID in Config."
+                )
+                self._api_mode = False
+            return None
+        except Exception as e:
+            logger.error(f"Watchlist fetch error: {e}")
+            return None
+
+    def _find_or_create_watchlist(
+        self, watchlists: list, name: str
+    ) -> Optional[str]:
+        """Find existing watchlist by name or create a new one."""
+        # Search existing
+        for wl in watchlists:
+            if wl.get("name") == name:
+                return wl.get("id")
+
+        # Create new watchlist
+        try:
+            r = self.session.post(
+                Config.TV_SAVE_LIST,
+                json={"name": name, "symbols": []},
+                timeout=10
+            )
+            if r.status_code in (200, 201):
+                data = r.json()
+                wl_id = data.get("id")
+                logger.info(
+                    f"📺 Created TV watchlist: '{name}' (id:{wl_id})"
+                )
+                return wl_id
+        except Exception as e:
+            logger.error(f"Watchlist create error: {e}")
+        return None
+
+    def _add_symbol_to_watchlist(
+        self, list_id: str, tv_symbol: str
+    ):
+        """Add a symbol to a specific TradingView watchlist."""
+        try:
+            # Get current symbols in the list
+            r = self.session.get(
+                f"{Config.TV_SAVE_LIST}{list_id}/",
+                timeout=10
+            )
+
+            current_symbols = []
+            if r.status_code == 200:
+                data = r.json()
+                current_symbols = data.get("symbols", [])
+
+            # Skip if already in list
+            if tv_symbol in current_symbols:
+                logger.debug(
+                    f"{tv_symbol} already in TV watchlist"
+                )
+                return
+
+            # Add the new symbol
+            current_symbols.append(tv_symbol)
+
+            # Save back
+            r2 = self.session.put(
+                f"{Config.TV_SAVE_LIST}{list_id}/",
+                json={"symbols": current_symbols},
+                timeout=10
+            )
+
+            if r2.status_code == 200:
+                logger.info(
+                    f"✅ {tv_symbol} → TradingView watchlist updated"
+                )
+            else:
+                logger.warning(
+                    f"TV watchlist update returned {r2.status_code}"
+                )
+
+        except Exception as e:
+            logger.error(f"Symbol add error: {e}")
+
+    # ----------------------------------------------------------
+    # HELPERS
+    # ----------------------------------------------------------
+
+    @staticmethod
+    def _make_tv_symbol(result: FinancialResult) -> str:
+        """
+        Create TradingView-compatible symbol string.
+        Priority: NSE symbol → BSE code
+        """
+        symbol = result.symbol.strip().upper()
+
+        if symbol and symbol not in ("", "UNKNOWN"):
+            return f"NSE:{symbol}"
+
+        if result.bse_code:
+            return f"BSE:{result.bse_code}"
+
+        return f"NSE:{symbol}"
+
+
+# ============================================================
+# NSE SESSION
+# ============================================================
+
+class NSESession:
+    def __init__(self):
+        self.session = requests.Session()
+        self.session.headers.update(Config.NSE_HEADERS)
+        self._cookie_time = 0
+
+    def _refresh(self):
+        if time.time() - self._cookie_time < 240:
+            return
+        try:
+            self.session.get(Config.NSE_BASE, timeout=10)
+            self._cookie_time = time.time()
+        except Exception as e:
+            logger.error(f"Cookie refresh: {e}")
+
+    def get(self, url, params=None, retries=3):
+        for attempt in range(retries):
+            try:
+                self._refresh()
+                time.sleep(0.5)
+                r = self.session.get(
+                    url, params=params, timeout=15
+                )
+                if r.status_code == 200:
+                    try:
+                        return r.json()
+                    except Exception:
+                        return r.text
+                elif r.status_code in (401, 403):
+                    self._cookie_time = 0
+                    time.sleep(3)
+                else:
+                    time.sleep(2)
+            except Exception as e:
+                logger.warning(f"NSE get failed: {e}")
+                time.sleep(3)
+        return None
+
+    def get_raw(self, url, params=None):
+        try:
+            self._refresh()
+            return self.session.get(url, params=params, timeout=15)
+        except Exception:
+            return None
+
+
+class BSESession:
+    def __init__(self):
+        self.session = requests.Session()
+        self.session.headers.update({
+            "User-Agent": Config.NSE_HEADERS["User-Agent"],
+            "Accept": "application/json",
+            "Referer": "https://www.bseindia.com/",
+            "Origin": "https://www.bseindia.com",
+        })
+
+    def get(self, url, params=None, retries=3):
+        for attempt in range(retries):
+            try:
+                r = self.session.get(
+                    url, params=params, timeout=15
+                )
+                if r.status_code == 200:
+                    return r.json()
+                time.sleep(2)
+            except Exception as e:
+                logger.warning(f"BSE get failed: {e}")
+                time.sleep(3)
+        return None
+
+
+# ============================================================
+# QUARTERLY RESULT PARSER
+# ============================================================
+
+class QuarterlyResultParser:
+    """
+    Parses real quarterly results from:
+    1. NSE Financial Results API
+    2. BSE Financial API
+    3. Screener.in HTML
+    """
+
+    def __init__(self, nse: NSESession, bse: BSESession):
+        self.nse = nse
+        self.bse = bse
+        self.screener = requests.Session()
+        self.screener.headers.update({
+            "User-Agent": Config.NSE_HEADERS["User-Agent"]
+        })
+        self._cache = {}
+
+    def parse(
+        self, symbol: str, bse_code: str = ""
+    ) -> QuarterlyNumbers:
+        """Parse quarterly numbers, trying all sources."""
+        key = f"{symbol}_{datetime.now().strftime('%Y%m%d')}"
+        if (key in self._cache and
+                time.time() - self._cache[key]["t"] < 300):
+            return self._cache[key]["d"]
+
+        result = QuarterlyNumbers()
+
+        # Source 1: NSE
+        r = self._from_nse(symbol)
+        if r and r.parsed_successfully:
+            result = r
+
+        # Source 2: BSE
+        if not result.parsed_successfully and bse_code:
+            r = self._from_bse(bse_code)
+            if r and r.parsed_successfully:
+                result = r
+
+        # Source 3: Screener
+        if not result.parsed_successfully:
+            r = self._from_screener(symbol)
+            if r and r.parsed_successfully:
+                result = r
+
+        if result.parsed_successfully:
+            result = self._calc_growth(result)
+
+        self._cache[key] = {"d": result, "t": time.time()}
+        return result
+
+    # ---- NSE ----
+
+    def _from_nse(self, symbol: str) -> Optional[QuarterlyNumbers]:
+        try:
+            data = self.nse.get(
+                Config.NSE_FINANCIAL_RESULTS,
+                params={"index": "equities", "symbol": symbol},
+            )
+            if not data:
+                return None
+
+            rows = (
+                data if isinstance(data, list)
+                else data.get("results", data.get("data", []))
+            )
+            if not rows or len(rows) < 2:
+                return None
+
+            latest = rows[0]
+            prev_yr = self._find_yoy(rows, latest)
+
+            q = QuarterlyNumbers()
+            q.revenue = self._sf(self._get_revenue(latest))
+            q.revenue_prev_year = self._sf(
+                self._get_revenue(prev_yr)
+            ) if prev_yr else 0
+
+            q.net_profit = self._sf(
+                latest.get("netProfit",
+                latest.get("proLossAftTax",
+                latest.get("pat", 0)))
+            )
+            q.net_profit_prev_year = self._sf(
+                prev_yr.get("netProfit",
+                prev_yr.get("proLossAftTax",
+                prev_yr.get("pat", 0)))
+            ) if prev_yr else 0
+
+            q.operating_profit = self._sf(
+                latest.get("operatingProfit",
+                latest.get("pbdit", 0))
+            )
+            q.operating_profit_prev_year = self._sf(
+                prev_yr.get("operatingProfit",
+                prev_yr.get("pbdit", 0))
+            ) if prev_yr else 0
+
+            q.eps_basic = self._sf(
+                latest.get("basicEPS",
+                latest.get("eps", 0))
+            )
+            q.eps_prev_year = self._sf(
+                prev_yr.get("basicEPS",
+                prev_yr.get("eps", 0))
+            ) if prev_yr else 0
+
+            if q.revenue > 0:
+                q.opm_pct = (q.operating_profit / q.revenue) * 100
+            if (prev_yr and q.revenue_prev_year > 0 and
+                    q.operating_profit_prev_year > 0):
+                q.opm_prev_year = (
+                    q.operating_profit_prev_year /
+                    q.revenue_prev_year
+                ) * 100
+
+            q.period_end = latest.get(
+                "re_date", latest.get("toDate", "")
+            )
+            q.quarter = self._detect_quarter(q.period_end)
+            q.parsed_successfully = (
+                q.revenue > 0 or q.net_profit != 0
+            )
+            q.parse_source = "NSE_API"
+            return q
+
+        except Exception as e:
+            logger.error(f"NSE parse error ({symbol}): {e}")
+            return None
+
+    # ---- BSE ----
+
+    def _from_bse(
+        self, bse_code: str
+    ) -> Optional[QuarterlyNumbers]:
+        try:
+            data = self.bse.get(
+                Config.BSE_FINANCIAL,
+                params={"scripcode": bse_code, "flag": "0"},
+            )
+            if not data:
+                return None
+
+            rows = (
+                data.get("Table", [])
+                if isinstance(data, dict)
+                else data
+            )
+            if not rows:
+                return None
+
+            latest = rows[0]
+            prev_yr = rows[4] if len(rows) > 4 else (
+                rows[-1] if len(rows) > 1 else None
+            )
+
+            q = QuarterlyNumbers()
+            q.revenue = self._sf(
+                latest.get("Income",
+                latest.get("NetSales", 0))
+            )
+            q.net_profit = self._sf(
+                latest.get("NetPnL",
+                latest.get("NetProfit", 0))
+            )
+            q.operating_profit = self._sf(
+                latest.get("PBDIT",
+                latest.get("OperatingProfit", 0))
+            )
+            q.eps_basic = self._sf(
+                latest.get("EPS", latest.get("BasicEPS", 0))
+            )
+
+            if prev_yr:
+                q.revenue_prev_year = self._sf(
+                    prev_yr.get("Income",
+                    prev_yr.get("NetSales", 0))
+                )
+                q.net_profit_prev_year = self._sf(
+                    prev_yr.get("NetPnL",
+                    prev_yr.get("NetProfit", 0))
+                )
+                q.operating_profit_prev_year = self._sf(
+                    prev_yr.get("PBDIT", 0)
+                )
+                q.eps_prev_year = self._sf(
+                    prev_yr.get("EPS", 0)
+                )
+
+            if q.revenue > 0:
+                q.opm_pct = (q.operating_profit / q.revenue) * 100
+            if (q.revenue_prev_year > 0 and
+                    q.operating_profit_prev_year > 0):
+                q.opm_prev_year = (
+                    q.operating_profit_prev_year /
+                    q.revenue_prev_year
+                ) * 100
+
+            q.quarter = self._detect_quarter(
+                latest.get("ResultDate", "")
+            )
+            q.parsed_successfully = (
+                q.revenue > 0 or q.net_profit != 0
+            )
+            q.parse_source = "BSE_API"
+            return q
+
+        except Exception as e:
+            logger.error(f"BSE parse error ({bse_code}): {e}")
+            return None
+
+    # ---- SCREENER ----
+
+    def _from_screener(
+        self, symbol: str
+    ) -> Optional[QuarterlyNumbers]:
+        """Parse Screener.in HTML quarterly table."""
+        try:
+            url = Config.SCREENER_URL.format(symbol)
+            for suffix in ["consolidated/", ""]:
+                try:
+                    r = self.screener.get(
+                        url + suffix, timeout=10
+                    )
+                    if r.status_code == 200:
+                        return self._parse_screener_html(
+                            r.text
+                        )
+                except Exception:
+                    continue
+            return None
+
+        except Exception as e:
+            logger.error(f"Screener error ({symbol}): {e}")
+            return None
+
+    def _parse_screener_html(
+        self, html: str
+    ) -> Optional[QuarterlyNumbers]:
+        """Extract quarterly numbers from Screener HTML table."""
+        try:
+            q = QuarterlyNumbers()
+
+            def extract(row_name):
+                """Get the cells from a named row."""
+                pat = (
+                    rf'>{re.escape(row_name)}<.*?'
+                    r'</td>((?:\s*<td[^>]*>.*?</td>)+)'
+                )
+                m = re.search(pat, html, re.IGNORECASE | re.DOTALL)
+                if not m:
+                    return []
+                cells = re.findall(
+                    r'<td[^>]*>(.*?)</td>',
+                    m.group(1),
+                    re.DOTALL
+                )
+                return [
+                    re.sub(r'<[^>]+>', '', c).strip()
+                    .replace(",", "").replace("%", "")
+                    for c in cells
+                ]
+
+            sales = extract("Sales")
+            if len(sales) >= 5:
+                q.revenue = self._sf(sales[0])
+                q.revenue_prev_year = self._sf(sales[4])
+
+            op = extract("Operating Profit")
+            if len(op) >= 5:
+                q.operating_profit = self._sf(op[0])
+                q.operating_profit_prev_year = self._sf(op[4])
+
+            opm = extract("OPM")
+            if len(opm) >= 5:
+                q.opm_pct = self._sf(opm[0])
+                q.opm_prev_year = self._sf(opm[4])
+
+            np_row = extract("Net Profit")
+            if len(np_row) >= 5:
+                q.net_profit = self._sf(np_row[0])
+                q.net_profit_prev_year = self._sf(np_row[4])
+
+            eps_row = extract("EPS")
+            if len(eps_row) >= 5:
+                q.eps_basic = self._sf(eps_row[0])
+                q.eps_prev_year = self._sf(eps_row[4])
+
+            q.parsed_successfully = (
+                q.revenue > 0 or q.net_profit != 0
+            )
+            q.parse_source = "SCREENER"
+            return q
+
+        except Exception as e:
+            logger.error(f"Screener HTML parse error: {e}")
+            return None
+
+    # ---- HELPERS ----
+
+    def _calc_growth(self, q: QuarterlyNumbers) -> QuarterlyNumbers:
+        q.revenue_growth_yoy = self._growth(
+            q.revenue, q.revenue_prev_year
+        )
+        q.profit_growth_yoy = self._growth(
+            q.net_profit, q.net_profit_prev_year
+        )
+        q.opm_change_bps = (q.opm_pct - q.opm_prev_year) * 100
+        return q
+
+    @staticmethod
+    def _growth(curr, prev) -> float:
+        if prev == 0:
+            return 999.0 if curr > 0 else 0.0
+        if prev < 0 and curr > 0:
+            return 999.0
+        return ((curr - prev) / abs(prev)) * 100
+
+    @staticmethod
+    def _get_revenue(row: dict) -> float:
+        for key in [
+            "turnOver", "income", "totalIncome",
+            "revenueFromOperations", "netSales",
+            "salesTurnover", "incomeFromOperations",
+        ]:
+            v = row.get(key, 0)
+            if v and float(str(v).replace(",", "") or 0) > 0:
+                return float(str(v).replace(",", ""))
+        return 0.0
+
+    @staticmethod
+    def _find_yoy(rows, latest) -> Optional[dict]:
+        try:
+            date_str = latest.get("re_date", latest.get("toDate", ""))
+            for fmt in ["%d-%b-%Y", "%Y-%m-%d", "%d-%m-%Y"]:
+                try:
+                    dt = datetime.strptime(
+                        str(date_str)[:11], fmt
+                    )
+                    for r in rows[1:]:
+                        rd = r.get(
+                            "re_date", r.get("toDate", "")
+                        )
+                        for f2 in ["%d-%b-%Y", "%Y-%m-%d", "%d-%m-%Y"]:
+                            try:
+                                rdt = datetime.strptime(
+                                    str(rd)[:11], f2
+                                )
+                                if (rdt.month == dt.month and
+                                        dt.year - rdt.year == 1):
+                                    return r
+                            except Exception:
+                                pass
+                    break
+                except Exception:
+                    pass
+        except Exception:
+            pass
+        return rows[4] if len(rows) > 4 else (
+            rows[-1] if len(rows) > 1 else None
+        )
+
+    @staticmethod
+    def _detect_quarter(date_str: str) -> str:
+        for fmt in ["%d-%b-%Y", "%Y-%m-%d", "%d-%m-%Y"]:
+            try:
+                dt = datetime.strptime(str(date_str)[:11], fmt)
+                m = dt.month
+                y = dt.year
+                if m <= 3:
+                    return f"Q4FY{str(y)[2:]}"
+                elif m <= 6:
+                    return f"Q1FY{str(y+1)[2:]}"
+                elif m <= 9:
+                    return f"Q2FY{str(y+1)[2:]}"
+                else:
+                    return f"Q3FY{str(y+1)[2:]}"
+            except Exception:
+                pass
+        return "Q?FY??"
+
+    @staticmethod
+    def _sf(v) -> float:
+        try:
+            if v is None:
+                return 0.0
+            s = str(v).replace(",", "").replace(
+                "%", ""
+            ).replace("₹", "").strip()
+            if s in ("", "-", "NA", "N/A", "--"):
+                return 0.0
+            return float(s)
+        except Exception:
+            return 0.0
+
+
+# ============================================================
+# ORDER BOOK DETECTOR
+# ============================================================
+
+class OrderBookDetector:
+    """Detects order book data from announcement text."""
+
+    ORDER_KEYWORDS = [
+        r"order\s*book\s*(?:stands?\s*at|of|worth)",
+        r"total\s*order\s*(?:book|backlog|pipeline)",
+        r"outstanding\s*order",
+        r"order\s*(?:inflow|intake|received|bagged|secured|won)",
+        r"new\s*order(?:s)?\s*(?:of|worth|valued)",
+        r"contract\s*(?:awarded|received|won|secured)",
+        r"L1\s*(?:status|position|bidder)",
+        r"letter\s*of\s*(?:intent|award)",
+        r"work\s*order\s*(?:received|awarded)",
+        r"TCV\s*of",
+        r"deal\s*(?:win|wins|won)",
+    ]
+
+    def __init__(self, nse: NSESession):
+        self.nse = nse
+
+    def detect(
+        self,
+        symbol: str,
+        announcement_text: str = "",
+        revenue: float = 0.0,
+    ) -> OrderBookData:
+        ob = OrderBookData()
+
+        texts = [announcement_text]
+        texts += self._fetch_recent_announcements(symbol)
+
+        for text in texts:
+            if text:
+                ob = self._parse_text(text, ob)
+
+        if revenue > 0 and ob.total_order_book_cr > 0:
+            ob.order_to_revenue_ratio = (
+                ob.total_order_book_cr / (revenue * 4)
+            )
+            ob.revenue_visibility_years = ob.order_to_revenue_ratio
+
+        ob = self._rate(ob)
+        return ob
+
+    def _parse_text(
+        self, text: str, ob: OrderBookData
+    ) -> OrderBookData:
+        t = text.lower()
+
+        if not any(
+            re.search(k, t) for k in self.ORDER_KEYWORDS
+        ):
+            return ob
+
+        # Total order book value
+        total_patterns = [
+            r"order\s*book\s*(?:of|worth|stands?\s*at)\s*"
+            r"(?:rs\.?|inr|₹)\s*([\d,]+(?:\.\d+)?)\s*"
+            r"(?:cr(?:ore)?s?)",
+
+            r"outstanding\s*order(?:s)?\s*"
+            r"(?:of|worth|valued\s*at)\s*"
+            r"(?:rs\.?|inr|₹)\s*([\d,]+(?:\.\d+)?)\s*"
+            r"(?:cr(?:ore)?s?)",
+        ]
+        for p in total_patterns:
+            m = re.search(p, text, re.IGNORECASE)
+            if m:
+                v = self._pv(m.group(1))
+                if v > ob.total_order_book_cr:
+                    ob.total_order_book_cr = v
+
+        # New orders
+        new_patterns = [
+            r"(?:new\s*)?order(?:s)?\s*"
+            r"(?:received|bagged|secured|won)\s*"
+            r"(?:of|worth|amounting\s*to)?\s*"
+            r"(?:rs\.?|inr|₹)\s*([\d,]+(?:\.\d+)?)\s*"
+            r"(?:cr(?:ore)?s?)",
+
+            r"order\s*inflow\s*(?:of|worth)\s*"
+            r"(?:rs\.?|inr|₹)\s*([\d,]+(?:\.\d+)?)\s*"
+            r"(?:cr(?:ore)?s?)",
+
+            r"TCV\s*of\s*(?:rs\.?|usd|inr|₹)\s*"
+            r"([\d,]+(?:\.\d+)?)\s*"
+            r"(?:cr(?:ore)?s?|mn|bn|million|billion)",
+        ]
+        for p in new_patterns:
+            m = re.search(p, text, re.IGNORECASE)
+            if m:
+                ob.new_orders_cr += self._pv(m.group(1))
+
+        # Govt / Export detection
+        if any(k in t for k in [
+            "defence", "defense", "ministry", "government",
+            "psu", "government of india"
+        ]):
+            ob.govt_orders_cr = ob.new_orders_cr
+
+        if any(k in t for k in [
+            "export", "international", "overseas"
+        ]):
+            ob.export_orders_cr = ob.new_orders_cr
+
+        # Notable entities
+        matches = re.findall(
+            r"(?:from|by|for|with)\s+"
+            r"([A-Z][A-Za-z\s&]{4,50}"
+            r"(?:Ltd|Limited|Corp|Ministry|Railways|"
+            r"NTPC|NHAI|Army|Navy|DRDO|ISRO))",
+            text,
+        )
+        for m in matches[:3]:
+            clean = m.strip()
+            if clean not in ob.notable_orders:
+                ob.notable_orders.append(clean)
+
+        ob.detection_confidence = (
+            "HIGH" if ob.total_order_book_cr > 0
+            else "MEDIUM" if ob.new_orders_cr > 0
+            else "LOW"
+        )
+        return ob
+
+    def _fetch_recent_announcements(
+        self, symbol: str
+    ) -> List[str]:
+        texts = []
+        try:
+            data = self.nse.get(
+                Config.NSE_ANNOUNCEMENTS,
+                params={
+                    "index": "equities",
+                    "symbol": symbol,
+                    "from_date": (
+                        datetime.now() - timedelta(days=30)
+                    ).strftime("%d-%m-%Y"),
+                    "to_date": datetime.now().strftime("%d-%m-%Y"),
+                },
+            )
+            if data and isinstance(data, list):
+                for ann in data[:15]:
+                    desc = ann.get("desc", "")
+                    sub = ann.get("sub", "")
+                    if any(k in (desc + sub).lower() for k in [
+                        "order", "contract", "awarded",
+                        "L1", "mandate", "deal"
+                    ]):
+                        texts.append(f"{sub} {desc}")
+        except Exception as e:
+            logger.debug(f"Ann fetch: {e}")
+        return texts
+
+    def _rate(self, ob: OrderBookData) -> OrderBookData:
+        score = 0
+        if ob.total_order_book_cr >= Config.ORDER_BOOK_EXCEPTIONAL:
+            score += 3
+        elif ob.total_order_book_cr >= Config.ORDER_BOOK_STRONG:
+            score += 2
+        if ob.order_to_revenue_ratio >= Config.ORDER_BOOK_RATIO:
+            score += 2
+        if ob.new_orders_cr > 500:
+            score += 1
+        if ob.export_orders_cr > 0:
+            score += 1
+        if ob.govt_orders_cr > 0:
+            score += 1
+
+        ob.is_exceptional = score >= 3
+        ob.order_book_rating = (
+            "🟢 EXCEPTIONAL" if score >= 5
+            else "🟡 STRONG" if score >= 3
+            else "🔵 MODERATE" if score >= 1
+            else "⚪ NO DATA"
+        )
+        return ob
+
+    @staticmethod
+    def _pv(s: str) -> float:
+        try:
+            return float(s.replace(",", "").strip())
+        except Exception:
+            return 0.0
+
+
+# ============================================================
+# ALPHA RATING ENGINE
+# ============================================================
+
+class AlphaRatingEngine:
+    def rate(self, result: FinancialResult) -> FinancialResult:
+        f = result.financials
+        ob = result.order_book
+        sg = f.revenue_growth_yoy
+        pg = f.profit_growth_yoy
+        mg = f.opm_change_bps
+        is_turnaround = (
+            f.net_profit_prev_year < 0 and f.net_profit > 0
+        )
+        tags = []
+        is5, is4 = False, False
+
+        # 5-Star criteria
+        if sg >= 60 and pg >= 120 and mg >= 300:
+            is5 = True
+            tags.append("ALL-ROUND BLOWOUT 🔥")
+        if pg >= 300 and sg >= 15:
+            is5 = True
+            tags.append("PROFIT EXPLOSION 🚀")
+        if sg >= 80 and pg >= 100:
+            is5 = True
+            tags.append("REVENUE ROCKET 🚀")
+        if is_turnaround and sg >= 20:
+            is5 = True
+            tags.append("MEGA TURNAROUND 🔄")
+        if mg >= 1000 and pg >= 100:
+            is5 = True
+            tags.append("MARGIN EXPLOSION 📈")
+        if (ob.is_exceptional and
+                ob.order_to_revenue_ratio >= 4.0 and
+                sg >= 30 and pg >= 50):
+            is5 = True
+            tags.append("ORDER BOOK GOLDMINE ⛏️")
+
+        # 4-Star criteria
+        if not is5:
+            if sg >= 40 and pg >= 70 and mg >= 150:
+                is4 = True
+                tags.append("STRONG BEAT")
+            if pg >= 100 and sg >= 20:
+                is4 = True
+                tags.append("HIGH PROFIT GROWTH")
+            if is_turnaround and sg >= 10:
+                is4 = True
+                tags.append("TURNAROUND PLAY 🔄")
+            if (ob.is_exceptional and
+                    ob.total_order_book_cr >= 3000 and
+                    sg >= 20):
+                is4 = True
+                tags.append("ORDER BOOK DRIVEN")
+            if (f.eps_basic > 0 and f.eps_prev_year > 0 and
+                    ((f.eps_basic - f.eps_prev_year) /
+                     abs(f.eps_prev_year)) * 100 >= 80):
+                is4 = True
+                tags.append("EPS SURGE")
+
+        if is5:
+            result.star_rating = 5
+            result.rating_label = "⭐⭐⭐⭐⭐ ULTRA ALPHA"
+            result.gap_up_signal = "🟢 EXPECT 10-25%+ MOVE"
+            result.conviction_level = "VERY HIGH"
+            result.suggested_action = (
+                "BUY at open / on dips. Hold 5-15 sessions."
+            )
+        elif is4:
+            result.star_rating = 4
+            result.rating_label = "⭐⭐⭐⭐ HIGH ALPHA"
+            result.gap_up_signal = "🟡 EXPECT 5-12% MOVE"
+            result.conviction_level = "HIGH"
+            result.suggested_action = (
+                "BUY on gap-up confirmation. SL at 5%."
+            )
+        elif sg >= 25 and pg >= 40:
+            result.star_rating = 3
+            result.rating_label = "⭐⭐⭐ STRONG GROWTH"
+            result.gap_up_signal = "🔵 MODERATE POSITIVE"
+            result.conviction_level = "MODERATE"
+            result.suggested_action = "Watchlist only."
+        else:
+            result.star_rating = 2
+            result.rating_label = "⭐⭐ BELOW THRESHOLD"
+            result.gap_up_signal = "⚪ NO SIGNAL"
+            result.conviction_level = "LOW"
+            result.suggested_action = "SKIP"
+
+        result.exceptional_tags = list(dict.fromkeys(tags))
+        result.why_exceptional = " | ".join(
+            result.exceptional_tags
+        )
+        return result
+
+
+# ============================================================
+# DATABASE v4
+# ============================================================
+
+class Database:
+    def __init__(self):
+        self.conn = sqlite3.connect(
+            Config.DB_PATH, check_same_thread=False
+        )
+        self._lock = threading.Lock()
+        self._init()
+
+    def _init(self):
+        with self._lock:
+            self.conn.executescript('''
+                CREATE TABLE IF NOT EXISTS results (
+                    id TEXT PRIMARY KEY,
+                    company TEXT, symbol TEXT,
+                    bse_code TEXT, source TEXT,
+                    filing_time TEXT,
+                    revenue REAL, revenue_prev REAL,
+                    sales_growth REAL,
+                    profit REAL, profit_prev REAL,
+                    profit_growth REAL,
+                    opm REAL, margin_bps REAL,
+                    eps REAL, quarter TEXT,
+                    order_book_cr REAL,
+                    new_orders_cr REAL,
+                    ob_ratio REAL, ob_rating TEXT,
+                    star_rating INTEGER,
+                    rating_label TEXT,
+                    why TEXT, tags TEXT,
+                    gap_up TEXT, conviction TEXT,
+                    action TEXT, price REAL,
+                    market_cap REAL,
+                    tv_symbol TEXT,
+                    full_json TEXT,
+                    created_at TEXT
+                );
+                CREATE TABLE IF NOT EXISTS seen (
+                    hash TEXT PRIMARY KEY,
+                    ts TEXT DEFAULT CURRENT_TIMESTAMP
+                );
+                CREATE INDEX IF NOT EXISTS idx_star
+                    ON results(star_rating DESC);
+                CREATE INDEX IF NOT EXISTS idx_ts
+                    ON results(created_at DESC);
+            ''')
+
+    def is_seen(self, h: str) -> bool:
+        with self._lock:
+            return self.conn.execute(
+                "SELECT 1 FROM seen WHERE hash=?", (h,)
+            ).fetchone() is not None
+
+    def mark_seen(self, h: str):
+        with self._lock:
+            self.conn.execute(
+                "INSERT OR IGNORE INTO seen(hash) VALUES(?)", (h,)
+            )
+            self.conn.commit()
+
+    def save(self, r: FinancialResult) -> str:
+        rid = hashlib.md5(
+            f"{r.symbol}{r.filing_time}".encode()
+        ).hexdigest()
+        data = self._to_dict(r)
+        with self._lock:
+            self.conn.execute('''
+                INSERT OR REPLACE INTO results VALUES
+                (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+            ''', (
+                rid, r.company_name, r.symbol, r.bse_code,
+                r.source, r.filing_time,
+                r.financials.revenue,
+                r.financials.revenue_prev_year,
+                r.financials.revenue_growth_yoy,
+                r.financials.net_profit,
+                r.financials.net_profit_prev_year,
+                r.financials.profit_growth_yoy,
+                r.financials.opm_pct,
+                r.financials.opm_change_bps,
+                r.financials.eps_basic,
+                r.financials.quarter,
+                r.order_book.total_order_book_cr,
+                r.order_book.new_orders_cr,
+                r.order_book.order_to_revenue_ratio,
+                r.order_book.order_book_rating,
+                r.star_rating, r.rating_label,
+                r.why_exceptional,
+                json.dumps(r.exceptional_tags),
+                r.gap_up_signal, r.conviction_level,
+                r.suggested_action, r.price,
+                r.market_cap_cr, r.tv_symbol,
+                json.dumps(data, default=str),
+                datetime.now().isoformat(),
+            ))
+            self.conn.commit()
+        return rid
+
+    def get_top(self, min_rating=4, limit=50):
+        with self._lock:
+            rows = self.conn.execute(
+                "SELECT full_json FROM results "
+                "WHERE star_rating >= ? "
+                "ORDER BY star_rating DESC, created_at DESC "
+                "LIMIT ?",
+                (min_rating, limit),
+            ).fetchall()
+        return [json.loads(r[0]) for r in rows]
+
+    def get_tv_symbols(self, min_rating=4) -> List[str]:
+        with self._lock:
+            rows = self.conn.execute(
+                "SELECT DISTINCT tv_symbol FROM results "
+                "WHERE star_rating >= ? AND tv_symbol != '' "
+                "ORDER BY created_at DESC",
+                (min_rating,),
+            ).fetchall()
+        return [r[0] for r in rows if r[0]]
+
+    def get_stale_symbols(self, days: int) -> List[str]:
+        cutoff = (
+            datetime.now() - timedelta(days=days)
+        ).isoformat()
+        with self._lock:
+            rows = self.conn.execute(
+                "SELECT DISTINCT symbol FROM results "
+                "WHERE created_at < ?",
+                (cutoff,),
+            ).fetchall()
+        return [r[0] for r in rows]
+
+    @staticmethod
+    def _to_dict(r: FinancialResult) -> dict:
+        f = r.financials
+        ob = r.order_book
+        return {
+            "company": r.company_name,
+            "symbol": r.symbol,
+            "bse_code": r.bse_code,
+            "source": r.source,
+            "filing_time": r.filing_time,
+            "tv_symbol": r.tv_symbol,
+            "quarter": f.quarter,
+            "financials": {
+                "revenue_cr": round(f.revenue, 2),
+                "revenue_prev_cr": round(f.revenue_prev_year, 2),
+                "sales_growth_pct": round(f.revenue_growth_yoy, 1),
+                "profit_cr": round(f.net_profit, 2),
+                "profit_prev_cr": round(f.net_profit_prev_year, 2),
+                "profit_growth_pct": round(f.profit_growth_yoy, 1),
+                "opm_pct": round(f.opm_pct, 1),
+                "opm_prev_pct": round(f.opm_prev_year, 1),
+                "margin_change_bps": round(f.opm_change_bps, 0),
+                "eps": round(f.eps_basic, 2),
+                "eps_prev": round(f.eps_prev_year, 2),
+                "parse_source": f.parse_source,
+            },
+            "order_book": {
+                "total_cr": round(ob.total_order_book_cr, 0),
+                "new_orders_cr": round(ob.new_orders_cr, 0),
+                "ob_to_revenue_ratio": round(
+                    ob.order_to_revenue_ratio, 1
+                ),
+                "visibility_years": round(
+                    ob.revenue_visibility_years, 1
+                ),
+                "govt_orders_cr": round(ob.govt_orders_cr, 0),
+                "export_orders_cr": round(ob.export_orders_cr, 0),
+                "rating": ob.order_book_rating,
+                "is_exceptional": ob.is_exceptional,
+                "notable": ob.notable_orders[:5],
+            },
+            "rating": {
+                "stars": r.star_rating,
+                "label": r.rating_label,
+                "why": r.why_exceptional,
+                "tags": r.exceptional_tags,
+            },
+            "swing_trade": {
+                "signal": r.gap_up_signal,
+                "conviction": r.conviction_level,
+                "action": r.suggested_action,
+            },
+            "price": r.price,
+            "market_cap_cr": round(r.market_cap_cr, 0),
+        }
+
+
+# ============================================================
+# PRICE FETCHER
+# ============================================================
+
+class PriceFetcher:
+    def __init__(self, nse: NSESession):
+        self.nse = nse
+        self._cache = {}
+
+    def fetch(self, symbol: str) -> dict:
+        out = {
+            "price": 0.0,
+            "market_cap_cr": 0.0,
+            "volume": 0,
+        }
+        if (symbol in self._cache and
+                time.time() - self._cache[symbol]["t"] < 60):
+            return self._cache[symbol]["d"]
+        try:
+            q = self.nse.get(
+                Config.NSE_QUOTE,
+                params={"symbol": symbol}
+            )
+            if q and isinstance(q, dict):
+                pi = q.get("priceInfo", {})
+                si = q.get("securityInfo", {})
+                out["price"] = float(
+                    str(pi.get("lastPrice", 0)).replace(",", "")
+                    or 0
+                )
+                issued = float(
+                    str(si.get("issuedSize", 0)).replace(",", "")
+                    or 0
+                )
+                if issued and out["price"]:
+                    out["market_cap_cr"] = (
+                        issued * out["price"]
+                    ) / 1e7
+        except Exception as e:
+            logger.debug(f"Price fetch ({symbol}): {e}")
+        self._cache[symbol] = {"d": out, "t": time.time()}
+        return out
+
+
+# ============================================================
+# MAIN SCANNER v4
+# ============================================================
+
+class AlphaScanner:
+    """
+    Main engine:
+    NSE/BSE polling → Real financial parsing →
+    Order book detection → Rating →
+    TradingView watchlist update → API
+    """
+
+    RESULT_KEYWORDS = [
+        "financial result", "quarterly result",
+        "un-audited", "audited financial",
+        "outcome of board meeting",
+        "annual result", "half yearly",
+        "statement of financial",
+    ]
+
+    def __init__(self):
+        self.nse = NSESession()
+        self.bse = BSESession()
+        self.db = Database()
+        self.parser = QuarterlyResultParser(self.nse, self.bse)
+        self.ob_detector = OrderBookDetector(self.nse)
+        self.rater = AlphaRatingEngine()
+        self.pricer = PriceFetcher(self.nse)
+        self.tv = TradingViewManager()
+        self._running = False
+        self._count = 0
+
+    def _is_result(self, text: str) -> bool:
+        t = text.lower()
+        return any(k in t for k in self.RESULT_KEYWORDS)
+
+    def _hash(self, *parts) -> str:
+        return hashlib.md5(
+            "_".join(str(p) for p in parts).encode()
+        ).hexdigest()
+
+    # ---- POLL NSE ----
+
+    def poll_nse(self):
+        try:
+            data = self.nse.get(
+                Config.NSE_ANNOUNCEMENTS,
+                params={
+                    "index": "equities",
+                    "from_date": (
+                        datetime.now() - timedelta(days=1)
+                    ).strftime("%d-%m-%Y"),
+                    "to_date": datetime.now().strftime("%d-%m-%Y"),
+                },
+            )
+            if not data:
+                return
+
+            anns = (
+                data if isinstance(data, list)
+                else data.get("data",
+                     data.get("announcements", []))
+            )
+
+            for ann in anns:
+                desc = f"{ann.get('desc','')} {ann.get('sub','')}"
+                if not self._is_result(desc):
+                    continue
+
+                symbol = ann.get("symbol", "").strip()
+                if not symbol:
+                    continue
+
+                h = self._hash(
+                    symbol,
+                    ann.get("an_dt", ""),
+                    ann.get("seq_id", desc[:30]),
+                )
+                if self.db.is_seen(h):
+                    continue
+
+                self._process(
+                    symbol=symbol,
+                    company=ann.get("sm_name", symbol),
+                    bse_code=ann.get("bse_code", ""),
+                    filing_time=ann.get(
+                        "an_dt", datetime.now().isoformat()
+                    ),
+                    source="NSE",
+                    ann_text=desc,
+                    pdf=ann.get("attchmntFile", ""),
+                    h=h,
+                )
+                time.sleep(1.5)
+
+        except Exception as e:
+            logger.error(f"NSE poll: {e}")
+
+    # ---- POLL BSE ----
+
+    def poll_bse(self):
+        try:
+            today = datetime.now().strftime("%Y%m%d")
+            yday = (
+                datetime.now() - timedelta(days=1)
+            ).strftime("%Y%m%d")
+
+            data = self.bse.get(
+                Config.BSE_ANNOUNCEMENTS,
+                params={
+                    "pageno": "1",
+                    "strCat": "Result",
+                    "strPrevDate": yday,
+                    "strScrip": "",
+                    "strSearch": "P",
+                    "strToDate": today,
+                    "strType": "C",
+                },
+            )
+            if not data:
+                return
+
+            anns = (
+                data.get("Table", [])
+                if isinstance(data, dict)
+                else data
+            )
+
+            for ann in anns:
+                subject = ann.get(
+                    "NEWSSUB", ann.get("NEWS_SUBJECT", "")
+                )
+                if not self._is_result(subject):
+                    continue
+
+                bse_code = str(ann.get("SCRIP_CD", "")).strip()
+                company = ann.get(
+                    "SLONGNAME",
+                    ann.get("SCRIP_NAME", "Unknown"),
+                )
+                nse_symbol = ann.get(
+                    "nsesymbol",
+                    self._bse_to_nse(bse_code, company),
+                )
+
+                h = self._hash(
+                    "BSE", bse_code,
+                    ann.get("NEWS_DT", ""),
+                    subject[:30],
+                )
+                if self.db.is_seen(h):
+                    continue
+
+                self._process(
+                    symbol=nse_symbol,
+                    company=company,
+                    bse_code=bse_code,
+                    filing_time=ann.get(
+                        "NEWS_DT", datetime.now().isoformat()
+                    ),
+                    source="BSE",
+                    ann_text=subject,
+                    pdf=ann.get("ATTACHMENTNAME", ""),
+                    h=h,
+                )
+                time.sleep(1.5)
+
+        except Exception as e:
+            logger.error(f"BSE poll: {e}")
+
+    # ---- CORE PROCESSING ----
+
+    def _process(
+        self, symbol, company, bse_code,
+        filing_time, source, ann_text, pdf, h
+    ):
+        logger.info(
+            f"📋 [{source}] {company} ({symbol})"
+        )
+
+        # Parse financials
+        fin = self.parser.parse(symbol, bse_code)
+        if not fin.parsed_successfully:
+            logger.warning(f"   ⚠️  No financial data for {symbol}")
+            self.db.mark_seen(h)
+            return
+
+        logger.info(
+            f"   Revenue: ₹{fin.revenue:,.0f} Cr "
+            f"(YoY {fin.revenue_growth_yoy:+.1f}%) | "
+            f"PAT: ₹{fin.net_profit:,.0f} Cr "
+            f"(YoY {fin.profit_growth_yoy:+.1f}%)"
+        )
+
+        # Detect order book
+        ob = self.ob_detector.detect(
+            symbol=symbol,
+            announcement_text=ann_text,
+            revenue=fin.revenue,
+        )
+
+        if ob.total_order_book_cr > 0:
+            logger.info(
+                f"   Order Book: ₹{ob.total_order_book_cr:,.0f} Cr "
+                f"({ob.order_book_rating})"
+            )
+
+        # Price
+        price_data = self.pricer.fetch(symbol)
+
+        # Build result
+        result = FinancialResult(
+            company_name=company,
+            symbol=symbol,
+            bse_code=bse_code,
+            source=source,
+            filing_time=filing_time,
+            financials=fin,
+            order_book=ob,
+            price=price_data["price"],
+            market_cap_cr=price_data["market_cap_cr"],
+            pdf_link=pdf,
+        )
+
+        # Rate
+        result = self.rater.rate(result)
+
+        # Save
+        self.db.save(result)
+        self.db.mark_seen(h)
+
+        # TradingView + Alert
+        if result.star_rating >= 4:
+            self.tv.add_stock(result)   # ← AUTO TRADINGVIEW UPDATE
+            self._alert(result)
+            self._write_json()
+        elif result.star_rating == 3:
+            logger.info(
+                f"   → {result.rating_label} – Logged only."
+            )
+        else:
+            logger.info("   → Below threshold. Skipped.")
+
+    def _alert(self, r: FinancialResult):
+        self._count += 1
+        f = r.financials
+        ob = r.order_book
+
+        print(f"""
+╔══════════════════════════════════════════════════════════════╗
+║  🚨 ALPHA ALERT #{self._count}  –  {r.rating_label}
+╠══════════════════════════════════════════════════════════════╣
+║  {r.company_name} ({r.symbol})  [{r.source}]
+║  Quarter: {f.quarter}
+╠══════════════════════════════════════════════════════════════╣
+║  FINANCIALS
+║  Revenue : ₹{f.revenue:>10,.0f} Cr  (YoY {f.revenue_growth_yoy:>+6.1f}%)
+║  Profit  : ₹{f.net_profit:>10,.0f} Cr  (YoY {f.profit_growth_yoy:>+6.1f}%)
+║  OPM     : {f.opm_pct:>6.1f}%          (Δ {f.opm_change_bps:>+5.0f} bps)
+║  EPS     : ₹{f.eps_basic:>8.2f}
+╠══════════════════════════════════════════════════════════════╣
+║  ORDER BOOK
+║  Total   : ₹{ob.total_order_book_cr:>10,.0f} Cr
+║  New     : ₹{ob.new_orders_cr:>10,.0f} Cr
+║  O/R     : {ob.order_to_revenue_ratio:>5.1f}x  Visibility: {ob.revenue_visibility_years:.1f} yrs
+║  Rating  : {ob.order_book_rating}
+╠══════════════════════════════════════════════════════════════╣
+║  WHY EXCEPTIONAL: {r.why_exceptional}
+╠══════════════════════════════════════════════════════════════╣
+║  SWING SIGNAL : {r.gap_up_signal}
+║  ACTION       : {r.suggested_action}
+║  CONVICTION   : {r.conviction_level}
+║  PRICE        : ₹{r.price:,.2f}  |  MCap: ₹{r.market_cap_cr:,.0f} Cr
+╠══════════════════════════════════════════════════════════════╣
+║  📺 TradingView: {r.tv_symbol}
+║     Added to watchlist automatically ✅
+╚══════════════════════════════════════════════════════════════╝""")
+
+    def _write_json(self):
+        try:
+            alerts = self.db.get_top(min_rating=4, limit=50)
+            tv_summary = self.tv.get_watchlist_summary()
+            with open("latest_alerts.json", "w") as f:
+                json.dump({
+                    "status": "ok",
+                    "count": len(alerts),
+                    "last_updated": datetime.now().isoformat(),
+                    "tradingview": tv_summary,
+                    "alerts": alerts,
+                }, f, indent=2, default=str)
+        except Exception as e:
+            logger.error(f"JSON write: {e}")
+
+    # ---- API SERVER ----
+
+    def _start_api(self):
+        db_ref = self.db
+        tv_ref = self.tv
+
+        class H(BaseHTTPRequestHandler):
+            def do_GET(self):
+                path = self.path.split("?")[0]
+
+                if path == "/api/alerts":
+                    self._j(200, {
+                        "alerts": db_ref.get_top(4, 50)
+                    })
+                elif path == "/api/watchlist":
+                    self._j(200, tv_ref.get_watchlist_summary())
+                elif path == "/api/tv/5star":
+                    # Returns symbols ready to paste into TradingView
+                    syms = db_ref.get_tv_symbols(5)
+                    self._j(200, {
+                        "count": len(syms),
+                        "symbols": syms,
+                        "tradingview_import": "\n".join(syms)
+                    })
+                elif path == "/api/tv/4star":
+                    syms = db_ref.get_tv_symbols(4)
+                    self._j(200, {
+                        "count": len(syms),
+                        "symbols": syms,
+                        "tradingview_import": "\n".join(syms)
+                    })
+                elif path == "/api/status":
+                    self._j(200, {
+                        "status": "running",
+                        "version": "4.0",
+                        "tv_api_mode": tv_ref._api_mode,
+                    })
+                else:
+                    self._j(404, {
+                        "endpoints": [
+                            "/api/alerts",
+                            "/api/watchlist",
+                            "/api/tv/5star",
+                            "/api/tv/4star",
+                            "/api/status",
+                        ]
+                    })
+
+            def _j(self, code, data):
+                self.send_response(code)
+                self.send_header(
+                    "Content-Type", "application/json"
+                )
+                self.send_header(
+                    "Access-Control-Allow-Origin", "*"
+                )
+                self.end_headers()
+                self.wfile.write(
+                    json.dumps(
+                        data, indent=2, default=str
+                    ).encode()
+                )
+
+            def log_message(self, *a):
+                pass
+
+        HTTPServer(("0.0.0.0", Config.API_PORT), H).serve_forever()
+
+    # ---- STALE CLEANUP LOOP ----
+
+    def _cleanup_loop(self):
+        while self._running:
+            time.sleep(3600)  # hourly
+            self.tv.remove_stale_stocks(self.db)
+
+    # ---- START ----
+
+    def start(self):
+        self._running = True
+        self._print_banner()
+
+        threading.Thread(
+            target=self._nse_loop, daemon=True, name="NSE"
+        ).start()
+        threading.Thread(
+            target=self._bse_loop, daemon=True, name="BSE"
+        ).start()
+        threading.Thread(
+            target=self._start_api, daemon=True, name="API"
+        ).start()
+        threading.Thread(
+            target=self._cleanup_loop, daemon=True, name="Cleanup"
+        ).start()
+
+        logger.info(
+            "✅ All threads started. "
+            f"API: http://localhost:{Config.API_PORT}"
+        )
+
+        try:
+            while True:
+                time.sleep(120)
+                tv = self.tv.get_watchlist_summary()
+                print(
+                    f"\n📊 [{datetime.now().strftime('%H:%M')}] "
+                    f"Alerts: {self._count} | "
+                    f"TV 5★: {tv['five_star_count']} stocks | "
+                    f"TV 4★: {tv['four_star_count']} stocks"
+                )
+        except KeyboardInterrupt:
+            self._running = False
+            logger.info("🛑 Stopped.")
+
+    def _nse_loop(self):
+        logger.info("🟢 NSE Monitor running")
+        while self._running:
+            self.poll_nse()
+            time.sleep(Config.NSE_POLL_INTERVAL)
+
+    def _bse_loop(self):
+        logger.info("🟢 BSE Monitor running")
+        while self._running:
+            self.poll_bse()
+            time.sleep(Config.BSE_POLL_INTERVAL)
+
+    @staticmethod
+    def _bse_to_nse(bse_code: str, company: str) -> str:
+        overrides = {
+            "500325": "RELIANCE", "532540": "TCS",
+            "500180": "HDFCBANK", "532174": "ICICIBANK",
+            "500209": "INFY", "500112": "SBIN",
+        }
+        if bse_code in overrides:
+            return overrides[bse_code]
+        return (
+            company.upper()
+            .replace(" LIMITED", "")
+            .replace(" LTD", "")
+            .replace(" LTD.", "")
+            .replace(".", "")
+            .strip()[:15]
+        )
+
+    @staticmethod
+    def _print_banner():
+        print("""
+╔══════════════════════════════════════════════════════════════╗
+║       🚀 ALPHA SCANNER v4.0 – TRADINGVIEW EDITION 🚀       ║
+╠══════════════════════════════════════════════════════════════╣
+║                                                              ║
+║  ✅ Real quarterly parser (NSE XBRL + BSE + Screener)       ║
+║  ✅ Order book detection                                     ║
+║  ✅ Auto TradingView watchlist update                        ║
+║  ✅ Separate 5★ and 4★ watchlists                           ║
+║  ✅ Stale stock auto-removal after 30 days                   ║
+║                                                              ║
+║  TradingView Integration:                                    ║
+║  • FILE MODE  → watchlist_5star.txt / watchlist_4star.txt   ║
+║    (Import manually: Watchlist → ⋮ → Import Watchlist)      ║
+║  • API MODE   → Auto-push if TV_SESSION_ID is set           ║
+║                                                              ║
+║  API: http://localhost:8080                                  ║
+║  Endpoints: /api/alerts /api/watchlist                       ║
+║             /api/tv/5star /api/tv/4star /api/status         ║
+╚══════════════════════════════════════════════════════════════╝
+        """)
+
+
+# ============================================================
+# ENTRY POINT
+# ============================================================
+
+if __name__ == "__main__":
+    scanner = AlphaScanner()
+    scanner.start()
