@@ -1,0 +1,88 @@
+name: Alpha Scanner — NSE/BSE filings to 6MultiB
+
+on:
+  workflow_dispatch:
+    inputs:
+      lookback_days:
+        description: "Calendar days of exchange filings to check"
+        required: true
+        default: "1"
+        type: choice
+        options:
+          - "1"
+          - "2"
+          - "3"
+      max_filings_per_exchange:
+        description: "Maximum unseen result filings to scan per exchange"
+        required: true
+        default: "50"
+        type: choice
+        options:
+          - "25"
+          - "50"
+          - "100"
+      dry_run:
+        description: "Validate both TradingView accounts without changing watchlists"
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: alpha-scanner-6multib
+  cancel-in-progress: false
+
+jobs:
+  scan-and-update:
+    name: Scan fresh filings and update both TradingView accounts
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install scanner dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Restore scanner filing state
+        uses: actions/cache@v4
+        with:
+          path: state/alpha_v4.db
+          key: alpha-state-${{ runner.os }}-${{ github.run_id }}
+          restore-keys: |
+            alpha-state-${{ runner.os }}-
+
+      - name: Query new NSE/BSE filings and update 6MultiB
+        env:
+          TV_SESSIONID: ${{ secrets.TV_SESSIONID }}
+          TV_SESSIONID_SIGN: ${{ secrets.TV_SESSIONID_SIGN }}
+          TV_SESSIONID_2: ${{ secrets.TV_SESSIONID_2 }}
+          TV_SESSIONID_SIGN_2: ${{ secrets.TV_SESSIONID_SIGN_2 }}
+          TV_WATCHLIST_NAME: 6MultiB
+          TV_PRESERVE_EXISTING: "true"
+          TV_DRY_RUN: ${{ inputs.dry_run }}
+          SCAN_LOOKBACK_DAYS: ${{ inputs.lookback_days }}
+          MAX_FILINGS_PER_EXCHANGE: ${{ inputs.max_filings_per_exchange }}
+          ENABLE_ORDER_BOOK_LOOKUP: "false"
+          ENABLE_PRICE_LOOKUP: "false"
+        run: python alpha_scanner.py --once --require-tv-success
+
+      - name: Upload scanner report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: alpha-scanner-${{ github.run_id }}
+          path: output/
+          if-no-files-found: warn
+          retention-days: 14

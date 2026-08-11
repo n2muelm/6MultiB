@@ -22,7 +22,6 @@ import os
 import sys
 import json
 import math
-import base64
 import requests
 import numpy as np
 import pandas as pd
@@ -38,9 +37,8 @@ except Exception:
 RISK_APPETITE = int(os.environ.get("DEFAULT_RISK_PER_STOCK", 5000))
 WATCHLIST_NAME = os.environ.get("TV_WATCHLIST_NAME", "6MultiB")
 
-_DEFAULT_TG_TOKEN = base64.b64decode("ODc5OTg4ODk3NzpBQUZXd2hTSFZpQjZCRkpBWFU3UkY2VGdrd1A5ZjF5UU9haw==").decode()
-TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN") or _DEFAULT_TG_TOKEN
-TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID") or "616293710"
+TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN")
+TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID")
 
 # Oil / Petroleum / Refining Blacklist (Random News / Excise / OPEC Moves)
 OIL_BLACKLIST = {
@@ -68,15 +66,6 @@ def get_tradingview_accounts():
         sign_key = "TV_SESSIONID_SIGN" if idx == 1 else f"TV_SESSIONID_SIGN_{idx}"
         sid = os.environ.get(sid_key)
         sign = os.environ.get(sign_key)
-        
-        # Default Account 1 & Account 2 if env secrets unset
-        if idx == 1 and not sid:
-            sid = "v49hnstn8bsmwo812rhet2qa5xx0ebm9"
-            sign = "v3:VfS+ffp2JiFMmzHnMlk43qrWljM99NVHMaT9gNfearY="
-        elif idx == 2 and not sid:
-            sid = "1a24e9qd85n48jnxjntbeh7p18bb9ld4"
-            sign = "v3:C+W+ui2f/YE3dojqjiaIiGCyacc7a73rPIdOZpcf0b4="
-            
         if sid:
             accounts.append({
                 "label": f"TradingView Account {idx}",

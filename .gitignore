@@ -1,4 +1,12 @@
 __pycache__/
-*.pyc
+*.py[cod]
 .env
-results/*.json
+.env.*
+!.env.example
+*.log
+*.db
+*.db-*
+output/
+state/
+.pytest_cache/
+.DS_Store
