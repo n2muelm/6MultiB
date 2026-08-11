@@ -96,6 +96,12 @@ class Config:
     TV_SYNC_ON_ADD = os.environ.get("TV_SYNC_ON_ADD", "false").strip().lower() in {
         "1", "true", "yes", "on"
     }
+    TV_FORCE_SYNC = os.environ.get("TV_FORCE_SYNC", "false").strip().lower() in {
+        "1", "true", "yes", "on"
+    }
+    TV_SYNC_MAX_AGE_HOURS = max(
+        1, int(os.environ.get("TV_SYNC_MAX_AGE_HOURS", "6"))
+    )
 
     # Files / state
     OUTPUT_DIR = os.environ.get(
@@ -462,6 +468,21 @@ class TradingViewManager:
         if not best and not good:
             payload.append("###No qualifying quarterly results")
         return payload
+
+    def managed_fingerprint(self) -> str:
+        """Stable hash of scanner-managed symbols and their displayed details."""
+        symbols = sorted(self._watchlists[4] | self._watchlists[5])
+        content = {
+            "best": sorted(self._watchlists[5]),
+            "good": sorted(self._watchlists[4] - self._watchlists[5]),
+            "details": {
+                symbol: self._details.get(symbol, {}) for symbol in symbols
+            },
+        }
+        encoded = json.dumps(
+            content, sort_keys=True, separators=(",", ":"), default=str
+        ).encode("utf-8")
+        return hashlib.sha256(encoded).hexdigest()
 
     def sync(self, remove_symbols=None) -> list:
         """Update the exact 6MultiB list in every configured account."""
@@ -1555,6 +1576,10 @@ class Database:
                     hash TEXT PRIMARY KEY,
                     ts TEXT DEFAULT CURRENT_TIMESTAMP
                 );
+                CREATE TABLE IF NOT EXISTS metadata (
+                    key TEXT PRIMARY KEY,
+                    value TEXT NOT NULL
+                );
                 CREATE INDEX IF NOT EXISTS idx_star
                     ON results(star_rating DESC);
                 CREATE INDEX IF NOT EXISTS idx_ts
@@ -1571,6 +1596,22 @@ class Database:
         with self._lock:
             self.conn.execute(
                 "INSERT OR IGNORE INTO seen(hash) VALUES(?)", (h,)
+            )
+            self.conn.commit()
+
+    def get_metadata(self, key: str, default: str = "") -> str:
+        with self._lock:
+            row = self.conn.execute(
+                "SELECT value FROM metadata WHERE key=?", (key,)
+            ).fetchone()
+        return row[0] if row else default
+
+    def set_metadata(self, key: str, value: str):
+        with self._lock:
+            self.conn.execute(
+                "INSERT INTO metadata(key, value) VALUES(?, ?) "
+                "ON CONFLICT(key) DO UPDATE SET value=excluded.value",
+                (key, value),
             )
             self.conn.commit()
 
@@ -2102,11 +2143,50 @@ class AlphaScanner:
         self.tv.refresh_from_db(self.db)
         stale = self.tv.remove_stale_stocks(self.db)
         self._write_json()
-        tv_results = self.tv.sync(stale) if sync_tv else []
+
+        fingerprint = self.tv.managed_fingerprint()
+        previous_fingerprint = self.db.get_metadata("tv_fingerprint")
+        last_sync_raw = self.db.get_metadata("last_tv_sync_at")
+        periodic_sync_due = True
+        if last_sync_raw:
+            try:
+                last_sync = datetime.fromisoformat(last_sync_raw)
+                periodic_sync_due = (
+                    datetime.now(timezone.utc) - last_sync
+                    >= timedelta(hours=Config.TV_SYNC_MAX_AGE_HOURS)
+                )
+            except ValueError:
+                periodic_sync_due = True
+
+        tv_sync_required = bool(sync_tv) and (
+            Config.TV_DRY_RUN
+            or Config.TV_FORCE_SYNC
+            or fingerprint != previous_fingerprint
+            or periodic_sync_due
+        )
+        tv_results = self.tv.sync(stale) if tv_sync_required else []
+        if sync_tv and not tv_sync_required:
+            logger.info(
+                "TradingView sync skipped: managed watchlist is unchanged"
+            )
+
+        sync_succeeded = (
+            bool(tv_results)
+            and len(tv_results) == self.tv.configured_account_count
+            and all(item.get("ok") for item in tv_results)
+        )
+        if sync_succeeded and not Config.TV_DRY_RUN:
+            self.db.set_metadata("tv_fingerprint", fingerprint)
+            self.db.set_metadata(
+                "last_tv_sync_at", datetime.now(timezone.utc).isoformat()
+            )
+
         summary = {
             "alerts_this_run": self._count,
             "active_results": len(self.db.get_top(min_rating=4, limit=500)),
             "watchlist": self.tv.get_watchlist_summary(),
+            "tv_sync_required": tv_sync_required,
+            "tv_sync_skipped": bool(sync_tv) and not tv_sync_required,
             "tv_sync": tv_results,
         }
         logger.info(
@@ -2327,14 +2407,20 @@ def main(argv=None) -> int:
     print(json.dumps(summary, indent=2, default=str))
     if args.require_tv_success and not args.no_tv:
         expected = scanner.tv.configured_account_count
-        successes = sum(1 for item in summary["tv_sync"] if item.get("ok"))
-        if expected == 0 or successes != expected:
-            logger.error(
-                "TradingView requirement failed: %d/%d accounts succeeded",
-                successes,
-                expected,
-            )
+        if expected == 0:
+            logger.error("TradingView requirement failed: no accounts configured")
             return 2
+        if summary["tv_sync_required"]:
+            successes = sum(
+                1 for item in summary["tv_sync"] if item.get("ok")
+            )
+            if successes != expected:
+                logger.error(
+                    "TradingView requirement failed: %d/%d accounts succeeded",
+                    successes,
+                    expected,
+                )
+                return 2
     return 0
 
 

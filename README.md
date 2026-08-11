@@ -1,8 +1,9 @@
 # 6MultiB — Top Quarterly Results Scanner
 
-`6MultiB` watches the latest NSE and BSE financial-result filings, evaluates only
-the companies that filed, and updates the TradingView watchlist named `6MultiB`
-in both configured accounts.
+`6MultiB` runs 24x7 on a five-minute GitHub Actions schedule. It watches the
+latest NSE and BSE financial-result filings, evaluates only the companies that
+filed, and automatically updates the TradingView watchlist named `6MultiB` in
+both configured accounts.
 
 Its active output follows the **Top Quarterly Results** profile style:
 
@@ -32,6 +33,9 @@ The previous multibagger engine and workflows are retained under
    TradingView.
 9. Synchronizes the exact `6MultiB` list in TradingView account 1 and account 2,
    preserving symbols that were already present.
+10. Polls every five minutes, retries filings whose financial table is not yet
+    available, and skips TradingView writes when managed content is unchanged.
+11. Performs a safety resynchronization at least once every six hours.
 
 It does **not** crawl a stock universe, track general corporate developments,
 track PPT/concall price movement, run the old EMA/CANSLIM scanner, send Telegram
@@ -50,17 +54,32 @@ messages, make buy/sell recommendations, or place trades.
 
 All output is marked **for study purposes only**.
 
-## Run from GitHub Actions
+## 24x7 GitHub Actions operation
 
-Open **Actions → Alpha Scanner — NSE/BSE filings to 6MultiB → Run workflow**.
+The workflow runs at minutes `02, 07, 12, …, 57` of every hour, every day. Each
+scheduled run checks two calendar days of exchange filings and processes at most
+50 unseen result filings per exchange. Persistent cache state prevents previously
+handled filings from being rescanned.
 
-Inputs:
+GitHub Actions cron is **near-real-time**, not exchange-grade real-time: five
+minutes is GitHub's minimum interval and GitHub may occasionally delay a scheduled
+job. A dedicated always-on server is required for second-level polling.
+
+You can also open **Actions → Alpha Scanner — 24x7 NSE/BSE results to 6MultiB →
+Run workflow** for a manual run.
+
+Manual inputs:
 
 - `lookback_days`: 1, 2, or 3 calendar days of filings.
 - `max_filings_per_exchange`: safety limit for one run.
 - `dry_run`: verifies both TradingView sessions without writing.
 
-There is intentionally **no schedule**. The workflow runs manually only.
+Manual runs force a TradingView reconciliation. Scheduled runs write only when
+results change, plus one safety reconciliation every six hours.
+
+> **Actions usage:** a five-minute schedule starts up to 288 jobs per day. On a
+> private repository this can exceed included GitHub-hosted Actions minutes. A
+> self-hosted runner or small always-on server avoids that billing limitation.
 
 ## Required GitHub Actions secrets
 

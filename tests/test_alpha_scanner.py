@@ -147,6 +147,55 @@ class AlphaScannerTests(unittest.TestCase):
         financials.stock_pe = 12
         self.assertEqual(engine._valuation_label(financials), "Low valuation")
 
+    def test_unchanged_watchlist_skips_tv_write(self):
+        scanner = alpha.AlphaScanner()
+        scanner.poll_nse = lambda: None
+        scanner.poll_bse = lambda: None
+        scanner._write_json = lambda: None
+        scanner.tv._accounts = [{"label": "one"}, {"label": "two"}]
+        scanner.tv._api_mode = True
+        scanner.tv.refresh_from_db(scanner.db)
+        fingerprint = scanner.tv.managed_fingerprint()
+        scanner.db.set_metadata("tv_fingerprint", fingerprint)
+        scanner.db.set_metadata(
+            "last_tv_sync_at",
+            alpha.datetime.now(alpha.timezone.utc).isoformat(),
+        )
+        original_force = alpha.Config.TV_FORCE_SYNC
+        original_dry_run = alpha.Config.TV_DRY_RUN
+        alpha.Config.TV_FORCE_SYNC = False
+        alpha.Config.TV_DRY_RUN = False
+        scanner.tv.sync = lambda *_: self.fail("sync should have been skipped")
+        try:
+            summary = scanner.run_once(sync_tv=True)
+        finally:
+            alpha.Config.TV_FORCE_SYNC = original_force
+            alpha.Config.TV_DRY_RUN = original_dry_run
+            scanner.db.conn.close()
+        self.assertTrue(summary["tv_sync_skipped"])
+        self.assertFalse(summary["tv_sync_required"])
+
+    def test_database_metadata_round_trip(self):
+        database = alpha.Database()
+        self.assertEqual(database.get_metadata("missing"), "")
+        database.set_metadata("tv_fingerprint", "abc123")
+        self.assertEqual(database.get_metadata("tv_fingerprint"), "abc123")
+        database.conn.close()
+
+    def test_managed_fingerprint_changes_with_details(self):
+        manager = alpha.TradingViewManager()
+        manager._watchlists = {5: {"NSE:ABC"}, 4: {"NSE:ABC"}}
+        manager._details = {
+            "NSE:ABC": {
+                "result": "Best Results",
+                "price": 100,
+                "valuation": "Low valuation",
+            }
+        }
+        before = manager.managed_fingerprint()
+        manager._details["NSE:ABC"]["price"] = 101
+        self.assertNotEqual(before, manager.managed_fingerprint())
+
     def test_only_manual_existing_symbols_are_preserved(self):
         existing = [
             "###ALPHA SCANNER",
