@@ -125,6 +125,7 @@ class Config:
     )
     TV_FILE_5STAR = os.path.join(OUTPUT_DIR, "watchlist_5star.txt")
     TV_FILE_4STAR = os.path.join(OUTPUT_DIR, "watchlist_4star.txt")
+    TV_FILE_3STAR = os.path.join(OUTPUT_DIR, "watchlist_3star.txt")
     TV_FILE_ALL = os.path.join(OUTPUT_DIR, "watchlist_6MultiB.txt")
     LATEST_ALERTS_PATH = os.path.join(OUTPUT_DIR, "latest_alerts.json")
     OUTCOME_REPORT_PATH = os.path.join(OUTPUT_DIR, "outcome_calibration.json")
@@ -180,6 +181,12 @@ logging.basicConfig(
     ],
 )
 logger = logging.getLogger("AlphaV4")
+
+
+def display_stars(internal_rating: int, exceptional: bool = False) -> str:
+    """Map internal 3/4/5 ratings to compact one/two/three-star narration."""
+    count = max(0, min(3, int(internal_rating) - 2))
+    return ("⭐️" * count) + ("✅" if exceptional and count == 3 else "")
 
 
 # ============================================================
@@ -261,6 +268,7 @@ class FinancialResult:
     profile_cautions: List[str] = field(default_factory=list)
     profile_remark: str = ""
     trigger_type: str = "RESULT"
+    exceptional_result: bool = False
     data_confidence: int = 0
     data_confidence_grade: str = ""
     confidence_issues: List[str] = field(default_factory=list)
@@ -277,7 +285,7 @@ class TradingViewManager:
     def __init__(self):
         self._accounts = self._load_accounts()
         self._api_mode = bool(self._accounts)
-        self._watchlists = {5: set(), 4: set()}
+        self._watchlists = {5: set(), 4: set(), 3: set()}
         self._details = {}
         self._load_existing()
         if self._api_mode:
@@ -332,6 +340,21 @@ class TradingViewManager:
         )
         return f"{observed.day}{months[observed.month - 1]}"
 
+    @staticmethod
+    def _entry_is_exceptional(entry: dict, rating: int) -> bool:
+        if rating < 5 or int(entry.get("data_confidence") or 0) < 85:
+            return False
+        financials = entry.get("financials") or {}
+        sales = float(financials.get("sales_growth_pct") or 0)
+        profit = float(financials.get("profit_growth_pct") or 0)
+        margin = float(financials.get("margin_change_bps") or 0)
+        return (
+            (sales >= 50 and profit >= 200)
+            or (sales >= 20 and profit >= 500)
+            or (sales >= 100 and profit >= 100)
+            or (margin >= 1000 and profit >= 200)
+        )
+
     def _new_session(self, account: dict) -> requests.Session:
         session = requests.Session()
         session.headers.update({
@@ -364,14 +387,20 @@ class TradingViewManager:
         if result.star_rating == 5:
             self._watchlists[5].add(tv_symbol)
             self._watchlists[4].add(tv_symbol)
+            self._watchlists[3].add(tv_symbol)
         elif result.star_rating == 4:
             self._watchlists[4].add(tv_symbol)
+            self._watchlists[3].add(tv_symbol)
+        elif result.star_rating == 3:
+            self._watchlists[3].add(tv_symbol)
         self._details[tv_symbol] = {
             "result": result.profile_result,
             "valuation": result.valuation_label,
             "recognized_at": datetime.now(timezone.utc).isoformat(),
             "recognized_on": result.recognized_on,
-            "importance": f"{result.star_rating}⭐",
+            "importance": display_stars(
+                result.star_rating, result.exceptional_result
+            ),
             "confidence": result.data_confidence,
             "confidence_grade": result.data_confidence_grade,
             "trigger_type": result.trigger_type,
@@ -500,7 +529,7 @@ class TradingViewManager:
         available_symbols = self._tradingview_available(entries.keys())
         if available_symbols is None:
             available_symbols = set(entries.keys())
-        self._watchlists = {5: set(), 4: set()}
+        self._watchlists = {5: set(), 4: set(), 3: set()}
         self._details = {}
         for stored_symbol, entry in entries.items():
             symbol = stored_symbol
@@ -540,8 +569,12 @@ class TradingViewManager:
             if rating >= 5:
                 self._watchlists[5].add(symbol)
                 self._watchlists[4].add(symbol)
+                self._watchlists[3].add(symbol)
             elif rating >= 4:
                 self._watchlists[4].add(symbol)
+                self._watchlists[3].add(symbol)
+            elif rating >= 3:
+                self._watchlists[3].add(symbol)
             else:
                 continue
             profile = dict(entry.get("profile") or {})
@@ -553,7 +586,19 @@ class TradingViewManager:
                 profile.get("recognized_on")
                 or self.recognition_date_label(profile["recognized_at"])
             )
-            profile["importance"] = f"{rating}⭐"
+            exceptional = bool(
+                entry.get("exceptional_result")
+                or profile.get("exceptional")
+                or self._entry_is_exceptional(entry, rating)
+            )
+            if exceptional:
+                profile["result"] = "Exceptional Results"
+                profile["exceptional"] = True
+            elif rating == 3 and profile.get("result") in {
+                "Not selected", "", None
+            }:
+                profile["result"] = "Improving Results"
+            profile["importance"] = display_stars(rating, exceptional)
             self._details[symbol] = profile
         self._update_files()
 
@@ -562,6 +607,7 @@ class TradingViewManager:
         for symbol in stale:
             self._watchlists[5].discard(symbol)
             self._watchlists[4].discard(symbol)
+            self._watchlists[3].discard(symbol)
             self._details.pop(symbol, None)
         if stale:
             self._update_files()
@@ -575,16 +621,24 @@ class TradingViewManager:
             "good_results_count": len(
                 self._watchlists[4] - self._watchlists[5]
             ),
+            "improving_results_count": len(
+                self._watchlists[3] - self._watchlists[4]
+            ),
             "five_star_count": len(self._watchlists[5]),
             "four_star_count": len(self._watchlists[4] - self._watchlists[5]),
-            "total_count": len(self._watchlists[4] | self._watchlists[5]),
+            "three_star_count": len(self._watchlists[3] - self._watchlists[4]),
+            "total_count": len(self._watchlists[3]),
             "five_star_symbols": sorted(self._watchlists[5]),
             "four_star_symbols": sorted(
                 self._watchlists[4] - self._watchlists[5]
             ),
+            "three_star_symbols": sorted(
+                self._watchlists[3] - self._watchlists[4]
+            ),
             "files": {
                 "5star": Config.TV_FILE_5STAR,
                 "4star": Config.TV_FILE_4STAR,
+                "3star": Config.TV_FILE_3STAR,
                 "all": Config.TV_FILE_ALL,
             },
             "api_mode": self._api_mode,
@@ -606,8 +660,13 @@ class TradingViewManager:
                 "TOP QUARTERLY RESULTS - GOOD RESULTS",
             )
             self._write_watchlist_file(
+                Config.TV_FILE_3STAR,
+                self._watchlists[3] - self._watchlists[4],
+                "TOP QUARTERLY RESULTS - WATCH RESULTS",
+            )
+            self._write_watchlist_file(
                 Config.TV_FILE_ALL,
-                self._watchlists[4] | self._watchlists[5],
+                self._watchlists[3],
                 f"TOP QUARTERLY RESULTS - {Config.TV_WATCHLIST_NAME}",
             )
         except Exception as exc:
@@ -624,7 +683,11 @@ class TradingViewManager:
                 timestamp = observed.timestamp()
             except (TypeError, ValueError):
                 timestamp = 0.0
-            importance = 5 if symbol in self._watchlists[5] else 4
+            importance = (
+                5 if symbol in self._watchlists[5]
+                else 4 if symbol in self._watchlists[4]
+                else 3
+            )
             return timestamp, importance, symbol
 
         return sorted(symbols, key=sort_key, reverse=True)
@@ -641,6 +704,7 @@ class TradingViewManager:
         for rating, filepath in (
             (5, Config.TV_FILE_5STAR),
             (4, Config.TV_FILE_4STAR),
+            (3, Config.TV_FILE_3STAR),
         ):
             if not os.path.exists(filepath):
                 continue
@@ -658,8 +722,12 @@ class TradingViewManager:
         recognized_on = (
             detail.get("recognized_on") or self.recognition_date_label()
         )
-        importance = detail.get("importance") or (
-            "5⭐" if symbol in self._watchlists[5] else "4⭐"
+        exceptional = bool(detail.get("exceptional"))
+        importance = detail.get("importance") or display_stars(
+            5 if symbol in self._watchlists[5]
+            else 4 if symbol in self._watchlists[4]
+            else 3,
+            exceptional,
         )
         trigger_type = str(detail.get("trigger_type") or "RESULT").upper()
         parts = [recognized_on, importance]
@@ -684,9 +752,7 @@ class TradingViewManager:
 
     def _managed_payload(self) -> list:
         now_ist = datetime.now(ZoneInfo("Asia/Kolkata"))
-        ranked = self._symbols_newest_first(
-            self._watchlists[4] | self._watchlists[5]
-        )
+        ranked = self._symbols_newest_first(self._watchlists[3])
         payload = [
             f"###Top Quarterly Results • Updated: "
             f"{now_ist.strftime('%d.%m.%y %H:%M')} IST"
@@ -700,10 +766,11 @@ class TradingViewManager:
 
     def managed_fingerprint(self) -> str:
         """Stable hash of scanner-managed symbols and their displayed details."""
-        symbols = sorted(self._watchlists[4] | self._watchlists[5])
+        symbols = sorted(self._watchlists[3])
         content = {
             "best": sorted(self._watchlists[5]),
             "good": sorted(self._watchlists[4] - self._watchlists[5]),
+            "watch": sorted(self._watchlists[3] - self._watchlists[4]),
             "details": {
                 symbol: self._details.get(symbol, {}) for symbol in symbols
             },
@@ -771,7 +838,7 @@ class TradingViewManager:
                 raise RuntimeError("TradingView response did not contain a list id")
 
             existing = target.get("symbols") or []
-            active = self._watchlists[4] | self._watchlists[5]
+            active = self._watchlists[3]
             preserved = []
             if Config.TV_PRESERVE_EXISTING:
                 manual_symbols = self._manual_existing_symbols(existing)
@@ -2005,10 +2072,37 @@ class AlphaRatingEngine:
 
     def _add_profile_details(self, result: FinancialResult):
         financials = result.financials
-        if result.star_rating >= 5:
+        exceptional = (
+            result.star_rating >= 5
+            and result.data_confidence >= 85
+            and (
+                (
+                    financials.revenue_growth_yoy >= 50
+                    and financials.profit_growth_yoy >= 200
+                )
+                or (
+                    financials.revenue_growth_yoy >= 20
+                    and financials.profit_growth_yoy >= 500
+                )
+                or (
+                    financials.revenue_growth_yoy >= 100
+                    and financials.profit_growth_yoy >= 100
+                )
+                or (
+                    financials.opm_change_bps >= 1000
+                    and financials.profit_growth_yoy >= 200
+                )
+            )
+        )
+        result.exceptional_result = exceptional
+        if exceptional:
+            result.profile_result = "Exceptional Results"
+        elif result.star_rating >= 5:
             result.profile_result = "Best Results"
         elif result.star_rating >= 4:
             result.profile_result = "Good Results"
+        elif result.star_rating >= 3:
+            result.profile_result = "Improving Results"
         else:
             result.profile_result = "Not selected"
 
@@ -2203,7 +2297,7 @@ class Database:
         with self._lock:
             rows = self.conn.execute(
                 "SELECT tv_symbol, MAX(star_rating) FROM results "
-                "WHERE star_rating >= 4 AND tv_symbol != '' "
+                "WHERE star_rating >= 3 AND tv_symbol != '' "
                 "AND created_at >= ? GROUP BY tv_symbol",
                 (cutoff,),
             ).fetchall()
@@ -2217,7 +2311,7 @@ class Database:
         with self._lock:
             rows = self.conn.execute(
                 "SELECT tv_symbol, full_json, created_at FROM results "
-                "WHERE star_rating >= 4 AND tv_symbol != '' "
+                "WHERE star_rating >= 3 AND tv_symbol != '' "
                 "AND created_at >= ? ORDER BY created_at DESC",
                 (cutoff,),
             ).fetchall()
@@ -2293,7 +2387,7 @@ class Database:
         with self._lock:
             rows = self.conn.execute(
                 "SELECT tv_symbol FROM results "
-                "WHERE star_rating >= 4 AND tv_symbol != '' "
+                "WHERE star_rating >= 3 AND tv_symbol != '' "
                 "GROUP BY tv_symbol HAVING MAX(created_at) < ?",
                 (cutoff,),
             ).fetchall()
@@ -2312,6 +2406,7 @@ class Database:
             "filing_time": r.filing_time,
             "tv_symbol": r.tv_symbol,
             "trigger_type": r.trigger_type,
+            "exceptional_result": r.exceptional_result,
             "data_confidence": r.data_confidence,
             "data_confidence_grade": r.data_confidence_grade,
             "confidence_issues": r.confidence_issues,
@@ -2347,7 +2442,10 @@ class Database:
             },
             "profile": {
                 "result": r.profile_result,
-                "importance": f"{r.star_rating}⭐",
+                "importance": display_stars(
+                    r.star_rating, r.exceptional_result
+                ),
+                "exceptional": r.exceptional_result,
                 "recognized_on": r.recognized_on,
                 "trigger_type": r.trigger_type,
                 "confidence": r.data_confidence,
@@ -2603,7 +2701,7 @@ class AlphaScanner:
                 logger.info("Order announcement for %s lacks executable amount/status", symbol)
                 self.db.mark_seen(event_hash)
                 continue
-            if signal.stars < 4:
+            if signal.stars < 3:
                 logger.info(
                     "Order signal below threshold: %s %s %d⭐",
                     symbol, signal.status, signal.stars,
@@ -2813,7 +2911,7 @@ class AlphaScanner:
             if not signal:
                 self.db.mark_seen(event_hash)
                 continue
-            if signal.stars < 4:
+            if signal.stars < 3:
                 logger.info(
                     "BSE order below threshold: %s %s %d⭐",
                     bse_code, signal.status, signal.stars,
@@ -2981,18 +3079,18 @@ class AlphaScanner:
         result = self.rater.rate(result)
         result.tv_symbol = (
             self.tv.resolve_tv_symbol(result)
-            if result.star_rating >= 4 else self.tv._make_tv_symbol(result)
+            if result.star_rating >= 3 else self.tv._make_tv_symbol(result)
         )
 
         # Save. A qualified result without a live TradingView ticker remains
         # unseen so a later run can retry after exchange/symbol activation.
         self.db.save(result)
-        if result.star_rating >= 4 and not result.tv_symbol:
+        if result.star_rating >= 3 and not result.tv_symbol:
             logger.warning(
                 "   → Qualified result waiting for a live TradingView ticker"
             )
             return
-        if result.star_rating >= 4:
+        if result.star_rating >= 3:
             OutcomeLedger.register_event(
                 self.db.conn,
                 result,
@@ -3002,15 +3100,11 @@ class AlphaScanner:
         self.db.mark_seen(h)
 
         # TradingView + Alert
-        if result.star_rating >= 4:
+        if result.star_rating >= 3:
             self.tv.add_stock(result)
             self._alert(result)
             self._send_telegram_alert(result)
             self._write_json()
-        elif result.star_rating == 3:
-            logger.info(
-                f"   → {result.rating_label} – Logged only."
-            )
         else:
             logger.info("   → Below threshold. Skipped.")
 
@@ -3039,9 +3133,12 @@ class AlphaScanner:
         price_text = (
             f"₹{result.price:,.2f}" if result.price else "CMP unavailable"
         )
+        importance = display_stars(
+            result.star_rating, result.exceptional_result
+        )
         lines = [
             "🏆 6MultiB • Results & Order Intelligence",
-            f"{result.recognized_on} • {result.star_rating}⭐ • "
+            f"{result.recognized_on} • {importance} • "
             f"{result.profile_result}",
             f"{result.tv_symbol} • {result.company_name}",
             f"{price_text} • {result.valuation_label}",
@@ -3089,7 +3186,7 @@ class AlphaScanner:
 
     def _write_json(self):
         try:
-            alerts = self.db.get_top(min_rating=4, limit=50)
+            alerts = self.db.get_top(min_rating=3, limit=50)
             tv_summary = self.tv.get_watchlist_summary()
             with open(Config.LATEST_ALERTS_PATH, "w", encoding="utf-8") as f:
                 json.dump({
@@ -3112,7 +3209,7 @@ class AlphaScanner:
         self.poll_bse()
         self.tv.refresh_from_db(self.db)
         stale = self.tv.remove_stale_stocks(self.db)
-        active_symbols = self.tv._watchlists[4] | self.tv._watchlists[5]
+        active_symbols = self.tv._watchlists[3]
         self.db.backfill_outcome_events(Config.WATCHLIST_EXPIRY_DAYS)
         quotes = self.tv.tradingview_quotes(active_symbols | {"NSE:NIFTY"})
         OutcomeLedger.snapshot(
@@ -3164,7 +3261,7 @@ class AlphaScanner:
 
         summary = {
             "alerts_this_run": self._count,
-            "active_results": len(self.db.get_top(min_rating=4, limit=500)),
+            "active_results": len(self.db.get_top(min_rating=3, limit=500)),
             "watchlist": self.tv.get_watchlist_summary(),
             "tv_sync_required": tv_sync_required,
             "tv_sync_skipped": bool(sync_tv) and not tv_sync_required,
@@ -3189,7 +3286,7 @@ class AlphaScanner:
 
                 if path == "/api/alerts":
                     self._j(200, {
-                        "alerts": db_ref.get_top(4, 50)
+                        "alerts": db_ref.get_top(3, 50)
                     })
                 elif path == "/api/watchlist":
                     self._j(200, tv_ref.get_watchlist_summary())
@@ -3210,6 +3307,13 @@ class AlphaScanner:
                         "symbols": syms,
                         "tradingview_import": "\n".join(syms)
                     })
+                elif path == "/api/tv/3star":
+                    syms = db_ref.get_tv_symbols(3)
+                    self._j(200, {
+                        "count": len(syms),
+                        "symbols": syms,
+                        "tradingview_import": "\n".join(syms)
+                    })
                 elif path == "/api/status":
                     self._j(200, {
                         "status": "running",
@@ -3225,6 +3329,7 @@ class AlphaScanner:
                             "/api/outcomes",
                             "/api/tv/5star",
                             "/api/tv/4star",
+                            "/api/tv/3star",
                             "/api/status",
                         ]
                     })

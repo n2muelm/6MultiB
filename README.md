@@ -9,9 +9,10 @@ Its active output follows the **Top Quarterly Results** profile style:
 
 - Stock name and TradingView symbol
 - Filter-recognition date in compact IST format, such as `11Aug`
-- Importance as `5⭐` or `4⭐`
+- Compact importance mapping: internal 3 → `⭐️`, 4 → `⭐️⭐️`, 5 → `⭐️⭐️⭐️`
 - Current market price (CMP)
-- `Best Results` or `Good Results`
+- `Improving Results`, `Good Results`, `Best Results`, or highlighted
+  `⭐️⭐️⭐️✅ Exceptional Results`
 - `Low`, `Fair`, `High`, `Over`, or `N/A` valuation
 - Material cautions such as falling OPM, operating profit, cash flow, or promoter
   holding
@@ -30,8 +31,8 @@ The previous multibagger engine and workflows are retained under
    instead of waiting for the secondary table to update.
 5. Compares sales, operating profit, OPM, net profit and EPS with the comparable
    year-ago period.
-6. Shortlists strong results using the scanner's internal 4-star/5-star rules,
-   exposed as `Good Results` and `Best Results`.
+6. Keeps internal 3/4/5 ratings while hiding internal 1/2 ratings. Watchlist
+   narration displays them compactly as one/two/three stars.
 7. Reads CMP, P/E, market cap, operating cash flow and promoter holding from the
    same company page.
 8. Validates every ticker against TradingView before saving it. If an NSE symbol
@@ -41,13 +42,13 @@ The previous multibagger engine and workflows are retained under
    `505504` → `BSE:GHVINFRA`) so BSE-only stocks display correctly.
 10. Uses one compact TradingView header in 24-hour IST format, for example
    `Top Quarterly Results • Updated: 11.08.26 14:34 IST`, followed immediately
-   by profile-style stock comments such as `11Aug • 5⭐ • Best Results`.
+   by profile-style stock comments such as `11Aug • ⭐️⭐️⭐️ • Best Results`.
 11. Orders scanner results by recognition time: newly detected symbols go to the
     top and older symbols move down; explicitly preserved symbols remain below.
 12. Retains qualifying symbols for up to ten years instead of dropping recent
     history after 30 days; TradingView capacity is used as the practical limit.
 13. Synchronizes the exact `6MultiB` list in TradingView account 1 and account 2.
-14. Sends an instant Telegram alert for every newly qualified 4⭐ or 5⭐ result.
+14. Sends an instant Telegram alert for every newly qualified internal 3/4/5 result.
 15. Polls every five minutes, retries unavailable data/tickers, and performs a
     safety TradingView reconciliation at least once every six hours.
 
@@ -57,8 +58,11 @@ recommendations, or place trades.
 
 ## Result and valuation labels
 
-- Internal 5-star qualification → `Best Results`
-- Internal 4-star qualification → `Good Results`
+- Internal 3-star qualification → `⭐️ • Improving Results`
+- Internal 4-star qualification → `⭐️⭐️ • Good Results`
+- Internal 5-star qualification → `⭐️⭐️⭐️ • Best Results`
+- Multi-fold, high-confidence internal 5-star combination →
+  `⭐️⭐️⭐️✅ • Exceptional Results`
 - P/E unavailable → `Valuation N/A`
 - Valuation otherwise uses P/E plus a conservative growth-adjusted P/E ratio:
   - `Low valuation`: P/E ≤ 15 or growth-adjusted ratio ≤ 0.50
@@ -72,15 +76,15 @@ All output is marked **for study purposes only**.
 
 - Every result receives field-level completeness checks and an overall `A/B/C/D`
   confidence grade.
-- A definitive 5⭐ requires confidence ≥85%; 4⭐ requires confidence ≥75%.
-  Lower-confidence candidates are automatically capped pending better data.
+- A definitive internal 5 rating requires confidence ≥85%; internal 4 requires
+  confidence ≥75%. Lower-confidence candidates are automatically capped.
 - OPM is arithmetically reconciled against operating profit and revenue; OCR
   anomalies create explicit issues rather than silently increasing confidence.
 - Each qualified event is recorded in a point-in-time ledger. Daily snapshots
   calculate D1/D5/D10/D20 return, NIFTY-relative excess return, and feed a
   calibration report.
 - Star thresholds are not statistically changed until at least 100 events exist
-  in both the 4⭐ and 5⭐ tiers.
+  in each internal 3/4/5 tier.
 
 ## Order-book intelligence
 
@@ -88,8 +92,8 @@ Order ratings are separate from result ratings. The engine extracts contract
 status, value, execution period, customer class and annualized revenue impact.
 Status caps prevent an MoU (maximum 2⭐) or L1 bid (maximum 3⭐) from being treated
 like a signed contract. Missing margin, customer, payment/working-capital terms or
-execution period are shown as cautions. Only 4⭐/5⭐ confirmed order signals enter
-6MultiB.
+execution period are shown as cautions. Internal 3/4/5 order signals enter 6MultiB
+with their exact status visible; an L1 signal remains capped at the one-star display.
 
 ## Paper-trade outcome model
 

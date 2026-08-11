@@ -125,7 +125,8 @@ class AlphaScannerTests(unittest.TestCase):
         )
         result = alpha.AlphaRatingEngine().rate(result)
         self.assertEqual(result.star_rating, 5)
-        self.assertEqual(result.profile_result, "Best Results")
+        self.assertEqual(result.profile_result, "Exceptional Results")
+        self.assertTrue(result.exceptional_result)
         self.assertEqual(result.valuation_label, "Valuation N/A")
 
         database = alpha.Database()
@@ -135,18 +136,50 @@ class AlphaScannerTests(unittest.TestCase):
         )
         database.conn.close()
 
+    def test_compact_star_mapping_and_three_star_inclusion(self):
+        self.assertEqual(alpha.display_stars(3), "⭐️")
+        self.assertEqual(alpha.display_stars(4), "⭐️⭐️")
+        self.assertEqual(alpha.display_stars(5), "⭐️⭐️⭐️")
+        self.assertEqual(alpha.display_stars(5, True), "⭐️⭐️⭐️✅")
+
+        financials = alpha.QuarterlyNumbers(
+            revenue=125,
+            revenue_prev_year=100,
+            net_profit=14,
+            net_profit_prev_year=10,
+            operating_profit=25,
+            operating_profit_prev_year=20,
+            opm_pct=20,
+            opm_prev_year=20,
+            revenue_growth_yoy=25,
+            profit_growth_yoy=40,
+            period_end="Jun 2026",
+            parse_source="SCREENER",
+            parsed_successfully=True,
+        )
+        result = alpha.AlphaRatingEngine().rate(
+            alpha.FinancialResult(
+                company_name="Three Star Ltd",
+                symbol="THREESTAR",
+                financials=financials,
+            )
+        )
+        self.assertEqual(result.star_rating, 3)
+        self.assertEqual(result.profile_result, "Improving Results")
+
     def test_watchlist_payload_puts_newest_result_first(self):
         manager = alpha.TradingViewManager()
         manager._watchlists = {
             5: {"NSE:FIVE"},
             4: {"NSE:FIVE", "BSE:400001"},
+            3: {"NSE:FIVE", "BSE:400001"},
         }
         manager._details = {
             "NSE:FIVE": {
                 "result": "Best Results",
                 "recognized_on": "11Aug",
                 "recognized_at": "2026-08-11T10:00:00+00:00",
-                "importance": "5⭐",
+                "importance": "⭐️⭐️⭐️",
                 "price": 100,
                 "valuation": "Low valuation",
                 "cautions": [],
@@ -155,7 +188,7 @@ class AlphaScannerTests(unittest.TestCase):
                 "result": "Good Results",
                 "recognized_on": "11Aug",
                 "recognized_at": "2026-08-11T11:00:00+00:00",
-                "importance": "4⭐",
+                "importance": "⭐️⭐️",
                 "price": 50,
                 "valuation": "Fair valuation",
                 "cautions": ["OPM down 200 bps"],
@@ -172,11 +205,11 @@ class AlphaScannerTests(unittest.TestCase):
         self.assertFalse(any("For study purposes only" in x for x in payload))
         self.assertFalse(any("LATEST RESULTS" in x for x in payload))
         self.assertIn(
-            "###11Aug • 5⭐ • Best Results • CMP ₹100 • Low valuation",
+            "###11Aug • ⭐️⭐️⭐️ • Best Results • CMP ₹100 • Low valuation",
             payload,
         )
         self.assertIn(
-            "###11Aug • 4⭐ • Good Results • CMP ₹50 • Fair valuation • "
+            "###11Aug • ⭐️⭐️ • Good Results • CMP ₹50 • Fair valuation • "
             "Caution: OPM down 200 bps",
             payload,
         )
@@ -294,7 +327,9 @@ class AlphaScannerTests(unittest.TestCase):
 
     def test_managed_fingerprint_changes_with_details(self):
         manager = alpha.TradingViewManager()
-        manager._watchlists = {5: {"NSE:ABC"}, 4: {"NSE:ABC"}}
+        manager._watchlists = {
+            5: {"NSE:ABC"}, 4: {"NSE:ABC"}, 3: {"NSE:ABC"}
+        }
         manager._details = {
             "NSE:ABC": {
                 "result": "Best Results",
@@ -408,7 +443,7 @@ class AlphaScannerTests(unittest.TestCase):
             alpha.Config.TELEGRAM_BOT_TOKEN = old_token
             alpha.Config.TELEGRAM_CHAT_ID = old_chat
             scanner.db.conn.close()
-        self.assertIn("11Aug • 5⭐ • Best Results", message)
+        self.assertIn("11Aug • ⭐️⭐️⭐️ • Best Results", message)
         self.assertIn("NSE:EXAMPLE • Example Ltd", message)
 
     def test_bse_scrip_code_is_replaced_by_canonical_ticker(self):

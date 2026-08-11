@@ -419,7 +419,7 @@ class OutcomeLedger:
     @staticmethod
     def calibration_report(conn) -> Dict[str, Any]:
         report: Dict[str, Any] = {"status": "collecting", "minimum_samples_per_tier": 100, "tiers": {}}
-        for stars in (4, 5):
+        for stars in (3, 4, 5):
             events = conn.execute("SELECT event_id FROM event_ledger WHERE initial_stars=?", (stars,)).fetchall()
             tier: Dict[str, Any] = {"events": len(events), "horizons": {}}
             for horizon in OutcomeLedger.HORIZONS:
@@ -443,7 +443,7 @@ class OutcomeLedger:
                     "mean_excess_pct": round(statistics.mean(excess), 2) if excess else None,
                 }
             report["tiers"][str(stars)] = tier
-        if all(report["tiers"][str(stars)]["events"] >= 100 for stars in (4, 5)):
+        if all(report["tiers"][str(stars)]["events"] >= 100 for stars in (3, 4, 5)):
             report["status"] = "ready_for_review"
         return report
 
