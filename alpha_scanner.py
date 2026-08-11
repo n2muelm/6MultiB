@@ -783,7 +783,11 @@ class TradingViewManager:
         """Preserve manual items, not symbols managed by an earlier scan."""
         managed_markers = {"###ALPHA SCANNER", "###TOP QUARTERLY RESULTS"}
         has_managed_section = any(
-            isinstance(item, str) and item.strip().upper() in managed_markers
+            isinstance(item, str)
+            and any(
+                item.strip().upper().startswith(marker)
+                for marker in managed_markers
+            )
             for item in existing
         )
         preserve_section = not has_managed_section

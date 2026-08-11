@@ -317,6 +317,15 @@ class AlphaScannerTests(unittest.TestCase):
             alpha.TradingViewManager._manual_existing_symbols(["NSE:LEGACY"]),
             ["NSE:LEGACY"],
         )
+        merged_header = [
+            "###Top Quarterly Results • Updated: 11.08.26 14:34 IST",
+            "###11Aug • 5⭐ • Best Results",
+            "NSE:OLD_MANAGED",
+        ]
+        self.assertEqual(
+            alpha.TradingViewManager._manual_existing_symbols(merged_header),
+            [],
+        )
 
     def test_numeric_bse_database_symbol_is_migrated(self):
         financials = alpha.QuarterlyNumbers(parsed_successfully=True)
