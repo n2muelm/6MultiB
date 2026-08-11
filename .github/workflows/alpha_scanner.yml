@@ -1,10 +1,9 @@
 name: Alpha Scanner — 24x7 NSE/BSE results to 6MultiB
 
 on:
-  # GitHub-hosted cron has a five-minute minimum. Offset from minute 0 to
-  # reduce peak-time scheduling delays.
+  # GitHub-hosted cron has a five-minute minimum.
   schedule:
-    - cron: "2-59/5 * * * *"
+    - cron: "*/5 * * * *"
   workflow_dispatch:
     inputs:
       lookback_days:

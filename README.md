@@ -56,8 +56,8 @@ All output is marked **for study purposes only**.
 
 ## 24x7 GitHub Actions operation
 
-The workflow runs at minutes `02, 07, 12, …, 57` of every hour, every day. Each
-scheduled run checks two calendar days of exchange filings and processes at most
+The workflow runs every five minutes, every hour, every day. Each scheduled run
+checks two calendar days of exchange filings and processes at most
 50 unseen result filings per exchange. Persistent cache state prevents previously
 handled filings from being rescanned.
 
