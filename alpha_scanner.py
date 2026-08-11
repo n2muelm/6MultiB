@@ -2013,6 +2013,45 @@ class AlphaScanner:
         t = text.lower()
         return any(k in t for k in self.RESULT_KEYWORDS)
 
+    @staticmethod
+    def _matches_announced_period(
+        financials: QuarterlyNumbers, announcement_text: str
+    ) -> bool:
+        """Reject a lagging Screener table when the exchange names a newer period."""
+        match = re.search(
+            r"(?:period|quarter|year)\s+ended\s+"
+            r"([A-Za-z]{3,9})\s+(\d{1,2}),?\s+(\d{4})",
+            announcement_text,
+            re.IGNORECASE,
+        )
+        if not match:
+            return True
+        expected = None
+        for month_format in ("%b %d %Y", "%B %d %Y"):
+            try:
+                expected = datetime.strptime(
+                    f"{match.group(1)} {match.group(2)} {match.group(3)}",
+                    month_format,
+                )
+                break
+            except ValueError:
+                continue
+        if expected is None:
+            return True
+
+        actual = None
+        for actual_format in ("%b %Y", "%B %Y", "%d-%b-%Y", "%Y-%m-%d"):
+            try:
+                actual = datetime.strptime(
+                    financials.period_end.strip(), actual_format
+                )
+                break
+            except (AttributeError, ValueError):
+                continue
+        if actual is None:
+            return False
+        return (actual.year, actual.month) >= (expected.year, expected.month)
+
     def _hash(self, *parts) -> str:
         return hashlib.md5(
             "_".join(str(p) for p in parts).encode()
@@ -2050,7 +2089,8 @@ class AlphaScanner:
             for announcement in announcements:
                 description = (
                     f"{announcement.get('desc', '')} "
-                    f"{announcement.get('sub', '')}"
+                    f"{announcement.get('sub', '')} "
+                    f"{announcement.get('attchmntText', '')}"
                 ).strip()
                 if not self._is_result(description):
                     continue
@@ -2191,6 +2231,13 @@ class AlphaScanner:
         if not fin.parsed_successfully:
             logger.warning(
                 f"   ⚠️  No financial data for {symbol or bse_code}; will retry"
+            )
+            return
+        if not self._matches_announced_period(fin, ann_text):
+            logger.warning(
+                "   ⚠️  Financial table still shows %s, but exchange filing "
+                "announces a newer period; will retry",
+                fin.period_end or "an older quarter",
             )
             return
 

@@ -145,6 +145,22 @@ class AlphaScannerTests(unittest.TestCase):
         self.assertEqual(payload.count("BSE:400001"), 1)
         self.assertLess(payload.index("BSE:400001"), payload.index("NSE:FIVE"))
 
+    def test_lagging_financial_table_is_retried(self):
+        stale = alpha.QuarterlyNumbers(period_end="Mar 2026")
+        current = alpha.QuarterlyNumbers(period_end="Jun 2026")
+        filing = (
+            "financial results for the period ended Jun 30, 2026"
+        )
+        self.assertFalse(
+            alpha.AlphaScanner._matches_announced_period(stale, filing)
+        )
+        self.assertTrue(
+            alpha.AlphaScanner._matches_announced_period(current, filing)
+        )
+        self.assertTrue(
+            alpha.AlphaScanner._matches_announced_period(stale, "Results")
+        )
+
     def test_recognition_date_is_rendered_in_ist(self):
         self.assertEqual(
             alpha.TradingViewManager.recognition_date_label(
