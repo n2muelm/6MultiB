@@ -125,7 +125,8 @@ class AlphaScannerTests(unittest.TestCase):
         )
         result = alpha.AlphaRatingEngine().rate(result)
         self.assertEqual(result.star_rating, 5)
-        self.assertEqual(result.profile_result, "Best Results")
+        self.assertEqual(result.profile_result, "Exceptional Results")
+        self.assertTrue(result.exceptional_result)
         self.assertEqual(result.valuation_label, "Valuation N/A")
 
         database = alpha.Database()
@@ -134,6 +135,55 @@ class AlphaScannerTests(unittest.TestCase):
             database.get_active_tv_symbols(30), {"NSE:EXAMPLE": 5}
         )
         database.conn.close()
+
+    def test_normal_and_low_confidence_result_labels(self):
+        normal_financials = alpha.QuarterlyNumbers(
+            revenue=160,
+            revenue_prev_year=100,
+            net_profit=25,
+            net_profit_prev_year=10,
+            operating_profit=32,
+            operating_profit_prev_year=20,
+            opm_pct=20,
+            opm_prev_year=20,
+            revenue_growth_yoy=60,
+            profit_growth_yoy=150,
+            opm_change_bps=300,
+            eps_basic=2,
+            eps_prev_year=1,
+            period_end="Jun 2026",
+            parse_source="SCREENER",
+            parsed_successfully=True,
+        )
+        normal = alpha.AlphaRatingEngine().rate(
+            alpha.FinancialResult(
+                company_name="Normal Ltd",
+                symbol="NORMAL",
+                financials=normal_financials,
+            )
+        )
+        self.assertEqual(normal.star_rating, 5)
+        self.assertEqual(normal.profile_result, "Best Results")
+        self.assertFalse(normal.exceptional_result)
+
+        low_confidence = alpha.QuarterlyNumbers(
+            **{
+                **normal_financials.__dict__,
+                "eps_basic": 0,
+                "eps_prev_year": 0,
+                "parse_source": "UNKNOWN",
+            }
+        )
+        candidate = alpha.AlphaRatingEngine().rate(
+            alpha.FinancialResult(
+                company_name="Candidate Ltd",
+                symbol="CANDIDATE",
+                financials=low_confidence,
+            )
+        )
+        self.assertEqual(candidate.provisional_stars, 5)
+        self.assertEqual(candidate.star_rating, 4)
+        self.assertEqual(candidate.profile_result, "Candidate • Verify Data")
 
     def test_watchlist_payload_puts_newest_result_first(self):
         manager = alpha.TradingViewManager()
@@ -147,6 +197,8 @@ class AlphaScannerTests(unittest.TestCase):
                 "recognized_on": "11Aug",
                 "recognized_at": "2026-08-11T10:00:00+00:00",
                 "importance": "5⭐",
+                "confidence": 96,
+                "confidence_grade": "A",
                 "price": 100,
                 "valuation": "Low valuation",
                 "cautions": [],
@@ -171,6 +223,7 @@ class AlphaScannerTests(unittest.TestCase):
         self.assertNotIn("PM", payload[0])
         self.assertFalse(any("For study purposes only" in x for x in payload))
         self.assertFalse(any("LATEST RESULTS" in x for x in payload))
+        self.assertFalse(any("Data 96% A" in x for x in payload))
         self.assertIn(
             "###11Aug • 5⭐ • Best Results • CMP ₹100 • Low valuation",
             payload,
