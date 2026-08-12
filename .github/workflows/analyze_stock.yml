@@ -1,0 +1,46 @@
+name: 🔍 10Multi — On-Demand Stock Analysis (Telegram Delivery)
+
+on:
+  workflow_dispatch:
+    inputs:
+      symbol:
+        description: "Stock Symbol (e.g., WELCORP, EXIDEIND, RAJOOENG, GGBL, NVDA, AAPL)"
+        required: true
+        default: "WELCORP"
+      market:
+        description: "Market (IN for NSE/BSE India, US for NASDAQ/NYSE)"
+        required: true
+        default: "IN"
+        type: choice
+        options:
+          - IN
+          - US
+
+jobs:
+  run-on-demand-analysis:
+    name: Run On-Demand Stock Analysis
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install requests yfinance numpy pandas
+
+      - name: Execute On-Demand Analysis Co-Pilot
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID || '616293710' }}
+          SYMBOL: ${{ github.event.inputs.symbol || 'WELCORP' }}
+          MARKET: ${{ github.event.inputs.market || 'IN' }}
+        run: |
+          chmod +x analyze_single_stock.py
+          python analyze_single_stock.py --symbol "$SYMBOL" --market "$MARKET"
