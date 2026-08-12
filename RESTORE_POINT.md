@@ -1,21 +1,31 @@
 # 6MultiB Restore Points
 
-## RestorePoint2 *(current)*
+## RestorePoint3 *(current)*
 
 Stable snapshot of production `main`:
+
+- **Tag:** `RestorePoint3`
+- **Commit:** `f00cda43430f883232e905fb0277692c39a430ea`
+- **Created:** 12 August 2026, 22:09:13 IST
+- **Release:** [RestorePoint3 — Stable 6MultiB](https://github.com/n2mu2/6MultiB/releases/tag/RestorePoint3)
+
+Includes RestorePoint2 plus:
+
+- TradingView `6MultiB` holds only `⭐️⭐️⭐️✅ EXC`
+- Leftovers (`IMP` / `GOOD` / `BEST` and orders) sync to `99AllResults` (max 1,000 newest)
+- SQLite / Telegram / paper ledger still collect every internal 3/4/5 event
+- Dual-account sync of both lists; `99AllResults` is created if missing
+
+Verified live fill on 12 Aug 2026: 40 EXC on `6MultiB`, 146 leftovers on `99AllResults`.
+
+## RestorePoint2
+
+Previous stable snapshot:
 
 - **Tag:** `RestorePoint2`
 - **Commit:** `30c7f9d44cb3f122cf5ae50d85fea59683a29b17`
 - **Created:** 12 August 2026, 21:43:23 IST
 - **Release:** [RestorePoint2 — Stable 6MultiB](https://github.com/n2mu2/6MultiB/releases/tag/RestorePoint2)
-
-Includes RestorePoint1 plus:
-
-- Internal 3/4/5 ratings with compact star narration (`⭐️` / `⭐️⭐️` / `⭐️⭐️⭐️` / `⭐️⭐️⭐️✅`)
-- Confidence grades, order-book intelligence and paper-trade outcome ledger
-- Compact TradingView + Telegram comments (`IMP` / `GOOD` / `BEST` / `EXC`, `LV`/`FV`/`HV`/`OV`, `C96A`)
-- Implausible OPM percentages suppressed in cautions
-- On-Demand Co-Pilot (`analyze_single_stock.py`) and related workflows
 
 ## RestorePoint1
 
@@ -32,13 +42,14 @@ Run these commands from a local clone of `n2mu2/6MultiB`:
 
 ```bash
 git fetch --tags
-git switch -c restore-restorepoint2 RestorePoint2
+git switch -c restore-restorepoint3 RestorePoint3
 ```
 
-Or recover the previous snapshot:
+Or recover an earlier snapshot:
 
 ```bash
 git fetch --tags
+git switch -c restore-restorepoint2 RestorePoint2
 git switch -c restore-restorepoint1 RestorePoint1
 ```
 
