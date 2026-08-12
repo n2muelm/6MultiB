@@ -1,0 +1,21 @@
+# Changelog
+
+All notable changes to **6MultiB** are recorded here.
+
+## 2026-08-12 — RestorePoint3
+
+- **Tag:** `RestorePoint3` on `f00cda4`
+- TradingView `6MultiB` is **EXC only** (`⭐️⭐️⭐️✅`)
+- Leftovers (`IMP` / `GOOD` / `BEST` and orders) sync to `99AllResults` (max 1,000)
+- SQLite / Telegram / paper ledger still collect every internal 3/4/5 event
+- Live fill: 40 EXC on `6MultiB`, 146 leftovers on `99AllResults`
+
+## 2026-08-12 — RestorePoint2
+
+- Compact 3/4/5★ narration, confidence, order intelligence, paper ledger
+- On-Demand Co-Pilot (`analyze_single_stock.py`)
+
+## 2026-08-11 — RestorePoint1
+
+- 24x7 five-minute NSE/BSE result scanner
+- Official PDF parse, dual-account TradingView sync, Telegram alerts
