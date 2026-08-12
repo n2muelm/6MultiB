@@ -198,7 +198,7 @@ class AlphaScannerTests(unittest.TestCase):
                 "cautions": ["OPM down 200 bps"],
             },
         }
-        payload = manager._managed_payload()
+        payload = manager._managed_payload(manager._watchlists[3])
         self.assertRegex(
             payload[0],
             r"^###Top Quarterly Results • Updated: "
@@ -219,6 +219,92 @@ class AlphaScannerTests(unittest.TestCase):
         self.assertEqual(payload.count("NSE:FIVE"), 1)
         self.assertEqual(payload.count("BSE:400001"), 1)
         self.assertLess(payload.index("BSE:400001"), payload.index("NSE:FIVE"))
+
+    def test_exc_only_on_6multib_and_leftovers_on_99allresults(self):
+        manager = alpha.TradingViewManager()
+        manager._watchlists = {
+            5: {"NSE:EXC", "NSE:BEST"},
+            4: {"NSE:EXC", "NSE:BEST", "NSE:GOOD"},
+            3: {"NSE:EXC", "NSE:BEST", "NSE:GOOD", "NSE:IMP"},
+        }
+        manager._details = {
+            "NSE:EXC": {
+                "result": "Exceptional Results",
+                "exceptional": True,
+                "recognized_on": "12Aug",
+                "recognized_at": "2026-08-12T10:00:00+00:00",
+                "importance": "⭐️⭐️⭐️✅",
+                "confidence": 96,
+                "confidence_grade": "A",
+                "price": 100,
+                "valuation": "Low valuation",
+            },
+            "NSE:BEST": {
+                "result": "Best Results",
+                "exceptional": False,
+                "recognized_on": "12Aug",
+                "recognized_at": "2026-08-12T09:00:00+00:00",
+                "importance": "⭐️⭐️⭐️",
+                "confidence": 96,
+                "confidence_grade": "A",
+                "price": 80,
+                "valuation": "Fair valuation",
+            },
+            "NSE:GOOD": {
+                "result": "Good Results",
+                "exceptional": False,
+                "recognized_on": "12Aug",
+                "recognized_at": "2026-08-12T08:00:00+00:00",
+                "importance": "⭐️⭐️",
+                "confidence": 83,
+                "confidence_grade": "B",
+                "price": 25,
+                "valuation": "Valuation N/A",
+            },
+            "NSE:IMP": {
+                "result": "Improving Results",
+                "exceptional": False,
+                "recognized_on": "12Aug",
+                "recognized_at": "2026-08-12T07:00:00+00:00",
+                "importance": "⭐️",
+                "confidence": 96,
+                "confidence_grade": "A",
+                "price": 1332,
+                "valuation": "Over valuation",
+                "cautions": [
+                    "Operating cash flow negative",
+                    "Promoter holding down 5.0 pp",
+                ],
+            },
+        }
+        elite = manager._managed_payload()
+        rest = manager._managed_payload(
+            manager._rest_symbols(),
+            "All Quarterly Results",
+            "No other quarterly results",
+        )
+        self.assertIn("NSE:EXC", elite)
+        self.assertNotIn("NSE:BEST", elite)
+        self.assertNotIn("NSE:GOOD", elite)
+        self.assertNotIn("NSE:IMP", elite)
+        self.assertIn(
+            "###12.08 • ⭐️⭐️⭐️✅ • EXC • ₹100 • LV • C96A", elite
+        )
+        self.assertTrue(elite[0].startswith("###Top Quarterly Results"))
+        self.assertIn("NSE:BEST", rest)
+        self.assertIn("NSE:GOOD", rest)
+        self.assertIn("NSE:IMP", rest)
+        self.assertNotIn("NSE:EXC", rest)
+        self.assertTrue(rest[0].startswith("###All Quarterly Results"))
+        self.assertIn(
+            "###12.08 • ⭐️ • IMP • ₹1,332 • OV • C96A • ⚠ CFO− • ⚠ Prom↓5%",
+            rest,
+        )
+        summary = manager.get_watchlist_summary()
+        self.assertEqual(summary["watchlist_name"], "6MultiB")
+        self.assertEqual(summary["all_results_watchlist_name"], "99AllResults")
+        self.assertEqual(summary["exc_count"], 1)
+        self.assertEqual(summary["all_results_count"], 3)
 
     def test_compact_caution_rounds_bps_to_percentage(self):
         self.assertEqual(
@@ -383,6 +469,15 @@ class AlphaScannerTests(unittest.TestCase):
         ]
         self.assertEqual(
             alpha.TradingViewManager._manual_existing_symbols(merged_header),
+            [],
+        )
+        leftover_header = [
+            "###All Quarterly Results • Updated: 12.08.26 21:20 IST",
+            "###12.08 • ⭐️⭐️ • GOOD • ₹25 • NA • C83B",
+            "NSE:OLD_MANAGED",
+        ]
+        self.assertEqual(
+            alpha.TradingViewManager._manual_existing_symbols(leftover_header),
             [],
         )
 

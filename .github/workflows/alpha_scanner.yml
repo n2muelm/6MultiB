@@ -77,6 +77,8 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           TV_WATCHLIST_NAME: 6MultiB
+          TV_WATCHLIST_NAME_ALL: 99AllResults
+          TV_WATCHLIST_MAX_SYMBOLS: "1000"
           TV_PRESERVE_EXISTING: "true"
           WATCHLIST_EXPIRY_DAYS: "3650"
           TV_DRY_RUN: ${{ inputs.dry_run || 'false' }}

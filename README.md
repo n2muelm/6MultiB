@@ -48,7 +48,9 @@ The previous multibagger engine and workflows are retained under
     top and older symbols move down; explicitly preserved symbols remain below.
 12. Retains qualifying symbols for up to ten years instead of dropping recent
     history after 30 days; TradingView capacity is used as the practical limit.
-13. Synchronizes the exact `6MultiB` list in TradingView account 1 and account 2.
+13. Synchronizes two TradingView lists in account 1 and account 2: `6MultiB`
+    holds only `⭐️⭐️⭐️✅ EXC`; `99AllResults` holds IMP / GOOD / BEST and
+    order leftovers. The SQLite ledger still stores every internal 3/4/5 event.
 14. Sends an instant Telegram alert for every newly qualified internal 3/4/5 result.
 15. Polls every five minutes, retries unavailable data/tickers, and performs a
     safety TradingView reconciliation at least once every six hours.
@@ -139,8 +141,8 @@ repository, never from source code):
 - `TELEGRAM_BOT_TOKEN`
 - `TELEGRAM_CHAT_ID`
 
-The workflow uses `TV_WATCHLIST_NAME=6MultiB` and
-`TV_PRESERVE_EXISTING=true`.
+The workflow uses `TV_WATCHLIST_NAME=6MultiB`,
+`TV_WATCHLIST_NAME_ALL=99AllResults` and `TV_PRESERVE_EXISTING=true`.
 
 ## Local run
 

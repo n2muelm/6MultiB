@@ -5,8 +5,8 @@
 # What's new in v4.0:
 # ✅ Auto-generates TradingView watchlist .txt file
 # ✅ Scans only companies with fresh NSE/BSE result filings
-# ✅ Syncs one 6MultiB list across two TradingView accounts
-# ✅ Keeps only 4★ and 5★ Alpha results as scanner-managed entries
+# ✅ Syncs EXC-only 6MultiB plus leftover 99AllResults across TV accounts
+# ✅ Keeps internal 3★ / 4★ / 5★ results; only ⭐️⭐️⭐️✅ EXC enter 6MultiB
 # ✅ Preserves pre-existing/manual TradingView symbols
 # ✅ Duplicate filing protection and managed-symbol expiry
 # ============================================================
@@ -97,6 +97,13 @@ class Config:
     # TradingView. Up to ten accounts are supported using TV_SESSIONID,
     # TV_SESSIONID_2, ... and matching TV_SESSIONID_SIGN variables.
     TV_WATCHLIST_NAME = os.environ.get("TV_WATCHLIST_NAME", "6MultiB").strip() or "6MultiB"
+    TV_WATCHLIST_NAME_ALL = (
+        os.environ.get("TV_WATCHLIST_NAME_ALL", "99AllResults").strip()
+        or "99AllResults"
+    )
+    TV_WATCHLIST_MAX_SYMBOLS = max(
+        1, int(os.environ.get("TV_WATCHLIST_MAX_SYMBOLS", "1000"))
+    )
     TV_ACCOUNTS_MAX = max(1, int(os.environ.get("TV_ACCOUNTS_MAX", "10")))
     TV_CUSTOM_LIST_API = "https://www.tradingview.com/api/v1/symbols_list/custom/"
     TV_SCANNER_API = "https://scanner.tradingview.com/india/scan"
@@ -127,6 +134,8 @@ class Config:
     TV_FILE_4STAR = os.path.join(OUTPUT_DIR, "watchlist_4star.txt")
     TV_FILE_3STAR = os.path.join(OUTPUT_DIR, "watchlist_3star.txt")
     TV_FILE_ALL = os.path.join(OUTPUT_DIR, "watchlist_6MultiB.txt")
+    TV_FILE_EXC = os.path.join(OUTPUT_DIR, "watchlist_exc.txt")
+    TV_FILE_ALL_RESULTS = os.path.join(OUTPUT_DIR, "watchlist_99AllResults.txt")
     LATEST_ALERTS_PATH = os.path.join(OUTPUT_DIR, "latest_alerts.json")
     OUTCOME_REPORT_PATH = os.path.join(OUTPUT_DIR, "outcome_calibration.json")
     DB_PATH = os.environ.get(
@@ -280,7 +289,7 @@ class FinancialResult:
 # ============================================================
 
 class TradingViewManager:
-    """Synchronize one named watchlist across all configured TV accounts."""
+    """Synchronize the EXC 6MultiB list and leftover 99AllResults list."""
 
     def __init__(self):
         self._accounts = self._load_accounts()
@@ -401,6 +410,7 @@ class TradingViewManager:
             "importance": display_stars(
                 result.star_rating, result.exceptional_result
             ),
+            "exceptional": bool(result.exceptional_result),
             "confidence": result.data_confidence,
             "confidence_grade": result.data_confidence_grade,
             "trigger_type": result.trigger_type,
@@ -408,10 +418,19 @@ class TradingViewManager:
             "remark": result.profile_remark,
             "price": result.price,
         }
+        destination = (
+            Config.TV_WATCHLIST_NAME
+            if result.exceptional_result
+            else Config.TV_WATCHLIST_NAME_ALL
+        )
         logger.info(
-            "TradingView: queued %s for %s",
+            "TradingView: queued %s for %s (%s)",
             tv_symbol,
-            "5-star" if result.star_rating == 5 else "4-star",
+            destination,
+            "EXC" if result.exceptional_result else (
+                "5-star" if result.star_rating == 5 else
+                "4-star" if result.star_rating == 4 else "3-star"
+            ),
         )
         self._update_files()
         if Config.TV_SYNC_ON_ADD and self._api_mode:
@@ -613,11 +632,32 @@ class TradingViewManager:
             self._update_files()
         return stale
 
+    def _is_exceptional_symbol(self, symbol: str) -> bool:
+        detail = self._details.get(symbol) or {}
+        return bool(
+            detail.get("exceptional")
+            or detail.get("result") == "Exceptional Results"
+        )
+
+    def _exc_symbols(self) -> set:
+        return {
+            symbol for symbol in self._watchlists[3]
+            if self._is_exceptional_symbol(symbol)
+        }
+
+    def _rest_symbols(self) -> set:
+        return self._watchlists[3] - self._exc_symbols()
+
     def get_watchlist_summary(self) -> dict:
+        exc = self._exc_symbols()
+        rest = self._rest_symbols()
         return {
             "watchlist_name": Config.TV_WATCHLIST_NAME,
+            "all_results_watchlist_name": Config.TV_WATCHLIST_NAME_ALL,
             "account_count": len(self._accounts),
-            "best_results_count": len(self._watchlists[5]),
+            "exc_count": len(exc),
+            "all_results_count": len(rest),
+            "best_results_count": len(self._watchlists[5] - exc),
             "good_results_count": len(
                 self._watchlists[4] - self._watchlists[5]
             ),
@@ -628,6 +668,8 @@ class TradingViewManager:
             "four_star_count": len(self._watchlists[4] - self._watchlists[5]),
             "three_star_count": len(self._watchlists[3] - self._watchlists[4]),
             "total_count": len(self._watchlists[3]),
+            "exc_symbols": sorted(exc),
+            "all_results_symbols": sorted(rest),
             "five_star_symbols": sorted(self._watchlists[5]),
             "four_star_symbols": sorted(
                 self._watchlists[4] - self._watchlists[5]
@@ -639,6 +681,8 @@ class TradingViewManager:
                 "5star": Config.TV_FILE_5STAR,
                 "4star": Config.TV_FILE_4STAR,
                 "3star": Config.TV_FILE_3STAR,
+                "exc": Config.TV_FILE_EXC,
+                "all_results": Config.TV_FILE_ALL_RESULTS,
                 "all": Config.TV_FILE_ALL,
             },
             "api_mode": self._api_mode,
@@ -665,8 +709,18 @@ class TradingViewManager:
                 "TOP QUARTERLY RESULTS - WATCH RESULTS",
             )
             self._write_watchlist_file(
+                Config.TV_FILE_EXC,
+                self._exc_symbols(),
+                f"TOP QUARTERLY RESULTS - {Config.TV_WATCHLIST_NAME} EXC",
+            )
+            self._write_watchlist_file(
+                Config.TV_FILE_ALL_RESULTS,
+                self._rest_symbols(),
+                f"ALL QUARTERLY RESULTS - {Config.TV_WATCHLIST_NAME_ALL}",
+            )
+            self._write_watchlist_file(
                 Config.TV_FILE_ALL,
-                self._watchlists[3],
+                self._exc_symbols(),
                 f"TOP QUARTERLY RESULTS - {Config.TV_WATCHLIST_NAME}",
             )
         except Exception as exc:
@@ -808,24 +862,35 @@ class TradingViewManager:
         parts.extend(self._short_caution(caution) for caution in cautions)
         return "###" + " • ".join(parts)
 
-    def _managed_payload(self) -> list:
+    def _managed_payload(
+        self,
+        symbols=None,
+        title: str = "Top Quarterly Results",
+        empty_note: str = "No exceptional quarterly results",
+    ) -> list:
         now_ist = datetime.now(ZoneInfo("Asia/Kolkata"))
-        ranked = self._symbols_newest_first(self._watchlists[3])
+        if symbols is None:
+            symbols = self._exc_symbols()
+        ranked = self._symbols_newest_first(symbols)[
+            : Config.TV_WATCHLIST_MAX_SYMBOLS
+        ]
         payload = [
-            f"###Top Quarterly Results • Updated: "
+            f"###{title} • Updated: "
             f"{now_ist.strftime('%d.%m.%y %H:%M')} IST"
         ]
         if ranked:
             for symbol in ranked:
                 payload.extend([self._detail_comment(symbol), symbol])
         else:
-            payload.append("###No qualifying quarterly results")
+            payload.append(f"###{empty_note}")
         return payload
 
     def managed_fingerprint(self) -> str:
         """Stable hash of scanner-managed symbols and their displayed details."""
         symbols = sorted(self._watchlists[3])
         content = {
+            "exc": sorted(self._exc_symbols()),
+            "rest": sorted(self._rest_symbols()),
             "best": sorted(self._watchlists[5]),
             "good": sorted(self._watchlists[4] - self._watchlists[5]),
             "watch": sorted(self._watchlists[3] - self._watchlists[4]),
@@ -839,123 +904,62 @@ class TradingViewManager:
         return hashlib.sha256(encoded).hexdigest()
 
     def sync(self, remove_symbols=None) -> list:
-        """Update the exact 6MultiB list in every configured account."""
-        remove = {
-            self._normalise_symbol(item)
-            for item in (remove_symbols or [])
-            if self._normalise_symbol(item)
-        }
+        """Update 6MultiB (EXC only) and 99AllResults (leftovers) on every account."""
         results = []
         if not self._accounts:
             logger.warning("TradingView sync skipped: no configured accounts")
             return results
         for account in self._accounts:
-            results.append(self._sync_account(account, remove))
+            results.append(self._sync_account(account))
         return results
 
-    def _sync_account(self, account: dict, remove: set) -> dict:
+    def _list_specs(self) -> list:
+        return [
+            {
+                "name": Config.TV_WATCHLIST_NAME,
+                "symbols": self._exc_symbols(),
+                "title": "Top Quarterly Results",
+                "empty": "No exceptional quarterly results",
+            },
+            {
+                "name": Config.TV_WATCHLIST_NAME_ALL,
+                "symbols": self._rest_symbols(),
+                "title": "All Quarterly Results",
+                "empty": "No other quarterly results",
+            },
+        ]
+
+    def _sync_account(self, account: dict) -> dict:
         label = account["label"]
         session = self._new_session(account)
         try:
             response = session.get(Config.TV_CUSTOM_LIST_API, timeout=20)
             if not response.ok:
                 raise RuntimeError(f"list request returned HTTP {response.status_code}")
-            watchlists = response.json()
-            exact = [
-                item for item in watchlists
-                if str(item.get("name", "")).casefold()
-                == Config.TV_WATCHLIST_NAME.casefold()
-            ]
-            target = exact[0] if exact else None
-
-            if target is None:
-                if Config.TV_DRY_RUN:
-                    logger.info(
-                        "%s: dry run would create '%s'",
-                        label,
-                        Config.TV_WATCHLIST_NAME,
-                    )
-                    return {"account": label, "ok": True, "dry_run": True, "created": True}
-                create = session.post(
-                    Config.TV_CUSTOM_LIST_API,
-                    json={"name": Config.TV_WATCHLIST_NAME},
-                    timeout=20,
-                )
-                if not create.ok:
-                    raise RuntimeError(
-                        f"create request returned HTTP {create.status_code}"
-                    )
-                target = create.json()
-                target.setdefault("symbols", [])
-                created = True
-            else:
-                created = False
-
-            list_id = target.get("id")
-            if not list_id:
-                raise RuntimeError("TradingView response did not contain a list id")
-
-            existing = target.get("symbols") or []
-            active = self._watchlists[3]
-            preserved = []
-            if Config.TV_PRESERVE_EXISTING:
-                manual_symbols = self._manual_existing_symbols(existing)
-                live_manual = self._tradingview_available(manual_symbols)
-                if live_manual is None:
-                    live_manual = set(manual_symbols)
-                for symbol in manual_symbols:
-                    if (
-                        symbol in live_manual
-                        and symbol not in active
-                        and symbol not in preserved
-                    ):
-                        # Preserve valid manual symbols, but discard suspended
-                        # or delisted aliases that TradingView cannot resolve.
-                        preserved.append(symbol)
-
-            payload = self._managed_payload()
-            if preserved:
-                payload.append("###PRESERVED EXISTING SYMBOLS")
-                payload.extend(sorted(preserved))
-
-            if Config.TV_DRY_RUN:
-                logger.info(
-                    "%s: dry run would update '%s' with %d managed and %d preserved symbols",
-                    label,
-                    Config.TV_WATCHLIST_NAME,
-                    len(active),
-                    len(preserved),
-                )
-                return {
-                    "account": label,
-                    "ok": True,
-                    "dry_run": True,
-                    "created": created,
-                    "managed": len(active),
-                    "preserved": len(preserved),
-                }
-
-            update_url = (
-                f"{Config.TV_CUSTOM_LIST_API}{list_id}/replace/?unsafe=true"
-            )
-            update = session.post(update_url, json=payload, timeout=20)
-            if not update.ok:
-                raise RuntimeError(
-                    f"replace request returned HTTP {update.status_code}"
-                )
-            logger.info(
-                "%s: updated '%s' (%d managed, %d preserved)",
-                label,
-                Config.TV_WATCHLIST_NAME,
-                len(active),
-                len(preserved),
-            )
+            payload = response.json()
+            watchlists = payload if isinstance(payload, list) else []
+            list_results = []
+            for spec in self._list_specs():
+                item = self._replace_named_list(session, label, watchlists, spec)
+                list_results.append(item)
+                if item.get("created") and item.get("target"):
+                    watchlists.append(item["target"])
+            ok = bool(list_results) and all(item.get("ok") for item in list_results)
             return {
                 "account": label,
-                "ok": True,
-                "created": created,
-                "managed": len(active),
-                "preserved": len(preserved),
+                "ok": ok,
+                "dry_run": Config.TV_DRY_RUN,
+                "lists": [
+                    {
+                        key: item[key]
+                        for key in (
+                            "name", "ok", "created", "managed",
+                            "preserved", "dry_run", "error",
+                        )
+                        if key in item
+                    }
+                    for item in list_results
+                ],
             }
         except Exception as exc:
             logger.error("%s: TradingView sync failed: %s", label, exc)
@@ -963,10 +967,105 @@ class TradingViewManager:
         finally:
             session.close()
 
+    def _replace_named_list(
+        self, session: requests.Session, label: str, watchlists: list, spec: dict
+    ) -> dict:
+        name = spec["name"]
+        active = set(spec["symbols"])
+        target = next(
+            (
+                item for item in watchlists
+                if str(item.get("name", "")).casefold() == name.casefold()
+            ),
+            None,
+        )
+        created = False
+        if target is None:
+            if Config.TV_DRY_RUN:
+                logger.info("%s: dry run would create '%s'", label, name)
+                return {
+                    "name": name,
+                    "ok": True,
+                    "dry_run": True,
+                    "created": True,
+                    "managed": len(active),
+                    "preserved": 0,
+                }
+            create = session.post(
+                Config.TV_CUSTOM_LIST_API,
+                json={"name": name},
+                timeout=20,
+            )
+            if not create.ok:
+                raise RuntimeError(
+                    f"create '{name}' returned HTTP {create.status_code}"
+                )
+            target = create.json()
+            target.setdefault("symbols", [])
+            created = True
+
+        list_id = target.get("id")
+        if not list_id:
+            raise RuntimeError(f"TradingView response for '{name}' had no list id")
+
+        existing = target.get("symbols") or []
+        preserved = []
+        if Config.TV_PRESERVE_EXISTING:
+            manual_symbols = self._manual_existing_symbols(existing)
+            live_manual = self._tradingview_available(manual_symbols)
+            if live_manual is None:
+                live_manual = set(manual_symbols)
+            for symbol in manual_symbols:
+                if (
+                    symbol in live_manual
+                    and symbol not in active
+                    and symbol not in preserved
+                ):
+                    preserved.append(symbol)
+
+        payload = self._managed_payload(active, spec["title"], spec["empty"])
+        if preserved:
+            payload.append("###PRESERVED EXISTING SYMBOLS")
+            payload.extend(sorted(preserved))
+
+        if Config.TV_DRY_RUN:
+            logger.info(
+                "%s: dry run would update '%s' with %d managed and %d preserved symbols",
+                label, name, len(active), len(preserved),
+            )
+            return {
+                "name": name,
+                "ok": True,
+                "dry_run": True,
+                "created": created,
+                "managed": len(active),
+                "preserved": len(preserved),
+                "target": target,
+            }
+
+        update_url = f"{Config.TV_CUSTOM_LIST_API}{list_id}/replace/?unsafe=true"
+        update = session.post(update_url, json=payload, timeout=20)
+        if not update.ok:
+            raise RuntimeError(
+                f"replace '{name}' returned HTTP {update.status_code}"
+            )
+        logger.info(
+            "%s: updated '%s' (%d managed, %d preserved)",
+            label, name, len(active), len(preserved),
+        )
+        return {
+            "name": name,
+            "ok": True,
+            "created": created,
+            "managed": len(active),
+            "preserved": len(preserved),
+            "target": target,
+        }
+
     @classmethod
     def _manual_existing_symbols(cls, existing: list) -> List[str]:
         """Preserve manual items, not symbols managed by an earlier scan."""
-        managed_markers = {"###ALPHA SCANNER", "###TOP QUARTERLY RESULTS"}
+        managed_markers = {"###ALPHA SCANNER", "###TOP QUARTERLY RESULTS", "###ALL QUARTERLY RESULTS"}
         has_managed_section = any(
             isinstance(item, str)
             and any(
@@ -3509,7 +3608,7 @@ class AlphaScanner:
 ║  Fresh NSE/BSE financial-result filings only                ║
 ║  Best/Good Results, CMP, valuation and cautions              ║
 ║  No general developments or PPT/concall tracking             ║
-║  TradingView list: 6MultiB across configured accounts        ║
+║  TV: 6MultiB = EXC only; 99AllResults = IMP/GOOD/BEST       ║
 ║  Existing watchlist symbols preserved                        ║
 ╚══════════════════════════════════════════════════════════════╝
         """)
