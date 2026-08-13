@@ -2,6 +2,10 @@
 
 All notable changes to **6MultiB** are recorded here.
 
+## 2026-08-13 — Actions title shows narration
+
+- Scanner / analyze / daily workflows take a **narration** input used as the Actions run title.
+
 ## 2026-08-12 — RestorePoint3
 
 - **Tag:** `RestorePoint3` on `f00cda4`

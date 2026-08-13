@@ -1,4 +1,5 @@
 name: Alpha Scanner — 24x7 NSE/BSE results to 6MultiB
+run-name: "${{ inputs.narration || (github.event_name == 'schedule' && 'Scheduled 5-min 6MultiB scan') || '6MultiB scan — no narration given' }}"
 
 on:
   # GitHub-hosted cron has a five-minute minimum.
@@ -6,6 +7,11 @@ on:
     - cron: "*/5 * * * *"
   workflow_dispatch:
     inputs:
+      narration:
+        description: "What changed / why this run (this is the Actions title)"
+        required: false
+        default: ""
+        type: string
       lookback_days:
         description: "Calendar days of exchange filings to check"
         required: true

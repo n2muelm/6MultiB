@@ -1,8 +1,14 @@
 name: 🔍 10Multi — On-Demand Stock Analysis (Telegram Delivery)
+run-name: "${{ inputs.narration || format('Analyze {0} ({1})', inputs.symbol, inputs.market) }}"
 
 on:
   workflow_dispatch:
     inputs:
+      narration:
+        description: "What changed / why this run (this is the Actions title)"
+        required: false
+        default: ""
+        type: string
       symbol:
         description: "Stock Symbol (e.g., WELCORP, EXIDEIND, RAJOOENG, GGBL, NVDA, AAPL)"
         required: true

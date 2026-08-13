@@ -1,7 +1,14 @@
 name: MultibaggerScreener — NSE/BSE Quarterly Result Screener
+run-name: "${{ inputs.narration || '6MultiB daily screener — no narration given' }}"
 
 on:
   workflow_dispatch:
+    inputs:
+      narration:
+        description: "What changed / why this run (this is the Actions title)"
+        required: false
+        default: ""
+        type: string
 
 jobs:
   run-multibagger-screener:
