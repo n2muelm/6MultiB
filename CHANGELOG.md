@@ -2,6 +2,12 @@
 
 All notable changes to **6MultiB** are recorded here.
 
+## 2026-08-13 — 🔶 bar on 6MultiB and 99AllResults
+
+- Same `🔶🔶🔶…` separator as the other desks after the header.
+- Another bar before any preserved manual symbols.
+- Newest-first order is unchanged. Each bar is a unique length (TradingView drops duplicate `###` lines).
+
 ## 2026-08-13 — Actions title shows narration
 
 - Scanner / analyze / daily workflows take a **narration** input used as the Actions run title.

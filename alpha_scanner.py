@@ -96,6 +96,8 @@ class Config:
 
     # TradingView. Up to ten accounts are supported using TV_SESSIONID,
     # TV_SESSIONID_2, ... and matching TV_SESSIONID_SIGN variables.
+    TV_SEPARATOR_MARK = "🔶"
+    TV_SEPARATOR_LEN = 22
     TV_WATCHLIST_NAME = os.environ.get("TV_WATCHLIST_NAME", "6MultiB").strip() or "6MultiB"
     TV_WATCHLIST_NAME_ALL = (
         os.environ.get("TV_WATCHLIST_NAME_ALL", "99AllResults").strip()
@@ -750,6 +752,7 @@ class TradingViewManager:
         os.makedirs(os.path.dirname(filepath) or ".", exist_ok=True)
         with open(filepath, "w", encoding="utf-8") as handle:
             handle.write(f"###{title}\n")
+            handle.write(f"{self._tv_separator(0)}\n")
             for symbol in self._symbols_newest_first(symbols):
                 handle.write(f"{self._detail_comment(symbol)}\n")
                 handle.write(f"{symbol}\n")
@@ -825,6 +828,13 @@ class TradingViewManager:
             "Large cap": "⚠ LargeCap",
         }.get(value, f"⚠ {value}")
 
+    @staticmethod
+    def _tv_separator(index: int = 0) -> str:
+        """TradingView drops duplicate ### lines, so each bar is a unique length."""
+        return "###" + (
+            Config.TV_SEPARATOR_MARK * (Config.TV_SEPARATOR_LEN + int(index))
+        )
+
     def _detail_comment(self, symbol: str) -> str:
         detail = self._details.get(symbol, {})
         result_label = detail.get("result") or (
@@ -876,7 +886,8 @@ class TradingViewManager:
         ]
         payload = [
             f"###{title} • Updated: "
-            f"{now_ist.strftime('%d.%m.%y %H:%M')} IST"
+            f"{now_ist.strftime('%d.%m.%y %H:%M')} IST",
+            self._tv_separator(0),
         ]
         if ranked:
             for symbol in ranked:
@@ -1025,6 +1036,7 @@ class TradingViewManager:
 
         payload = self._managed_payload(active, spec["title"], spec["empty"])
         if preserved:
+            payload.append(self._tv_separator(20))
             payload.append("###PRESERVED EXISTING SYMBOLS")
             payload.extend(sorted(preserved))
 
