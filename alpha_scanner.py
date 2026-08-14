@@ -387,6 +387,15 @@ class TradingViewManager:
         return session
 
     def add_stock(self, result: FinancialResult):
+        # 3-star and below results are stopped entirely: never queued for
+        # TradingView (6MultiB / 99AllResults) and never alerted on Telegram.
+        if result.star_rating < 4:
+            logger.info(
+                "TradingView: skipped %s (%d stars) — below 4-star threshold",
+                result.company_name,
+                result.star_rating,
+            )
+            return False
         tv_symbol = result.tv_symbol or self.resolve_tv_symbol(result)
         result.tv_symbol = tv_symbol
         if not tv_symbol:
@@ -401,8 +410,6 @@ class TradingViewManager:
             self._watchlists[3].add(tv_symbol)
         elif result.star_rating == 4:
             self._watchlists[4].add(tv_symbol)
-            self._watchlists[3].add(tv_symbol)
-        elif result.star_rating == 3:
             self._watchlists[3].add(tv_symbol)
         self._details[tv_symbol] = {
             "result": result.profile_result,
@@ -594,9 +601,9 @@ class TradingViewManager:
             elif rating >= 4:
                 self._watchlists[4].add(symbol)
                 self._watchlists[3].add(symbol)
-            elif rating >= 3:
-                self._watchlists[3].add(symbol)
             else:
+                # 3-star and below: never re-adopted — they are dropped from
+                # the managed watchlists on the next sync.
                 continue
             profile = dict(entry.get("profile") or {})
             profile["price"] = entry.get("price", 0)
@@ -648,7 +655,8 @@ class TradingViewManager:
         }
 
     def _rest_symbols(self) -> set:
-        return self._watchlists[3] - self._exc_symbols()
+        # 99AllResults = 4-star+ leftovers only. 3-star and below are excluded.
+        return self._watchlists[4] - self._exc_symbols()
 
     def get_watchlist_summary(self) -> dict:
         exc = self._exc_symbols()
@@ -2466,7 +2474,7 @@ class Database:
         with self._lock:
             rows = self.conn.execute(
                 "SELECT tv_symbol, MAX(star_rating) FROM results "
-                "WHERE star_rating >= 3 AND tv_symbol != '' "
+                "WHERE star_rating >= 4 AND tv_symbol != '' "
                 "AND created_at >= ? GROUP BY tv_symbol",
                 (cutoff,),
             ).fetchall()
@@ -2480,7 +2488,7 @@ class Database:
         with self._lock:
             rows = self.conn.execute(
                 "SELECT tv_symbol, full_json, created_at FROM results "
-                "WHERE star_rating >= 3 AND tv_symbol != '' "
+                "WHERE star_rating >= 4 AND tv_symbol != '' "
                 "AND created_at >= ? ORDER BY created_at DESC",
                 (cutoff,),
             ).fetchall()
@@ -2556,7 +2564,7 @@ class Database:
         with self._lock:
             rows = self.conn.execute(
                 "SELECT tv_symbol FROM results "
-                "WHERE star_rating >= 3 AND tv_symbol != '' "
+                "WHERE star_rating >= 4 AND tv_symbol != '' "
                 "GROUP BY tv_symbol HAVING MAX(created_at) < ?",
                 (cutoff,),
             ).fetchall()
@@ -2870,7 +2878,7 @@ class AlphaScanner:
                 logger.info("Order announcement for %s lacks executable amount/status", symbol)
                 self.db.mark_seen(event_hash)
                 continue
-            if signal.stars < 3:
+            if signal.stars < 4:
                 logger.info(
                     "Order signal below threshold: %s %s %d⭐",
                     symbol, signal.status, signal.stars,
@@ -3080,7 +3088,7 @@ class AlphaScanner:
             if not signal:
                 self.db.mark_seen(event_hash)
                 continue
-            if signal.stars < 3:
+            if signal.stars < 4:
                 logger.info(
                     "BSE order below threshold: %s %s %d⭐",
                     bse_code, signal.status, signal.stars,
@@ -3248,18 +3256,18 @@ class AlphaScanner:
         result = self.rater.rate(result)
         result.tv_symbol = (
             self.tv.resolve_tv_symbol(result)
-            if result.star_rating >= 3 else self.tv._make_tv_symbol(result)
+            if result.star_rating >= 4 else self.tv._make_tv_symbol(result)
         )
 
         # Save. A qualified result without a live TradingView ticker remains
         # unseen so a later run can retry after exchange/symbol activation.
         self.db.save(result)
-        if result.star_rating >= 3 and not result.tv_symbol:
+        if result.star_rating >= 4 and not result.tv_symbol:
             logger.warning(
                 "   → Qualified result waiting for a live TradingView ticker"
             )
             return
-        if result.star_rating >= 3:
+        if result.star_rating >= 4:
             OutcomeLedger.register_event(
                 self.db.conn,
                 result,
@@ -3268,14 +3276,18 @@ class AlphaScanner:
             )
         self.db.mark_seen(h)
 
-        # TradingView + Alert
-        if result.star_rating >= 3:
+        # TradingView + Telegram + Alert — 4 stars and above ONLY.
+        # 3-star and below results are stopped entirely (no TV, no Telegram).
+        if result.star_rating >= 4:
             self.tv.add_stock(result)
             self._alert(result)
             self._send_telegram_alert(result)
             self._write_json()
         else:
-            logger.info("   → Below threshold. Skipped.")
+            logger.info(
+                "   → %d stars: below threshold. Skipped (no TV, no Telegram).",
+                result.star_rating,
+            )
 
     def _alert(self, result: FinancialResult):
         """Print only the profile-style quarterly-result details."""
@@ -3620,7 +3632,8 @@ class AlphaScanner:
 ║  Fresh NSE/BSE financial-result filings only                ║
 ║  Best/Good Results, CMP, valuation and cautions              ║
 ║  No general developments or PPT/concall tracking             ║
-║  TV: 6MultiB = EXC only; 99AllResults = IMP/GOOD/BEST       ║
+║  TV: 6MultiB = EXC only; 99AllResults = GOOD/BEST (4★+)     ║
+║  3★ and below are stopped entirely (no TV, no Telegram)      ║
 ║  Existing watchlist symbols preserved                        ║
 ╚══════════════════════════════════════════════════════════════╝
         """)

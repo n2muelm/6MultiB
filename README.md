@@ -49,9 +49,12 @@ The previous multibagger engine and workflows are retained under
 12. Retains qualifying symbols for up to ten years instead of dropping recent
     history after 30 days; TradingView capacity is used as the practical limit.
 13. Synchronizes two TradingView lists in account 1 and account 2: `6MultiB`
-    holds only `⭐️⭐️⭐️✅ EXC`; `99AllResults` holds IMP / GOOD / BEST and
-    order leftovers. The SQLite ledger still stores every internal 3/4/5 event.
-14. Sends an instant Telegram alert for every newly qualified internal 3/4/5 result.
+    holds only `⭐️⭐️⭐️✅ EXC`; `99AllResults` holds GOOD / BEST (4★+)
+    order leftovers. Results rated 3★ and below are stopped entirely — they
+    are neither pushed to TradingView nor sent to Telegram. The SQLite ledger
+    still stores every internal 3/4/5 event for history/calibration.
+14. Sends an instant Telegram alert for every newly qualified 4★/5★ result
+    (3★ and below are never alerted).
 15. Polls every five minutes, retries unavailable data/tickers, and performs a
     safety TradingView reconciliation at least once every six hours.
 

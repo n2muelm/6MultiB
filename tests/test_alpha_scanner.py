@@ -293,18 +293,16 @@ class AlphaScannerTests(unittest.TestCase):
         self.assertTrue(elite[0].startswith("###Top Quarterly Results"))
         self.assertIn("NSE:BEST", rest)
         self.assertIn("NSE:GOOD", rest)
-        self.assertIn("NSE:IMP", rest)
+        # 3-star results are stopped entirely: never in 99AllResults.
+        self.assertNotIn("NSE:IMP", rest)
         self.assertNotIn("NSE:EXC", rest)
         self.assertTrue(rest[0].startswith("###All Quarterly Results"))
-        self.assertIn(
-            "###12.08 • ⭐️ • IMP • ₹1,332 • OV • C96A • ⚠ CFO− • ⚠ Prom↓5%",
-            rest,
-        )
+        self.assertNotIn("###12.08 • ⭐️ • IMP", rest)
         summary = manager.get_watchlist_summary()
         self.assertEqual(summary["watchlist_name"], "6MultiB")
         self.assertEqual(summary["all_results_watchlist_name"], "99AllResults")
         self.assertEqual(summary["exc_count"], 1)
-        self.assertEqual(summary["all_results_count"], 3)
+        self.assertEqual(summary["all_results_count"], 2)
 
     def test_compact_caution_rounds_bps_to_percentage(self):
         self.assertEqual(
