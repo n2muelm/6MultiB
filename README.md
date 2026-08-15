@@ -1,6 +1,7 @@
 # 6MultiB — Top Quarterly Results Scanner
 
-`6MultiB` runs 24x7 on a five-minute GitHub Actions schedule. It watches fresh
+`6MultiB` runs every hour on a GitHub Actions schedule (manual dispatches
+anytime for instant freshness). It watches fresh
 NSE/BSE financial-result and material order/contract filings, applies confidence-
 gated ratings, tracks forward outcomes and paper trades, and automatically updates
 the TradingView watchlist named `6MultiB` in both configured accounts.
@@ -55,7 +56,7 @@ The previous multibagger engine and workflows are retained under
     still stores every internal 3/4/5 event for history/calibration.
 14. Sends an instant Telegram alert for every newly qualified 4★/5★ result
     (3★ and below are never alerted).
-15. Polls every five minutes, retries unavailable data/tickers, and performs a
+15. Polls hourly, retries unavailable data/tickers, and performs a
     safety TradingView reconciliation at least once every six hours.
 
 It does **not** crawl a stock universe, track general corporate developments,
@@ -105,16 +106,15 @@ snapshot using ₹5,000 simulated risk, a 5% close-based stop, a 12.5% target an
 10-day maximum hold. This exists to validate the rating mechanism before any live
 execution layer is considered.
 
-## 24x7 GitHub Actions operation
+## Hourly GitHub Actions operation
 
-The workflow runs every five minutes, every hour, every day. Each scheduled run
-checks five calendar days of exchange filings and processes at most 50 unseen
-result filings per exchange. Persistent cache state prevents previously handled
-filings from being rescanned.
+The workflow runs once per hour. Each scheduled run checks five calendar days of
+exchange filings and processes at most 50 unseen result filings per exchange.
+Persistent cache state prevents previously handled filings from being rescanned.
 
-GitHub Actions cron is **near-real-time**, not exchange-grade real-time: five
-minutes is GitHub's minimum interval and GitHub may occasionally delay a scheduled
-job. A dedicated always-on server is required for second-level polling.
+The hourly cadence keeps the suite comfortably inside the GitHub Free included
+minutes (previously the five-minute schedule exceeded them). Manual dispatches
+(from the APTrade app or Actions) give instant freshness whenever you need it.
 
 You can also open **Actions → Alpha Scanner — 24x7 NSE/BSE results to 6MultiB →
 Run workflow** for a manual run.
@@ -128,9 +128,9 @@ Manual inputs:
 Manual runs force a TradingView reconciliation. Scheduled runs write only when
 results change, plus one safety reconciliation every six hours.
 
-> **Actions usage:** a five-minute schedule starts up to 288 jobs per day. On a
-> private repository this can exceed included GitHub-hosted Actions minutes. A
-> self-hosted runner or small always-on server avoids that billing limitation.
+> **Actions usage:** the hourly schedule keeps well inside the GitHub Free
+> included minutes. A self-hosted runner or small always-on server would allow
+> faster cadences without billing.
 
 ## Required GitHub Actions secrets
 
