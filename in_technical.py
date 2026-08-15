@@ -387,7 +387,30 @@ def classify_events(
     nifty_meta = nifty_weekly_meta(conn)
     tier: Dict[str, List[dict]] = {"POSITIONAL": [], "WATCH": []}
 
+    # Dedupe alerts by tv_symbol: keep the highest star rating, then the
+    # most recent filing (same stock can file both NSE and BSE events).
+    best: Dict[str, dict] = {}
     for alert in alerts4:
+        sym = alert.get("tv_symbol") or ""
+        if not sym:
+            continue
+        stars = int((alert.get("rating") or {}).get("stars") or alert.get("star_rating") or 0)
+        if stars < 4:
+            continue
+        prev = best.get(sym)
+        if prev is None:
+            best[sym] = alert
+            continue
+        prev_stars = int((prev.get("rating") or {}).get("stars") or prev.get("star_rating") or 0)
+        if stars > prev_stars:
+            best[sym] = alert
+        elif stars == prev_stars:
+            prev_time = str(prev.get("filing_time") or "")
+            this_time = str(alert.get("filing_time") or "")
+            if this_time > prev_time:
+                best[sym] = alert
+
+    for alert in best.values():
         tv_symbol = alert.get("tv_symbol") or ""
         if not tv_symbol:
             continue
@@ -454,5 +477,6 @@ def classify_events(
 
     tier["POSITIONAL"].sort(key=lambda x: (-x["stars"], x["sl_pts"]))
     tier["POSITIONAL"] = tier["POSITIONAL"][:MAX_PER_CATEGORY]
+    tier["WATCH"].sort(key=lambda x: -(x.get("stars") or 0))
     tier["WATCH"] = tier["WATCH"][:20]
     return tier
