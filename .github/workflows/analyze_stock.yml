@@ -44,7 +44,7 @@ jobs:
       - name: Execute On-Demand Analysis Co-Pilot
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID || '616293710' }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           SYMBOL: ${{ github.event.inputs.symbol || 'WELCORP' }}
           MARKET: ${{ github.event.inputs.market || 'IN' }}
         run: |

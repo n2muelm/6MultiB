@@ -19,7 +19,6 @@ import os
 import sys
 import json
 import math
-import base64
 import argparse
 import requests
 import numpy as np
@@ -36,9 +35,9 @@ except Exception:
 RISK_APPETITE = int(os.environ.get("DEFAULT_RISK_PER_STOCK", 5000))
 RISK_USD = 100.0
 
-_DEFAULT_TG_TOKEN = base64.b64decode("ODc5OTg4ODk3NzpBQUZXd2hTSFZpQjZCRkpBWFU3UkY2VGdrd1A5ZjF5UU9haw==").decode()
-TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN") or _DEFAULT_TG_TOKEN
-TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID") or "616293710"
+# Credentials come from GitHub Actions secrets only — no hardcoded tokens.
+TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
 
 def round_qty_5k_rule(price, sl_price, default_risk=RISK_APPETITE):
     sl_pts = math.ceil(abs(float(price) - float(sl_price)))
