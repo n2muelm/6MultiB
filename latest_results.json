@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-08-15T18:08:55.305637+00:00",
+  "updated_at": "2026-08-15T18:14:33.263357+00:00",
   "counts": {
-    "positional": 9,
-    "watch": 5,
+    "positional": 8,
+    "watch": 3,
     "alerts_4plus": 100
   },
   "alerts_4plus": [
@@ -6215,24 +6215,6 @@
         "vcp_stars": 5
       },
       {
-        "tv_symbol": "NSE:ASIANENE",
-        "company_name": "Asian Energy Services Limited",
-        "stars": 5,
-        "trigger_type": "RESULT",
-        "recognized_on": "13Aug",
-        "vcp_score": 11,
-        "vcp_coil": true,
-        "category": "POSITIONAL",
-        "entry": 374.4,
-        "stop_ema": "EMA50",
-        "reason": "EMA20>EMA50 stack, EMA50 slope +1.775%, Weekly VCP score 11/12 (coil 14.32%<24.04%<37.5%)",
-        "sl": 367.6,
-        "sl_pts": 6.8,
-        "qty": 730,
-        "risk_inr": 5000,
-        "vcp_stars": 5
-      },
-      {
         "tv_symbol": "NSE:GKSL",
         "company_name": "Gujarat Kidney And Super Speciality Limited",
         "stars": 5,
@@ -6346,24 +6328,6 @@
         "note": "Wave-3 structure detected but close is below EMA50 \u2014 no valid EMA-ladder stop (EMA50 is above entry). Watch-only.",
         "stars": 5,
         "company_name": "IZMO Ltd-$",
-        "trigger_type": "RESULT"
-      },
-      {
-        "tv_symbol": "NSE:IZMO",
-        "close": 939.45,
-        "ema50": 978.16,
-        "note": "Wave-3 structure detected but close is below EMA50 \u2014 no valid EMA-ladder stop (EMA50 is above entry). Watch-only.",
-        "stars": 5,
-        "company_name": "IZMO Limited",
-        "trigger_type": "RESULT"
-      },
-      {
-        "tv_symbol": "NSE:SANSTAR",
-        "close": 111.5,
-        "ema50": 111.8724,
-        "note": "Wave-3 structure detected but close is below EMA50 \u2014 no valid EMA-ladder stop (EMA50 is above entry). Watch-only.",
-        "stars": 5,
-        "company_name": "Sanstar Limited",
         "trigger_type": "RESULT"
       },
       {
