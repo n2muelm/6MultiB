@@ -14,6 +14,8 @@
 import argparse
 import io
 import requests
+
+import in_technical
 import json
 import time
 import threading
@@ -3415,6 +3417,38 @@ class AlphaScanner:
         with open(Config.OUTCOME_REPORT_PATH, "w", encoding="utf-8") as handle:
             json.dump(OutcomeLedger.export(self.db.conn), handle, indent=2)
         self._write_json()
+
+        # Engine-2 technical tier for 8POS (India positional, weekly VCP).
+        # 4★/5★ results AND order events feed the filter (same rule as 4US).
+        try:
+            alerts4 = self.db.get_top(min_rating=4, limit=100)
+            technical = in_technical.classify_events(self.db.conn, alerts4)
+            logger.info(
+                "8POS technical tier: POSITIONAL %d / WATCH %d",
+                len(technical.get("POSITIONAL") or []),
+                len(technical.get("WATCH") or []),
+            )
+        except Exception as exc:
+            logger.error("Technical tier failed: %s", exc)
+            alerts4 = []
+            technical = {"POSITIONAL": [], "WATCH": []}
+
+        with open("latest_results.json", "w", encoding="utf-8") as handle:
+            json.dump(
+                {
+                    "updated_at": datetime.now(timezone.utc).isoformat(),
+                    "counts": {
+                        "positional": len(technical.get("POSITIONAL") or []),
+                        "watch": len(technical.get("WATCH") or []),
+                        "alerts_4plus": len(alerts4),
+                    },
+                    "alerts_4plus": alerts4,
+                    "technical": technical,
+                },
+                handle,
+                indent=2,
+                default=str,
+            )
 
         fingerprint = self.tv.managed_fingerprint()
         previous_fingerprint = self.db.get_metadata("tv_fingerprint")
