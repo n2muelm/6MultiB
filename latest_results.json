@@ -1,11 +1,72 @@
 {
-  "updated_at": "2026-08-16T17:23:59.159004+00:00",
+  "updated_at": "2026-08-16T18:34:53.627096+00:00",
   "counts": {
     "positional": 9,
     "watch": 3,
     "alerts_4plus": 100
   },
   "alerts_4plus": [
+    {
+      "result_id": "058a87a1f473569f2e84bba0221146cb",
+      "company": "Cambridge Technology Enterprises Limited",
+      "symbol": "CTE",
+      "bse_code": "",
+      "bse_symbol": "",
+      "source": "NSE",
+      "filing_time": "16-Aug-2026 23:54:54",
+      "tv_symbol": "NSE:CTE",
+      "trigger_type": "RESULT",
+      "exceptional_result": true,
+      "data_confidence": 96,
+      "data_confidence_grade": "A",
+      "confidence_issues": [],
+      "quarter": "Q1FY27",
+      "financials": {
+        "revenue_cr": 48.37,
+        "revenue_prev_cr": 50.26,
+        "sales_growth_pct": -3.8,
+        "profit_cr": 7.08,
+        "profit_prev_cr": 0.59,
+        "profit_growth_pct": 1100.0,
+        "opm_pct": 19.6,
+        "opm_prev_pct": 6.1,
+        "margin_change_bps": 1349.0,
+        "eps": 3.61,
+        "eps_prev": 0.3,
+        "operating_cash_flow_cr": 36.0,
+        "operating_cash_flow_prev_cr": 52.0,
+        "promoter_holding_pct": 57.13,
+        "promoter_holding_prev_pct": 55.75,
+        "stock_pe": 11.0,
+        "parse_source": "SCREENER"
+      },
+      "rating": {
+        "stars": 5,
+        "label": "BEST RESULTS",
+        "why": "MARGIN EXPLOSION \ud83d\udcc8",
+        "tags": [
+          "MARGIN EXPLOSION \ud83d\udcc8"
+        ]
+      },
+      "profile": {
+        "result": "Exceptional Results",
+        "importance": "\u2b50\ufe0f\u2b50\ufe0f\u2b50\ufe0f\u2705",
+        "exceptional": true,
+        "recognized_on": "17Aug",
+        "trigger_type": "RESULT",
+        "confidence": 96,
+        "confidence_grade": "A",
+        "valuation": "Low valuation",
+        "cautions": [
+          "Sales down",
+          "Operating cash flow down"
+        ],
+        "remark": "Exceptional Results \u2022 Low valuation \u2022 Sales down; Operating cash flow down",
+        "study_only": true
+      },
+      "price": 38.8,
+      "market_cap_cr": 76.0
+    },
     {
       "result_id": "0b957e8063e9af4d71b74f7415de4e4c",
       "company": "Gyftr Limited",
@@ -6110,70 +6171,6 @@
       },
       "price": 2.5,
       "market_cap_cr": 10.0
-    },
-    {
-      "result_id": "7cc2b9341ec3a2435d25f84335717231",
-      "company": "JHS Svendgaard Retail Ventures Ltd",
-      "symbol": "RETAIL",
-      "bse_code": "544197",
-      "bse_symbol": "RETAIL",
-      "source": "BSE",
-      "filing_time": "2026-08-13T15:08:09.293",
-      "tv_symbol": "NSE:RETAIL",
-      "trigger_type": "RESULT",
-      "exceptional_result": true,
-      "data_confidence": 92,
-      "data_confidence_grade": "A",
-      "confidence_issues": [
-        "Financial period is unclear",
-        "EPS comparison is unavailable"
-      ],
-      "quarter": "Q?FY??",
-      "financials": {
-        "revenue_cr": 4.02,
-        "revenue_prev_cr": 3.31,
-        "sales_growth_pct": 21.5,
-        "profit_cr": 0.13,
-        "profit_prev_cr": -0.07,
-        "profit_growth_pct": 999.0,
-        "opm_pct": -20.1,
-        "opm_prev_pct": -12.1,
-        "margin_change_bps": -796.0,
-        "eps": 0.0,
-        "eps_prev": 0.0,
-        "operating_cash_flow_cr": 5.01,
-        "operating_cash_flow_prev_cr": 0.0,
-        "promoter_holding_pct": 44.52,
-        "promoter_holding_prev_pct": 44.52,
-        "stock_pe": 0.0,
-        "parse_source": "OFFICIAL_EXCHANGE_PDF"
-      },
-      "rating": {
-        "stars": 5,
-        "label": "BEST RESULTS",
-        "why": "PROFIT EXPLOSION \ud83d\ude80 | MEGA TURNAROUND \ud83d\udd04",
-        "tags": [
-          "PROFIT EXPLOSION \ud83d\ude80",
-          "MEGA TURNAROUND \ud83d\udd04"
-        ]
-      },
-      "profile": {
-        "result": "Exceptional Results",
-        "importance": "\u2b50\ufe0f\u2b50\ufe0f\u2b50\ufe0f\u2705",
-        "exceptional": true,
-        "recognized_on": "13Aug",
-        "trigger_type": "RESULT",
-        "confidence": 92,
-        "confidence_grade": "A",
-        "valuation": "Valuation N/A",
-        "cautions": [
-          "OPM down 796 bps"
-        ],
-        "remark": "Exceptional Results \u2022 Valuation N/A \u2022 OPM down 796 bps",
-        "study_only": true
-      },
-      "price": 18.1,
-      "market_cap_cr": 15.0
     }
   ],
   "technical": {
