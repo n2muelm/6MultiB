@@ -2,6 +2,13 @@
 
 All notable changes to **6MultiB** are recorded here.
 
+## 2026-08-16 — 99AllResults retired; single 4★+ 6MultiB list
+- `99AllResults` TradingView watchlist updates stopped completely.
+- 4★/5★ results (EXC + BEST + GOOD) now all live on the single `6MultiB` list.
+- Every sync deletes any stale `99AllResults` list from both TV accounts.
+- Telegram unchanged: still only newly qualified 4★/5★ results (3★ never sent).
+- 3★ and below remain fully stopped (no TV, no Telegram).
+
 ## 2026-08-13 — 🔶 bar on 6MultiB and 99AllResults
 
 - Same `🔶🔶🔶…` separator as the other desks after the header.

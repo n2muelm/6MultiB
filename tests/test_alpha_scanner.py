@@ -220,7 +220,7 @@ class AlphaScannerTests(unittest.TestCase):
         self.assertEqual(payload.count("BSE:400001"), 1)
         self.assertLess(payload.index("BSE:400001"), payload.index("NSE:FIVE"))
 
-    def test_exc_only_on_6multib_and_leftovers_on_99allresults(self):
+    def test_single_6multib_list_holds_all_4star_plus(self):
         manager = alpha.TradingViewManager()
         manager._watchlists = {
             5: {"NSE:EXC", "NSE:BEST"},
@@ -277,32 +277,31 @@ class AlphaScannerTests(unittest.TestCase):
                 ],
             },
         }
-        elite = manager._managed_payload()
-        rest = manager._managed_payload(
-            manager._rest_symbols(),
-            "All Quarterly Results",
-            "No other quarterly results",
-        )
-        self.assertIn("NSE:EXC", elite)
-        self.assertNotIn("NSE:BEST", elite)
-        self.assertNotIn("NSE:GOOD", elite)
-        self.assertNotIn("NSE:IMP", elite)
+        merged = manager._managed_payload()
+        self.assertIn("NSE:EXC", merged)
+        self.assertIn("NSE:BEST", merged)
+        self.assertIn("NSE:GOOD", merged)
+        # 3-star results are stopped entirely: never on 6MultiB.
+        self.assertNotIn("NSE:IMP", merged)
         self.assertIn(
-            "###12.08 • ⭐️⭐️⭐️✅ • EXC • ₹100 • LV • C96A", elite
+            "###12.08 • ⭐️⭐️⭐️✅ • EXC • ₹100 • LV • C96A", merged
         )
-        self.assertTrue(elite[0].startswith("###Top Quarterly Results"))
-        self.assertIn("NSE:BEST", rest)
-        self.assertIn("NSE:GOOD", rest)
-        # 3-star results are stopped entirely: never in 99AllResults.
-        self.assertNotIn("NSE:IMP", rest)
-        self.assertNotIn("NSE:EXC", rest)
-        self.assertTrue(rest[0].startswith("###All Quarterly Results"))
-        self.assertNotIn("###12.08 • ⭐️ • IMP", rest)
+        self.assertTrue(merged[0].startswith("###Top Quarterly Results"))
+
+        specs = manager._list_specs()
+        self.assertEqual(len(specs), 1)
+        self.assertEqual(specs[0]["name"], "6MultiB")
+        self.assertNotIn("99AllResults", [s["name"] for s in specs])
+        self.assertEqual(
+            specs[0]["symbols"],
+            {"NSE:EXC", "NSE:BEST", "NSE:GOOD"},
+        )
+
         summary = manager.get_watchlist_summary()
         self.assertEqual(summary["watchlist_name"], "6MultiB")
-        self.assertEqual(summary["all_results_watchlist_name"], "99AllResults")
+        self.assertEqual(summary["legacy_all_results_name"], "99AllResults")
         self.assertEqual(summary["exc_count"], 1)
-        self.assertEqual(summary["all_results_count"], 2)
+        self.assertEqual(summary["all_results_count"], 0)
 
     def test_compact_caution_rounds_bps_to_percentage(self):
         self.assertEqual(

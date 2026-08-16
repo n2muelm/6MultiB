@@ -5,7 +5,7 @@
 # What's new in v4.0:
 # ✅ Auto-generates TradingView watchlist .txt file
 # ✅ Scans only companies with fresh NSE/BSE result filings
-# ✅ Syncs EXC-only 6MultiB plus leftover 99AllResults across TV accounts
+# ✅ Syncs the single 4★+ 6MultiB list across TV accounts; legacy 99AllResults is deleted
 # ✅ Keeps internal 3★ / 4★ / 5★ results; only ⭐️⭐️⭐️✅ EXC enter 6MultiB
 # ✅ Preserves pre-existing/manual TradingView symbols
 # ✅ Duplicate filing protection and managed-symbol expiry
@@ -101,7 +101,10 @@ class Config:
     TV_SEPARATOR_MARK = "🔶"
     TV_SEPARATOR_LEN = 22
     TV_WATCHLIST_NAME = os.environ.get("TV_WATCHLIST_NAME", "6MultiB").strip() or "6MultiB"
-    TV_WATCHLIST_NAME_ALL = (
+    # Legacy second list ("99AllResults") is retired: 4★/5★ now live together on
+    # the single 6MultiB list. The name is kept only as a delete target so any
+    # stale copy on TradingView is removed permanently.
+    TV_LEGACY_ALL_RESULTS_NAME = (
         os.environ.get("TV_WATCHLIST_NAME_ALL", "99AllResults").strip()
         or "99AllResults"
     )
@@ -293,7 +296,7 @@ class FinancialResult:
 # ============================================================
 
 class TradingViewManager:
-    """Synchronize the EXC 6MultiB list and leftover 99AllResults list."""
+    """Synchronize the single 4★+ 6MultiB list; legacy 99AllResults is deleted."""
 
     def __init__(self):
         self._accounts = self._load_accounts()
@@ -390,7 +393,7 @@ class TradingViewManager:
 
     def add_stock(self, result: FinancialResult):
         # 3-star and below results are stopped entirely: never queued for
-        # TradingView (6MultiB / 99AllResults) and never alerted on Telegram.
+        # TradingView (6MultiB) and never alerted on Telegram.
         if result.star_rating < 4:
             logger.info(
                 "TradingView: skipped %s (%d stars) — below 4-star threshold",
@@ -429,11 +432,7 @@ class TradingViewManager:
             "remark": result.profile_remark,
             "price": result.price,
         }
-        destination = (
-            Config.TV_WATCHLIST_NAME
-            if result.exceptional_result
-            else Config.TV_WATCHLIST_NAME_ALL
-        )
+        destination = Config.TV_WATCHLIST_NAME
         logger.info(
             "TradingView: queued %s for %s (%s)",
             tv_symbol,
@@ -657,7 +656,7 @@ class TradingViewManager:
         }
 
     def _rest_symbols(self) -> set:
-        # 99AllResults = 4-star+ leftovers only. 3-star and below are excluded.
+        # 4★/5★ leftovers (formerly 99AllResults) now live on the same 6MultiB list.
         return self._watchlists[4] - self._exc_symbols()
 
     def get_watchlist_summary(self) -> dict:
@@ -665,10 +664,10 @@ class TradingViewManager:
         rest = self._rest_symbols()
         return {
             "watchlist_name": Config.TV_WATCHLIST_NAME,
-            "all_results_watchlist_name": Config.TV_WATCHLIST_NAME_ALL,
+            "legacy_all_results_name": Config.TV_LEGACY_ALL_RESULTS_NAME,
             "account_count": len(self._accounts),
             "exc_count": len(exc),
-            "all_results_count": len(rest),
+            "all_results_count": 0,
             "best_results_count": len(self._watchlists[5] - exc),
             "good_results_count": len(
                 self._watchlists[4] - self._watchlists[5]
@@ -728,7 +727,7 @@ class TradingViewManager:
             self._write_watchlist_file(
                 Config.TV_FILE_ALL_RESULTS,
                 self._rest_symbols(),
-                f"ALL QUARTERLY RESULTS - {Config.TV_WATCHLIST_NAME_ALL}",
+                f"ALL QUARTERLY RESULTS - {Config.TV_LEGACY_ALL_RESULTS_NAME}",
             )
             self._write_watchlist_file(
                 Config.TV_FILE_ALL,
@@ -886,11 +885,11 @@ class TradingViewManager:
         self,
         symbols=None,
         title: str = "Top Quarterly Results",
-        empty_note: str = "No exceptional quarterly results",
+        empty_note: str = "No 4★+ quarterly results",
     ) -> list:
         now_ist = datetime.now(ZoneInfo("Asia/Kolkata"))
         if symbols is None:
-            symbols = self._exc_symbols()
+            symbols = self._managed_symbols()
         ranked = self._symbols_newest_first(symbols)[
             : Config.TV_WATCHLIST_MAX_SYMBOLS
         ]
@@ -910,6 +909,7 @@ class TradingViewManager:
         """Stable hash of scanner-managed symbols and their displayed details."""
         symbols = sorted(self._watchlists[3])
         content = {
+            "managed": sorted(self._managed_symbols()),
             "exc": sorted(self._exc_symbols()),
             "rest": sorted(self._rest_symbols()),
             "best": sorted(self._watchlists[5]),
@@ -925,7 +925,7 @@ class TradingViewManager:
         return hashlib.sha256(encoded).hexdigest()
 
     def sync(self, remove_symbols=None) -> list:
-        """Update 6MultiB (EXC only) and 99AllResults (leftovers) on every account."""
+        """Update the single 6MultiB list (4★+ only) and delete legacy 99AllResults on every account."""
         results = []
         if not self._accounts:
             logger.warning("TradingView sync skipped: no configured accounts")
@@ -938,17 +938,56 @@ class TradingViewManager:
         return [
             {
                 "name": Config.TV_WATCHLIST_NAME,
-                "symbols": self._exc_symbols(),
+                "symbols": self._managed_symbols(),
                 "title": "Top Quarterly Results",
-                "empty": "No exceptional quarterly results",
-            },
-            {
-                "name": Config.TV_WATCHLIST_NAME_ALL,
-                "symbols": self._rest_symbols(),
-                "title": "All Quarterly Results",
-                "empty": "No other quarterly results",
-            },
+                "empty": "No 4★+ quarterly results",
+            }
         ]
+
+    def _managed_symbols(self) -> set:
+        """Everything that lands on TradingView: 4★ and 5★ results only."""
+        return self._exc_symbols() | self._rest_symbols()
+
+    def _delete_named_list(
+        self, session: requests.Session, label: str, watchlists: list, name: str
+    ) -> dict:
+        """Delete a named watchlist if it still exists on the account."""
+        target = next(
+            (
+                item for item in watchlists
+                if str(item.get("name", "")).casefold() == name.casefold()
+            ),
+            None,
+        )
+        if target is None:
+            return {"name": name, "ok": True, "deleted": False}
+        list_id = target.get("id")
+        if not list_id:
+            return {"name": name, "ok": False, "deleted": False, "error": "no list id"}
+        if Config.TV_DRY_RUN:
+            return {"name": name, "ok": True, "deleted": False, "dry_run": True}
+        try:
+            response = session.delete(
+                f"{Config.TV_CUSTOM_LIST_API}{list_id}/", timeout=20
+            )
+        except Exception as exc:
+            logger.warning(
+                "%s: legacy list '%s' delete failed: %s", label, name, exc
+            )
+            return {"name": name, "ok": False, "deleted": False, "error": str(exc)}
+        if not response.ok:
+            logger.warning(
+                "%s: legacy list '%s' delete returned HTTP %s",
+                label, name, response.status_code,
+            )
+            return {
+                "name": name,
+                "ok": False,
+                "deleted": False,
+                "error": f"HTTP {response.status_code}",
+            }
+        logger.info("%s: deleted legacy '%s' watchlist", label, name)
+        return {"name": name, "ok": True, "deleted": True}
 
     def _sync_account(self, account: dict) -> dict:
         label = account["label"]
@@ -965,6 +1004,9 @@ class TradingViewManager:
                 list_results.append(item)
                 if item.get("created") and item.get("target"):
                     watchlists.append(item["target"])
+            legacy = self._delete_named_list(
+                session, label, watchlists, Config.TV_LEGACY_ALL_RESULTS_NAME
+            )
             ok = bool(list_results) and all(item.get("ok") for item in list_results)
             return {
                 "account": label,
@@ -981,6 +1023,7 @@ class TradingViewManager:
                     }
                     for item in list_results
                 ],
+                "legacy_deleted": legacy,
             }
         except Exception as exc:
             logger.error("%s: TradingView sync failed: %s", label, exc)
@@ -3666,8 +3709,8 @@ class AlphaScanner:
 ║  Fresh NSE/BSE financial-result filings only                ║
 ║  Best/Good Results, CMP, valuation and cautions              ║
 ║  No general developments or PPT/concall tracking             ║
-║  TV: 6MultiB = EXC only; 99AllResults = GOOD/BEST (4★+)     ║
-║  3★ and below are stopped entirely (no TV, no Telegram)      ║
+║  TV: 6MultiB = 4★/5★ only (EXC + BEST + GOOD)               ║
+║  99AllResults retired — deleted from TradingView             ║
 ║  Existing watchlist symbols preserved                        ║
 ╚══════════════════════════════════════════════════════════════╝
         """)
