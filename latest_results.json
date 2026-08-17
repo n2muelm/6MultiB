@@ -1,11 +1,71 @@
 {
-  "updated_at": "2026-08-17T09:47:26.837579+00:00",
+  "updated_at": "2026-08-17T10:36:53.516088+00:00",
   "counts": {
     "positional": 5,
     "watch": 4,
     "alerts_4plus": 100
   },
   "alerts_4plus": [
+    {
+      "result_id": "a3870ffd1decfe85ff6df20e8686f04d",
+      "company": "CMR Green Technologies Limited",
+      "symbol": "CMRGREEN",
+      "bse_code": "",
+      "bse_symbol": "",
+      "source": "NSE",
+      "filing_time": "17-Aug-2026 15:23:44",
+      "tv_symbol": "NSE:CMRGREEN",
+      "trigger_type": "RESULT",
+      "exceptional_result": false,
+      "data_confidence": 96,
+      "data_confidence_grade": "A",
+      "confidence_issues": [],
+      "quarter": "Q1FY27",
+      "financials": {
+        "revenue_cr": 3123.0,
+        "revenue_prev_cr": 1627.0,
+        "sales_growth_pct": 91.9,
+        "profit_cr": 68.0,
+        "profit_prev_cr": 23.0,
+        "profit_growth_pct": 195.7,
+        "opm_pct": 4.3,
+        "opm_prev_pct": 3.0,
+        "margin_change_bps": 130.0,
+        "eps": 2.8,
+        "eps_prev": 1.21,
+        "operating_cash_flow_cr": -410.0,
+        "operating_cash_flow_prev_cr": -92.0,
+        "promoter_holding_pct": 84.0,
+        "promoter_holding_prev_pct": 0.0,
+        "stock_pe": 21.4,
+        "parse_source": "SCREENER"
+      },
+      "rating": {
+        "stars": 5,
+        "label": "BEST RESULTS",
+        "why": "REVENUE ROCKET \ud83d\ude80",
+        "tags": [
+          "REVENUE ROCKET \ud83d\ude80"
+        ]
+      },
+      "profile": {
+        "result": "Best Results",
+        "importance": "\u2b50\ufe0f\u2b50\ufe0f\u2b50\ufe0f",
+        "exceptional": false,
+        "recognized_on": "17Aug",
+        "trigger_type": "RESULT",
+        "confidence": 96,
+        "confidence_grade": "A",
+        "valuation": "Low valuation",
+        "cautions": [
+          "Operating cash flow negative"
+        ],
+        "remark": "Best Results \u2022 Low valuation \u2022 Operating cash flow negative",
+        "study_only": true
+      },
+      "price": 216.0,
+      "market_cap_cr": 4730.0
+    },
     {
       "result_id": "c503709a9c009c6ccce7ea7322ee9432",
       "company": "Rushil Decor Limited",
@@ -6102,70 +6162,6 @@
       },
       "price": 425.0,
       "market_cap_cr": 768.0
-    },
-    {
-      "result_id": "e5493061ec74eae91a5ad7c3d96b45c7",
-      "company": "Jeevan Scientific Technology Ltd",
-      "symbol": "",
-      "bse_code": "538837",
-      "bse_symbol": "JSTL",
-      "source": "BSE",
-      "filing_time": "2026-08-13T15:01:53.833",
-      "tv_symbol": "BSE:JSTL",
-      "trigger_type": "RESULT",
-      "exceptional_result": true,
-      "data_confidence": 96,
-      "data_confidence_grade": "A",
-      "confidence_issues": [],
-      "quarter": "Q4FY26",
-      "financials": {
-        "revenue_cr": 21.29,
-        "revenue_prev_cr": 10.06,
-        "sales_growth_pct": 111.6,
-        "profit_cr": 1.84,
-        "profit_prev_cr": -1.26,
-        "profit_growth_pct": 999.0,
-        "opm_pct": 20.1,
-        "opm_prev_pct": -3.8,
-        "margin_change_bps": 2393.0,
-        "eps": 0.81,
-        "eps_prev": -0.82,
-        "operating_cash_flow_cr": 0.42,
-        "operating_cash_flow_prev_cr": 10.07,
-        "promoter_holding_pct": 30.25,
-        "promoter_holding_prev_pct": 30.25,
-        "stock_pe": 145.0,
-        "parse_source": "SCREENER"
-      },
-      "rating": {
-        "stars": 5,
-        "label": "BEST RESULTS",
-        "why": "ALL-ROUND BLOWOUT \ud83d\udd25 | PROFIT EXPLOSION \ud83d\ude80 | REVENUE ROCKET \ud83d\ude80 | MEGA TURNAROUND \ud83d\udd04 | MARGIN EXPLOSION \ud83d\udcc8",
-        "tags": [
-          "ALL-ROUND BLOWOUT \ud83d\udd25",
-          "PROFIT EXPLOSION \ud83d\ude80",
-          "REVENUE ROCKET \ud83d\ude80",
-          "MEGA TURNAROUND \ud83d\udd04",
-          "MARGIN EXPLOSION \ud83d\udcc8"
-        ]
-      },
-      "profile": {
-        "result": "Exceptional Results",
-        "importance": "\u2b50\ufe0f\u2b50\ufe0f\u2b50\ufe0f\u2705",
-        "exceptional": true,
-        "recognized_on": "13Aug",
-        "trigger_type": "RESULT",
-        "confidence": 96,
-        "confidence_grade": "A",
-        "valuation": "High valuation",
-        "cautions": [
-          "Operating cash flow down"
-        ],
-        "remark": "Exceptional Results \u2022 High valuation \u2022 Operating cash flow down",
-        "study_only": true
-      },
-      "price": 82.8,
-      "market_cap_cr": 166.0
     }
   ],
   "technical": {
