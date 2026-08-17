@@ -1,11 +1,70 @@
 {
-  "updated_at": "2026-08-17T03:04:49.535553+00:00",
+  "updated_at": "2026-08-17T04:47:48.061171+00:00",
   "counts": {
     "positional": 9,
     "watch": 3,
     "alerts_4plus": 100
   },
   "alerts_4plus": [
+    {
+      "result_id": "c503709a9c009c6ccce7ea7322ee9432",
+      "company": "Rushil Decor Limited",
+      "symbol": "RUSHIL",
+      "bse_code": "",
+      "bse_symbol": "",
+      "source": "NSE",
+      "filing_time": "17-Aug-2026 10:12:27",
+      "tv_symbol": "NSE:RUSHIL",
+      "trigger_type": "RESULT",
+      "exceptional_result": true,
+      "data_confidence": 96,
+      "data_confidence_grade": "A",
+      "confidence_issues": [],
+      "quarter": "Q1FY27",
+      "financials": {
+        "revenue_cr": 229.0,
+        "revenue_prev_cr": 179.16,
+        "sales_growth_pct": 27.8,
+        "profit_cr": 1.98,
+        "profit_prev_cr": -14.07,
+        "profit_growth_pct": 999.0,
+        "opm_pct": 8.0,
+        "opm_prev_pct": -1.2,
+        "margin_change_bps": 916.0,
+        "eps": 0.07,
+        "eps_prev": -0.48,
+        "operating_cash_flow_cr": 89.0,
+        "operating_cash_flow_prev_cr": 108.0,
+        "promoter_holding_pct": 55.11,
+        "promoter_holding_prev_pct": 55.11,
+        "stock_pe": 22.2,
+        "parse_source": "SCREENER"
+      },
+      "rating": {
+        "stars": 5,
+        "label": "BEST RESULTS",
+        "why": "PROFIT EXPLOSION \ud83d\ude80 | MEGA TURNAROUND \ud83d\udd04",
+        "tags": [
+          "PROFIT EXPLOSION \ud83d\ude80",
+          "MEGA TURNAROUND \ud83d\udd04"
+        ]
+      },
+      "profile": {
+        "result": "Exceptional Results",
+        "importance": "\u2b50\ufe0f\u2b50\ufe0f\u2b50\ufe0f\u2705",
+        "exceptional": true,
+        "recognized_on": "17Aug",
+        "trigger_type": "RESULT",
+        "confidence": 96,
+        "confidence_grade": "A",
+        "valuation": "Low valuation",
+        "cautions": [],
+        "remark": "Exceptional Results \u2022 Low valuation",
+        "study_only": true
+      },
+      "price": 17.2,
+      "market_cap_cr": 505.0
+    },
     {
       "result_id": "058a87a1f473569f2e84bba0221146cb",
       "company": "Cambridge Technology Enterprises Limited",
@@ -6107,70 +6166,6 @@
       },
       "price": 82.8,
       "market_cap_cr": 166.0
-    },
-    {
-      "result_id": "4a81f07874d7291515a01bb28d668a7d",
-      "company": "Leel Electricals Ltd",
-      "symbol": "LEEL",
-      "bse_code": "517518",
-      "bse_symbol": "LEEL",
-      "source": "BSE",
-      "filing_time": "2026-08-13T15:06:31.747",
-      "tv_symbol": "BSE:LEEL",
-      "trigger_type": "RESULT",
-      "exceptional_result": true,
-      "data_confidence": 92,
-      "data_confidence_grade": "A",
-      "confidence_issues": [
-        "Financial period is unclear",
-        "EPS comparison is unavailable"
-      ],
-      "quarter": "Q?FY??",
-      "financials": {
-        "revenue_cr": 1281.71,
-        "revenue_prev_cr": 148.11,
-        "sales_growth_pct": 765.4,
-        "profit_cr": 96.01,
-        "profit_prev_cr": 7.82,
-        "profit_growth_pct": 1127.7,
-        "opm_pct": 14.4,
-        "opm_prev_pct": 16.0,
-        "margin_change_bps": -159.0,
-        "eps": 0.0,
-        "eps_prev": 0.0,
-        "operating_cash_flow_cr": 1063.0,
-        "operating_cash_flow_prev_cr": 67.0,
-        "promoter_holding_pct": 69.15,
-        "promoter_holding_prev_pct": 69.15,
-        "stock_pe": 0.97,
-        "parse_source": "OFFICIAL_EXCHANGE_PDF"
-      },
-      "rating": {
-        "stars": 5,
-        "label": "BEST RESULTS",
-        "why": "PROFIT EXPLOSION \ud83d\ude80 | REVENUE ROCKET \ud83d\ude80",
-        "tags": [
-          "PROFIT EXPLOSION \ud83d\ude80",
-          "REVENUE ROCKET \ud83d\ude80"
-        ]
-      },
-      "profile": {
-        "result": "Exceptional Results",
-        "importance": "\u2b50\ufe0f\u2b50\ufe0f\u2b50\ufe0f\u2705",
-        "exceptional": true,
-        "recognized_on": "13Aug",
-        "trigger_type": "RESULT",
-        "confidence": 92,
-        "confidence_grade": "A",
-        "valuation": "Low valuation",
-        "cautions": [
-          "OPM down 159 bps"
-        ],
-        "remark": "Exceptional Results \u2022 Low valuation \u2022 OPM down 159 bps",
-        "study_only": true
-      },
-      "price": 2.5,
-      "market_cap_cr": 10.0
     }
   ],
   "technical": {
