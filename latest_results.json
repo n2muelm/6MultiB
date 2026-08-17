@@ -1,11 +1,72 @@
 {
-  "updated_at": "2026-08-17T11:31:17.527849+00:00",
+  "updated_at": "2026-08-17T12:51:56.184284+00:00",
   "counts": {
     "positional": 5,
     "watch": 4,
     "alerts_4plus": 100
   },
   "alerts_4plus": [
+    {
+      "result_id": "7c6cd31a765f3586f22e902521a4943e",
+      "company": "Sical Logistics Limited",
+      "symbol": "SICALLOG",
+      "bse_code": "",
+      "bse_symbol": "",
+      "source": "NSE",
+      "filing_time": "17-Aug-2026 17:43:13",
+      "tv_symbol": "NSE:SICALLOG",
+      "trigger_type": "RESULT",
+      "exceptional_result": true,
+      "data_confidence": 96,
+      "data_confidence_grade": "A",
+      "confidence_issues": [],
+      "quarter": "Q1FY27",
+      "financials": {
+        "revenue_cr": 133.0,
+        "revenue_prev_cr": 98.0,
+        "sales_growth_pct": 35.7,
+        "profit_cr": 21.0,
+        "profit_prev_cr": -3.0,
+        "profit_growth_pct": 999.0,
+        "opm_pct": 19.0,
+        "opm_prev_pct": 24.0,
+        "margin_change_bps": -500.0,
+        "eps": 2.52,
+        "eps_prev": -0.21,
+        "operating_cash_flow_cr": 52.0,
+        "operating_cash_flow_prev_cr": 20.0,
+        "promoter_holding_pct": 73.5,
+        "promoter_holding_prev_pct": 73.5,
+        "stock_pe": 3624.0,
+        "parse_source": "SCREENER"
+      },
+      "rating": {
+        "stars": 5,
+        "label": "BEST RESULTS",
+        "why": "PROFIT EXPLOSION \ud83d\ude80 | MEGA TURNAROUND \ud83d\udd04",
+        "tags": [
+          "PROFIT EXPLOSION \ud83d\ude80",
+          "MEGA TURNAROUND \ud83d\udd04"
+        ]
+      },
+      "profile": {
+        "result": "Exceptional Results",
+        "importance": "\u2b50\ufe0f\u2b50\ufe0f\u2b50\ufe0f\u2705",
+        "exceptional": true,
+        "recognized_on": "17Aug",
+        "trigger_type": "RESULT",
+        "confidence": 96,
+        "confidence_grade": "A",
+        "valuation": "Over valuation",
+        "cautions": [
+          "OPM down 500 bps"
+        ],
+        "remark": "Exceptional Results \u2022 Over valuation \u2022 OPM down 500 bps",
+        "study_only": true
+      },
+      "price": 112.0,
+      "market_cap_cr": 894.0
+    },
     {
       "result_id": "1cf132893e7c66af6e8c413151060908",
       "company": "Om Freight Forwarders Limited",
@@ -6098,67 +6159,6 @@
       },
       "price": 91.0,
       "market_cap_cr": 3880.0
-    },
-    {
-      "result_id": "4b539fc41bbca2e9fa51da854f361519",
-      "company": "JOJO Ltd",
-      "symbol": "",
-      "bse_code": "531910",
-      "bse_symbol": "JOJO",
-      "source": "BSE",
-      "filing_time": "2026-08-13T14:47:14.897",
-      "tv_symbol": "BSE:JOJO",
-      "trigger_type": "RESULT",
-      "exceptional_result": true,
-      "data_confidence": 96,
-      "data_confidence_grade": "A",
-      "confidence_issues": [],
-      "quarter": "Q4FY26",
-      "financials": {
-        "revenue_cr": 12.6,
-        "revenue_prev_cr": 1.43,
-        "sales_growth_pct": 781.1,
-        "profit_cr": 4.79,
-        "profit_prev_cr": 0.06,
-        "profit_growth_pct": 7883.3,
-        "opm_pct": 48.1,
-        "opm_prev_pct": -67.1,
-        "margin_change_bps": 11523.0,
-        "eps": 0.94,
-        "eps_prev": 0.01,
-        "operating_cash_flow_cr": 10.54,
-        "operating_cash_flow_prev_cr": -12.94,
-        "promoter_holding_pct": 67.79,
-        "promoter_holding_prev_pct": 67.8,
-        "stock_pe": 198.0,
-        "parse_source": "SCREENER"
-      },
-      "rating": {
-        "stars": 5,
-        "label": "BEST RESULTS",
-        "why": "ALL-ROUND BLOWOUT \ud83d\udd25 | PROFIT EXPLOSION \ud83d\ude80 | REVENUE ROCKET \ud83d\ude80 | MARGIN EXPLOSION \ud83d\udcc8",
-        "tags": [
-          "ALL-ROUND BLOWOUT \ud83d\udd25",
-          "PROFIT EXPLOSION \ud83d\ude80",
-          "REVENUE ROCKET \ud83d\ude80",
-          "MARGIN EXPLOSION \ud83d\udcc8"
-        ]
-      },
-      "profile": {
-        "result": "Exceptional Results",
-        "importance": "\u2b50\ufe0f\u2b50\ufe0f\u2b50\ufe0f\u2705",
-        "exceptional": true,
-        "recognized_on": "13Aug",
-        "trigger_type": "RESULT",
-        "confidence": 96,
-        "confidence_grade": "A",
-        "valuation": "Over valuation",
-        "cautions": [],
-        "remark": "Exceptional Results \u2022 Over valuation",
-        "study_only": true
-      },
-      "price": 161.0,
-      "market_cap_cr": 1111.0
     }
   ],
   "technical": {
