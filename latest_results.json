@@ -1,11 +1,71 @@
 {
-  "updated_at": "2026-08-17T10:36:53.516088+00:00",
+  "updated_at": "2026-08-17T11:31:17.527849+00:00",
   "counts": {
     "positional": 5,
     "watch": 4,
     "alerts_4plus": 100
   },
   "alerts_4plus": [
+    {
+      "result_id": "1cf132893e7c66af6e8c413151060908",
+      "company": "Om Freight Forwarders Limited",
+      "symbol": "OMFREIGHT",
+      "bse_code": "",
+      "bse_symbol": "",
+      "source": "NSE",
+      "filing_time": "17-Aug-2026 16:20:42",
+      "tv_symbol": "NSE:OMFREIGHT",
+      "trigger_type": "RESULT",
+      "exceptional_result": true,
+      "data_confidence": 96,
+      "data_confidence_grade": "A",
+      "confidence_issues": [],
+      "quarter": "Q1FY27",
+      "financials": {
+        "revenue_cr": 193.35,
+        "revenue_prev_cr": 94.43,
+        "sales_growth_pct": 104.8,
+        "profit_cr": 7.3,
+        "profit_prev_cr": 3.25,
+        "profit_growth_pct": 124.6,
+        "opm_pct": 5.8,
+        "opm_prev_pct": 5.9,
+        "margin_change_bps": -2.0,
+        "eps": 2.17,
+        "eps_prev": 1.02,
+        "operating_cash_flow_cr": -7.0,
+        "operating_cash_flow_prev_cr": 40.0,
+        "promoter_holding_pct": 74.85,
+        "promoter_holding_prev_pct": 74.85,
+        "stock_pe": 16.1,
+        "parse_source": "SCREENER"
+      },
+      "rating": {
+        "stars": 5,
+        "label": "BEST RESULTS",
+        "why": "REVENUE ROCKET \ud83d\ude80",
+        "tags": [
+          "REVENUE ROCKET \ud83d\ude80"
+        ]
+      },
+      "profile": {
+        "result": "Exceptional Results",
+        "importance": "\u2b50\ufe0f\u2b50\ufe0f\u2b50\ufe0f\u2705",
+        "exceptional": true,
+        "recognized_on": "17Aug",
+        "trigger_type": "RESULT",
+        "confidence": 96,
+        "confidence_grade": "A",
+        "valuation": "Low valuation",
+        "cautions": [
+          "Operating cash flow negative"
+        ],
+        "remark": "Exceptional Results \u2022 Low valuation \u2022 Operating cash flow negative",
+        "study_only": true
+      },
+      "price": 96.0,
+      "market_cap_cr": 323.0
+    },
     {
       "result_id": "a3870ffd1decfe85ff6df20e8686f04d",
       "company": "CMR Green Technologies Limited",
@@ -6099,69 +6159,6 @@
       },
       "price": 161.0,
       "market_cap_cr": 1111.0
-    },
-    {
-      "result_id": "32be18659b63d5736d0357dad712f36e",
-      "company": "SMT Engineering Ltd",
-      "symbol": "",
-      "bse_code": "538563",
-      "bse_symbol": "SMTEL",
-      "source": "BSE",
-      "filing_time": "2026-08-13T14:58:55.38",
-      "tv_symbol": "BSE:SMTEL",
-      "trigger_type": "RESULT",
-      "exceptional_result": true,
-      "data_confidence": 96,
-      "data_confidence_grade": "A",
-      "confidence_issues": [],
-      "quarter": "Q4FY26",
-      "financials": {
-        "revenue_cr": 74.0,
-        "revenue_prev_cr": 20.0,
-        "sales_growth_pct": 270.0,
-        "profit_cr": 12.0,
-        "profit_prev_cr": 2.0,
-        "profit_growth_pct": 500.0,
-        "opm_pct": 28.0,
-        "opm_prev_pct": 14.0,
-        "margin_change_bps": 1400.0,
-        "eps": 6.67,
-        "eps_prev": 1.31,
-        "operating_cash_flow_cr": -48.0,
-        "operating_cash_flow_prev_cr": -31.0,
-        "promoter_holding_pct": 67.44,
-        "promoter_holding_prev_pct": 67.44,
-        "stock_pe": 33.3,
-        "parse_source": "SCREENER"
-      },
-      "rating": {
-        "stars": 5,
-        "label": "BEST RESULTS",
-        "why": "ALL-ROUND BLOWOUT \ud83d\udd25 | PROFIT EXPLOSION \ud83d\ude80 | REVENUE ROCKET \ud83d\ude80 | MARGIN EXPLOSION \ud83d\udcc8",
-        "tags": [
-          "ALL-ROUND BLOWOUT \ud83d\udd25",
-          "PROFIT EXPLOSION \ud83d\ude80",
-          "REVENUE ROCKET \ud83d\ude80",
-          "MARGIN EXPLOSION \ud83d\udcc8"
-        ]
-      },
-      "profile": {
-        "result": "Exceptional Results",
-        "importance": "\u2b50\ufe0f\u2b50\ufe0f\u2b50\ufe0f\u2705",
-        "exceptional": true,
-        "recognized_on": "13Aug",
-        "trigger_type": "RESULT",
-        "confidence": 96,
-        "confidence_grade": "A",
-        "valuation": "Low valuation",
-        "cautions": [
-          "Operating cash flow negative"
-        ],
-        "remark": "Exceptional Results \u2022 Low valuation \u2022 Operating cash flow negative",
-        "study_only": true
-      },
-      "price": 425.0,
-      "market_cap_cr": 768.0
     }
   ],
   "technical": {
