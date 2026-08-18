@@ -1,11 +1,196 @@
 {
-  "updated_at": "2026-08-18T10:34:10.731591+00:00",
+  "updated_at": "2026-08-18T11:30:14.109820+00:00",
   "counts": {
     "positional": 7,
     "watch": 3,
     "alerts_4plus": 100
   },
   "alerts_4plus": [
+    {
+      "result_id": "f7c960bae0d93fb829dee2bb8ca0d837",
+      "company": "Onelife Capital Advisors Limited",
+      "symbol": "ONELIFECAP",
+      "bse_code": "",
+      "bse_symbol": "",
+      "source": "NSE",
+      "filing_time": "18-Aug-2026 16:39:18",
+      "tv_symbol": "NSE:ONELIFECAP",
+      "trigger_type": "RESULT",
+      "exceptional_result": true,
+      "data_confidence": 96,
+      "data_confidence_grade": "A",
+      "confidence_issues": [],
+      "quarter": "Q1FY27",
+      "financials": {
+        "revenue_cr": 7.2,
+        "revenue_prev_cr": 0.85,
+        "sales_growth_pct": 747.1,
+        "profit_cr": 3.89,
+        "profit_prev_cr": -0.52,
+        "profit_growth_pct": 999.0,
+        "opm_pct": 54.7,
+        "opm_prev_pct": -141.2,
+        "margin_change_bps": 19590.0,
+        "eps": 1.0,
+        "eps_prev": -0.14,
+        "operating_cash_flow_cr": -44.59,
+        "operating_cash_flow_prev_cr": 57.8,
+        "promoter_holding_pct": 26.03,
+        "promoter_holding_prev_pct": 26.03,
+        "stock_pe": 13.7,
+        "parse_source": "SCREENER"
+      },
+      "rating": {
+        "stars": 5,
+        "label": "BEST RESULTS",
+        "why": "ALL-ROUND BLOWOUT \ud83d\udd25 | PROFIT EXPLOSION \ud83d\ude80 | REVENUE ROCKET \ud83d\ude80 | MEGA TURNAROUND \ud83d\udd04 | MARGIN EXPLOSION \ud83d\udcc8",
+        "tags": [
+          "ALL-ROUND BLOWOUT \ud83d\udd25",
+          "PROFIT EXPLOSION \ud83d\ude80",
+          "REVENUE ROCKET \ud83d\ude80",
+          "MEGA TURNAROUND \ud83d\udd04",
+          "MARGIN EXPLOSION \ud83d\udcc8"
+        ]
+      },
+      "profile": {
+        "result": "Exceptional Results",
+        "importance": "\u2b50\ufe0f\u2b50\ufe0f\u2b50\ufe0f\u2705",
+        "exceptional": true,
+        "recognized_on": "18Aug",
+        "trigger_type": "RESULT",
+        "confidence": 96,
+        "confidence_grade": "A",
+        "valuation": "Low valuation",
+        "cautions": [
+          "Operating cash flow negative"
+        ],
+        "remark": "Exceptional Results \u2022 Low valuation \u2022 Operating cash flow negative",
+        "study_only": true
+      },
+      "price": 35.2,
+      "market_cap_cr": 132.0
+    },
+    {
+      "result_id": "9be832dffbd95e7f4f389ddb24edf34d",
+      "company": "Mittal Life Style Limited",
+      "symbol": "MITTAL",
+      "bse_code": "",
+      "bse_symbol": "",
+      "source": "NSE",
+      "filing_time": "18-Aug-2026 16:53:15",
+      "tv_symbol": "NSE:MITTAL",
+      "trigger_type": "RESULT",
+      "exceptional_result": true,
+      "data_confidence": 96,
+      "data_confidence_grade": "A",
+      "confidence_issues": [],
+      "quarter": "Q1FY27",
+      "financials": {
+        "revenue_cr": 19.35,
+        "revenue_prev_cr": 21.48,
+        "sales_growth_pct": -9.9,
+        "profit_cr": 0.69,
+        "profit_prev_cr": 0.03,
+        "profit_growth_pct": 2200.0,
+        "opm_pct": 13.7,
+        "opm_prev_pct": 1.6,
+        "margin_change_bps": 1212.0,
+        "eps": 0.02,
+        "eps_prev": 0.0,
+        "operating_cash_flow_cr": 25.09,
+        "operating_cash_flow_prev_cr": -3.09,
+        "promoter_holding_pct": 34.04,
+        "promoter_holding_prev_pct": 34.05,
+        "stock_pe": 15.4,
+        "parse_source": "SCREENER"
+      },
+      "rating": {
+        "stars": 5,
+        "label": "BEST RESULTS",
+        "why": "MARGIN EXPLOSION \ud83d\udcc8",
+        "tags": [
+          "MARGIN EXPLOSION \ud83d\udcc8"
+        ]
+      },
+      "profile": {
+        "result": "Exceptional Results",
+        "importance": "\u2b50\ufe0f\u2b50\ufe0f\u2b50\ufe0f\u2705",
+        "exceptional": true,
+        "recognized_on": "18Aug",
+        "trigger_type": "RESULT",
+        "confidence": 96,
+        "confidence_grade": "A",
+        "valuation": "Low valuation",
+        "cautions": [
+          "Sales down"
+        ],
+        "remark": "Exceptional Results \u2022 Low valuation \u2022 Sales down",
+        "study_only": true
+      },
+      "price": 0.9,
+      "market_cap_cr": 40.0
+    },
+    {
+      "result_id": "f8d8162c9926f020f6d5346c7e6585f1",
+      "company": "N. B. I. Industrial Finance Company Limited",
+      "symbol": "NBIFIN",
+      "bse_code": "",
+      "bse_symbol": "",
+      "source": "NSE",
+      "filing_time": "18-Aug-2026 16:55:05",
+      "tv_symbol": "NSE:NBIFIN",
+      "trigger_type": "RESULT",
+      "exceptional_result": true,
+      "data_confidence": 87,
+      "data_confidence_grade": "B",
+      "confidence_issues": [
+        "Operating profit or margin is unavailable"
+      ],
+      "quarter": "Q3FY26",
+      "financials": {
+        "revenue_cr": 9.52,
+        "revenue_prev_cr": 0.62,
+        "sales_growth_pct": 1435.5,
+        "profit_cr": 6.49,
+        "profit_prev_cr": 0.34,
+        "profit_growth_pct": 1808.8,
+        "opm_pct": 0.0,
+        "opm_prev_pct": 0.0,
+        "margin_change_bps": 0.0,
+        "eps": 21.96,
+        "eps_prev": 1.38,
+        "operating_cash_flow_cr": 5.0,
+        "operating_cash_flow_prev_cr": -3.0,
+        "promoter_holding_pct": 74.17,
+        "promoter_holding_prev_pct": 74.17,
+        "stock_pe": 36.7,
+        "parse_source": "SCREENER"
+      },
+      "rating": {
+        "stars": 5,
+        "label": "BEST RESULTS",
+        "why": "PROFIT EXPLOSION \ud83d\ude80 | REVENUE ROCKET \ud83d\ude80",
+        "tags": [
+          "PROFIT EXPLOSION \ud83d\ude80",
+          "REVENUE ROCKET \ud83d\ude80"
+        ]
+      },
+      "profile": {
+        "result": "Exceptional Results",
+        "importance": "\u2b50\ufe0f\u2b50\ufe0f\u2b50\ufe0f\u2705",
+        "exceptional": true,
+        "recognized_on": "18Aug",
+        "trigger_type": "RESULT",
+        "confidence": 87,
+        "confidence_grade": "B",
+        "valuation": "Low valuation",
+        "cautions": [],
+        "remark": "Exceptional Results \u2022 Low valuation",
+        "study_only": true
+      },
+      "price": 2010.0,
+      "market_cap_cr": 594.0
+    },
     {
       "result_id": "2e5a092d973a7ee9ff067b28b42978b5",
       "company": "Orient Bell Limited",
@@ -5969,189 +6154,6 @@
       },
       "price": 2.5,
       "market_cap_cr": 10.0
-    },
-    {
-      "result_id": "c66faa513aa242603aa3d31c4ea6d7c9",
-      "company": "ZUARI INDUSTRIES LIMITED",
-      "symbol": "ZUARIIND",
-      "bse_code": "",
-      "bse_symbol": "",
-      "source": "NSE",
-      "filing_time": "13-Aug-2026 15:52:57",
-      "tv_symbol": "NSE:ZUARIIND",
-      "trigger_type": "RESULT",
-      "exceptional_result": true,
-      "data_confidence": 96,
-      "data_confidence_grade": "A",
-      "confidence_issues": [],
-      "quarter": "Q1FY27",
-      "financials": {
-        "revenue_cr": 311.93,
-        "revenue_prev_cr": 257.46,
-        "sales_growth_pct": 21.2,
-        "profit_cr": 0.05,
-        "profit_prev_cr": -0.48,
-        "profit_growth_pct": 999.0,
-        "opm_pct": 4.5,
-        "opm_prev_pct": 9.8,
-        "margin_change_bps": -525.0,
-        "eps": 0.2,
-        "eps_prev": 0.02,
-        "operating_cash_flow_cr": 144.0,
-        "operating_cash_flow_prev_cr": -1.0,
-        "promoter_holding_pct": 56.71,
-        "promoter_holding_prev_pct": 56.71,
-        "stock_pe": 6.67,
-        "parse_source": "SCREENER"
-      },
-      "rating": {
-        "stars": 5,
-        "label": "BEST RESULTS",
-        "why": "PROFIT EXPLOSION \ud83d\ude80 | MEGA TURNAROUND \ud83d\udd04",
-        "tags": [
-          "PROFIT EXPLOSION \ud83d\ude80",
-          "MEGA TURNAROUND \ud83d\udd04"
-        ]
-      },
-      "profile": {
-        "result": "Exceptional Results",
-        "importance": "\u2b50\ufe0f\u2b50\ufe0f\u2b50\ufe0f\u2705",
-        "exceptional": true,
-        "recognized_on": "13Aug",
-        "trigger_type": "RESULT",
-        "confidence": 96,
-        "confidence_grade": "A",
-        "valuation": "Low valuation",
-        "cautions": [
-          "Operating profit down",
-          "OPM down 525 bps"
-        ],
-        "remark": "Exceptional Results \u2022 Low valuation \u2022 Operating profit down; OPM down 525 bps",
-        "study_only": true
-      },
-      "price": 257.0,
-      "market_cap_cr": 770.0
-    },
-    {
-      "result_id": "25744fa367fc63e4e048495f876f2982",
-      "company": "Bal Pharma Limited",
-      "symbol": "BALPHARMA",
-      "bse_code": "",
-      "bse_symbol": "",
-      "source": "NSE",
-      "filing_time": "13-Aug-2026 16:21:45",
-      "tv_symbol": "NSE:BALPHARMA",
-      "trigger_type": "RESULT",
-      "exceptional_result": false,
-      "data_confidence": 96,
-      "data_confidence_grade": "A",
-      "confidence_issues": [],
-      "quarter": "Q1FY27",
-      "financials": {
-        "revenue_cr": 88.62,
-        "revenue_prev_cr": 65.87,
-        "sales_growth_pct": 34.5,
-        "profit_cr": 1.13,
-        "profit_prev_cr": 0.21,
-        "profit_growth_pct": 438.1,
-        "opm_pct": 9.0,
-        "opm_prev_pct": 9.2,
-        "margin_change_bps": -23.0,
-        "eps": 0.7,
-        "eps_prev": 0.13,
-        "operating_cash_flow_cr": 30.0,
-        "operating_cash_flow_prev_cr": 20.0,
-        "promoter_holding_pct": 50.87,
-        "promoter_holding_prev_pct": 50.87,
-        "stock_pe": 19.6,
-        "parse_source": "SCREENER"
-      },
-      "rating": {
-        "stars": 5,
-        "label": "BEST RESULTS",
-        "why": "PROFIT EXPLOSION \ud83d\ude80",
-        "tags": [
-          "PROFIT EXPLOSION \ud83d\ude80"
-        ]
-      },
-      "profile": {
-        "result": "Best Results",
-        "importance": "\u2b50\ufe0f\u2b50\ufe0f\u2b50\ufe0f",
-        "exceptional": false,
-        "recognized_on": "13Aug",
-        "trigger_type": "RESULT",
-        "confidence": 96,
-        "confidence_grade": "A",
-        "valuation": "Low valuation",
-        "cautions": [],
-        "remark": "Best Results \u2022 Low valuation",
-        "study_only": true
-      },
-      "price": 88.8,
-      "market_cap_cr": 141.0
-    },
-    {
-      "result_id": "a46bc4f3a461c9487e6aeae7f2624b20",
-      "company": "Diamond Power Infrastructure Limited",
-      "symbol": "DIACABS",
-      "bse_code": "",
-      "bse_symbol": "",
-      "source": "NSE",
-      "filing_time": "13-Aug-2026 16:25:01",
-      "tv_symbol": "NSE:DIACABS",
-      "trigger_type": "RESULT",
-      "exceptional_result": true,
-      "data_confidence": 88,
-      "data_confidence_grade": "B",
-      "confidence_issues": [
-        "Operating profit or margin is unavailable",
-        "EPS comparison is unavailable"
-      ],
-      "quarter": "Q1FY27",
-      "financials": {
-        "revenue_cr": 68987.64,
-        "revenue_prev_cr": 30182.29,
-        "sales_growth_pct": 128.6,
-        "profit_cr": 5844.66,
-        "profit_prev_cr": 1640.6,
-        "profit_growth_pct": 256.3,
-        "opm_pct": 0.0,
-        "opm_prev_pct": 0.0,
-        "margin_change_bps": 0.0,
-        "eps": 0.0,
-        "eps_prev": 0.0,
-        "operating_cash_flow_cr": -80.0,
-        "operating_cash_flow_prev_cr": 77.0,
-        "promoter_holding_pct": 84.02,
-        "promoter_holding_prev_pct": 84.02,
-        "stock_pe": 138.0,
-        "parse_source": "OFFICIAL_EXCHANGE_PDF"
-      },
-      "rating": {
-        "stars": 5,
-        "label": "BEST RESULTS",
-        "why": "REVENUE ROCKET \ud83d\ude80",
-        "tags": [
-          "REVENUE ROCKET \ud83d\ude80"
-        ]
-      },
-      "profile": {
-        "result": "Exceptional Results",
-        "importance": "\u2b50\ufe0f\u2b50\ufe0f\u2b50\ufe0f\u2705",
-        "exceptional": true,
-        "recognized_on": "13Aug",
-        "trigger_type": "RESULT",
-        "confidence": 88,
-        "confidence_grade": "B",
-        "valuation": "High valuation",
-        "cautions": [
-          "Operating cash flow negative"
-        ],
-        "remark": "Exceptional Results \u2022 High valuation \u2022 Operating cash flow negative",
-        "study_only": true
-      },
-      "price": 365.0,
-      "market_cap_cr": 21830.0
     }
   ],
   "technical": {
