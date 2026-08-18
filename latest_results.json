@@ -1,11 +1,70 @@
 {
-  "updated_at": "2026-08-18T05:34:36.187972+00:00",
+  "updated_at": "2026-08-18T06:50:43.709707+00:00",
   "counts": {
     "positional": 7,
     "watch": 3,
     "alerts_4plus": 100
   },
   "alerts_4plus": [
+    {
+      "result_id": "2e5a092d973a7ee9ff067b28b42978b5",
+      "company": "Orient Bell Limited",
+      "symbol": "ORIENTBELL",
+      "bse_code": "",
+      "bse_symbol": "",
+      "source": "NSE",
+      "filing_time": "18-Aug-2026 11:22:09",
+      "tv_symbol": "NSE:ORIENTBELL",
+      "trigger_type": "RESULT",
+      "exceptional_result": true,
+      "data_confidence": 96,
+      "data_confidence_grade": "A",
+      "confidence_issues": [],
+      "quarter": "Q1FY27",
+      "financials": {
+        "revenue_cr": 203.82,
+        "revenue_prev_cr": 142.91,
+        "sales_growth_pct": 42.6,
+        "profit_cr": 8.32,
+        "profit_prev_cr": -0.37,
+        "profit_growth_pct": 999.0,
+        "opm_pct": 8.0,
+        "opm_prev_pct": 3.5,
+        "margin_change_bps": 454.0,
+        "eps": 5.66,
+        "eps_prev": -0.25,
+        "operating_cash_flow_cr": 48.0,
+        "operating_cash_flow_prev_cr": 34.0,
+        "promoter_holding_pct": 65.92,
+        "promoter_holding_prev_pct": 65.92,
+        "stock_pe": 23.8,
+        "parse_source": "SCREENER"
+      },
+      "rating": {
+        "stars": 5,
+        "label": "BEST RESULTS",
+        "why": "PROFIT EXPLOSION \ud83d\ude80 | MEGA TURNAROUND \ud83d\udd04",
+        "tags": [
+          "PROFIT EXPLOSION \ud83d\ude80",
+          "MEGA TURNAROUND \ud83d\udd04"
+        ]
+      },
+      "profile": {
+        "result": "Exceptional Results",
+        "importance": "\u2b50\ufe0f\u2b50\ufe0f\u2b50\ufe0f\u2705",
+        "exceptional": true,
+        "recognized_on": "18Aug",
+        "trigger_type": "RESULT",
+        "confidence": 96,
+        "confidence_grade": "A",
+        "valuation": "Low valuation",
+        "cautions": [],
+        "remark": "Exceptional Results \u2022 Low valuation",
+        "study_only": true
+      },
+      "price": 356.0,
+      "market_cap_cr": 524.0
+    },
     {
       "result_id": "7c6cd31a765f3586f22e902521a4943e",
       "company": "Sical Logistics Limited",
@@ -6093,72 +6152,6 @@
       },
       "price": 365.0,
       "market_cap_cr": 21830.0
-    },
-    {
-      "result_id": "06eaaa467c982409d3492ae652e424f4",
-      "company": "Lords Mark Industries Ltd",
-      "symbol": "",
-      "bse_code": "501261",
-      "bse_symbol": "LORDSMARK",
-      "source": "BSE",
-      "filing_time": "2026-08-13T14:44:43.173",
-      "tv_symbol": "BSE:LORDSMARK",
-      "trigger_type": "RESULT",
-      "exceptional_result": true,
-      "data_confidence": 90,
-      "data_confidence_grade": "A",
-      "confidence_issues": [
-        "Current/year-ago revenue pair is incomplete"
-      ],
-      "quarter": "Q4FY26",
-      "financials": {
-        "revenue_cr": 491.0,
-        "revenue_prev_cr": 0.0,
-        "sales_growth_pct": 999.0,
-        "profit_cr": 40.0,
-        "profit_prev_cr": -0.0,
-        "profit_growth_pct": 999.0,
-        "opm_pct": 12.0,
-        "opm_prev_pct": 0.0,
-        "margin_change_bps": 1200.0,
-        "eps": 0.93,
-        "eps_prev": -2.2,
-        "operating_cash_flow_cr": -424.0,
-        "operating_cash_flow_prev_cr": -4.0,
-        "promoter_holding_pct": 79.84,
-        "promoter_holding_prev_pct": 80.84,
-        "stock_pe": 75.3,
-        "parse_source": "SCREENER"
-      },
-      "rating": {
-        "stars": 5,
-        "label": "BEST RESULTS",
-        "why": "ALL-ROUND BLOWOUT \ud83d\udd25 | PROFIT EXPLOSION \ud83d\ude80 | REVENUE ROCKET \ud83d\ude80 | MARGIN EXPLOSION \ud83d\udcc8",
-        "tags": [
-          "ALL-ROUND BLOWOUT \ud83d\udd25",
-          "PROFIT EXPLOSION \ud83d\ude80",
-          "REVENUE ROCKET \ud83d\ude80",
-          "MARGIN EXPLOSION \ud83d\udcc8"
-        ]
-      },
-      "profile": {
-        "result": "Exceptional Results",
-        "importance": "\u2b50\ufe0f\u2b50\ufe0f\u2b50\ufe0f\u2705",
-        "exceptional": true,
-        "recognized_on": "13Aug",
-        "trigger_type": "RESULT",
-        "confidence": 90,
-        "confidence_grade": "A",
-        "valuation": "Fair valuation",
-        "cautions": [
-          "Operating cash flow negative",
-          "Promoter holding down 1.0 pp"
-        ],
-        "remark": "Exceptional Results \u2022 Fair valuation \u2022 Operating cash flow negative; Promoter holding down 1.0 pp",
-        "study_only": true
-      },
-      "price": 91.0,
-      "market_cap_cr": 3880.0
     }
   ],
   "technical": {
