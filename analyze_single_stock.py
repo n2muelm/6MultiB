@@ -90,21 +90,72 @@ def _sf_num(text):
         return None
 
 
+def fundamental_stars(sales_qoq, net_qoq, roe=None, de=None, pe=None):
+    """FUNDAMENTAL QoQ STAR RATING (1-5) — same engine as the APTrade app.
+    Base 3, then:
+      Sales QoQ >= +10% → +1 · <= -10% → -1
+      Net QoQ  >= +15% → +1 · <= -15% → -1
+      Structure (current ROE/D-E/P-E): >=2 strong → +1 · >=2 weak → -1
+        strong: ROE>=20, D/E<=0.5, 0<P/E<=20 · weak: ROE<=8, D/E>=1.5, P/E>=50
+    Clamped 1..5. Prev rating = same formula with the previous quarter's QoQ
+    pair (structure is point-in-time → shared)."""
+    score = 3
+    if sales_qoq is not None:
+        if sales_qoq >= 10:
+            score += 1
+        elif sales_qoq <= -10:
+            score -= 1
+    if net_qoq is not None:
+        if net_qoq >= 15:
+            score += 1
+        elif net_qoq <= -15:
+            score -= 1
+    strong = weak = 0
+    if roe and roe > 0:
+        if roe >= 20:
+            strong += 1
+        elif roe <= 8:
+            weak += 1
+    if de and de > 0:
+        if de <= 0.5:
+            strong += 1
+        elif de >= 1.5:
+            weak += 1
+    if pe and pe > 0:
+        if pe <= 20:
+            strong += 1
+        elif pe >= 50:
+            weak += 1
+    if strong >= 2:
+        score += 1
+    elif weak >= 2:
+        score -= 1
+    return max(1, min(5, score))
+
+
+def rating_trend(prev_stars, cur_stars):
+    if cur_stars > prev_stars:
+        return "⬆ IMPROVING"
+    if cur_stars < prev_stars:
+        return "⬇ WEAKENING"
+    return "➡ STABLE"
+
+
 def _parse_screener_quarters(html):
-    """Extract (rev_qoq, net_qoq, res_date) from Screener.in's #quarters table.
-    Right-most column = latest quarter; the one before it = previous quarter.
-    Returns ("", "", "") style sentinel (res_date "" on failure)."""
+    """Extract current + previous quarter QoQ pairs from Screener.in's
+    #quarters table. Right-most column = latest quarter.
+    Returns {"cur": {...}, "prev": {...}} or {} on failure."""
     if not _BS4_AVAILABLE:
-        return 0.0, 0.0, ""
+        return {}
     try:
         soup = BeautifulSoup(html, "html.parser")
         section = soup.find(id="quarters")
         table = section.find("table") if section else None
         if table is None:
-            return 0.0, 0.0, ""
+            return {}
         headers = [c.get_text(" ", strip=True) for c in table.select("thead th")]
-        if len(headers) < 3:
-            return 0.0, 0.0, ""
+        if len(headers) < 4:  # row label + 3 quarters (cur, prev, prev-prev)
+            return {}
         rows = {}
         for row in table.select("tbody tr"):
             cells = row.find_all(["th", "td"])
@@ -122,33 +173,45 @@ def _parse_screener_quarters(html):
 
         sales = vals_for("sales", "revenue")
         profit = vals_for("net profit")
-        if not sales or not profit:
-            return 0.0, 0.0, ""
-        # quarter labels align with value cells (headers[0] is the row label)
-        latest_i = min(len(sales), len(profit)) - 1
-        prev_i = latest_i - 1
-        if latest_i < 1:
-            return 0.0, 0.0, ""
-        s0, s1 = _sf_num(sales[latest_i]), _sf_num(sales[prev_i])
-        n0, n1 = _sf_num(profit[latest_i]), _sf_num(profit[prev_i])
-        rev_qoq = ((s0 - s1) / s1 * 100.0) if (s0 is not None and s1) else 0.0
-        net_qoq = ((n0 - n1) / n1 * 100.0) if (n0 is not None and n1) else 0.0
-        label_idx = latest_i + 1
-        res_date = headers[label_idx].strip() if len(headers) > label_idx else "N/A"
-        # human quarter label, e.g. "Jun 2026"
-        m = re.match(r"([A-Za-z]{3})\s+(\d{4})", res_date)
-        if m:
-            res_date = f"{m.group(1)} {m.group(2)}"
-        return round(rev_qoq, 1), round(net_qoq, 1), res_date or "N/A"
+        if len(sales) < 3 or len(profit) < 3:
+            return {}
+
+        def qoq(cur_v, prev_v):
+            c, p = _sf_num(cur_v), _sf_num(prev_v)
+            return round(((c - p) / p * 100.0), 1) if (c is not None and p) else 0.0
+
+        li = min(len(sales), len(profit)) - 1
+        label_of = lambda i: (headers[i + 1].strip() if len(headers) > i + 1 else "N/A")
+
+        cur_label, prev_label = label_of(li), label_of(li - 1)
+        for lbl in (cur_label, prev_label):
+            m = re.match(r"([A-Za-z]{3})\s+(\d{4})", lbl)
+            if m:
+                if lbl == cur_label:
+                    cur_label = f"{m.group(1)} {m.group(2)}"
+                else:
+                    prev_label = f"{m.group(1)} {m.group(2)}"
+        return {
+            "cur": {
+                "sales_qoq": qoq(sales[li], sales[li - 1]),
+                "net_qoq": qoq(profit[li], profit[li - 1]),
+                "label": cur_label or "Latest",
+            },
+            "prev": {
+                "sales_qoq": qoq(sales[li - 1], sales[li - 2]),
+                "net_qoq": qoq(profit[li - 1], profit[li - 2]),
+                "label": prev_label or "Previous",
+            },
+        }
     except Exception:
-        return 0.0, 0.0, ""
+        return {}
 
 
 def fetch_screener_quarterly(clean_sym):
     """Screener.in quarterly results for an NSE/BSE symbol (server-rendered).
-    Returns (rev_qoq, net_qoq, res_date) or (0.0, 0.0, "") on failure."""
+    Returns {"cur": {sales_qoq, net_qoq, label}, "prev": {...}} or {} on failure."""
     if not _BS4_AVAILABLE:
-        return 0.0, 0.0, ""
+        return {}
     headers = {
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36",
         "Accept": "text/html,application/xhtml+xml",
@@ -165,16 +228,18 @@ def fetch_screener_quarterly(clean_sym):
             )
             hits = (q.json() or {}).get("results") or []
             if not hits:
-                return 0.0, 0.0, ""
+                return {}
             r = requests.get("https://www.screener.in" + hits[0]["url"], headers=headers, timeout=20)
         if r.status_code == 200 and "quarters" in r.text:
-            rev_qoq, net_qoq, res_date = _parse_screener_quarters(r.text)
-            if res_date:
-                print(f"📊 Screener quarterly: Q-Result {res_date} | Sales QoQ {rev_qoq:+.1f}% | Net Profit QoQ {net_qoq:+.1f}%")
-                return rev_qoq, net_qoq, res_date
+            scr = _parse_screener_quarters(r.text)
+            if scr:
+                c, p = scr["cur"], scr["prev"]
+                print(f"📊 Screener quarterly: {c['label']} Sales {c['sales_qoq']:+.1f}% / NP {c['net_qoq']:+.1f}% "
+                      f"| prev {p['label']} Sales {p['sales_qoq']:+.1f}% / NP {p['net_qoq']:+.1f}%")
+                return scr
     except Exception as e:
         print(f"⚠️ Screener quarterly fetch failed ({e}) — falling back to Yahoo")
-    return 0.0, 0.0, ""
+    return {}
 
 
 def query_tv_india(clean_sym):
@@ -246,7 +311,12 @@ def analyze_stock(symbol, market="IN"):
     # Primary source: Screener.in quarterly table (Yahoo lags for Indian
     # stocks — e.g. PETRONET showed the Mar quarter when Jun results were
     # already out). Fallback: Yahoo quarterly income statement.
-    rev_qoq, net_qoq, res_date = fetch_screener_quarterly(clean_sym) if market == "IN" else (0.0, 0.0, "")
+    screener_q = fetch_screener_quarterly(clean_sym) if market == "IN" else {}
+    rev_qoq, net_qoq, res_date = 0.0, 0.0, ""
+    if screener_q and screener_q.get("cur"):
+        rev_qoq = screener_q["cur"]["sales_qoq"]
+        net_qoq = screener_q["cur"]["net_qoq"]
+        res_date = screener_q["cur"]["label"]
     if not res_date or res_date == "N/A":
         try:
             q_inc = ticker.quarterly_income_stmt
@@ -336,6 +406,21 @@ def analyze_stock(symbol, market="IN"):
     elif not is_golden_trend:
         verdict_text = "AWAIT BREAKOUT • BELOW EMA50 / EMA200 RESISTANCE"
 
+    # FUNDAMENTAL QoQ STAR RATING — prev vs current quarter
+    rating_block = ""
+    if screener_q and screener_q.get("cur") and screener_q.get("prev"):
+        cur_stars = fundamental_stars(
+            screener_q["cur"]["sales_qoq"], screener_q["cur"]["net_qoq"], roe=roe, de=de, pe=pe
+        )
+        prev_stars = fundamental_stars(
+            screener_q["prev"]["sales_qoq"], screener_q["prev"]["net_qoq"], roe=roe, de=de, pe=pe
+        )
+        rating_block = (
+            f"\n⭐️ FUNDAMENTAL QoQ RATING:\n"
+            f"• Prev. rating ({screener_q['prev']['label']}): {'⭐' * prev_stars}\n"
+            f"• Current rating ({screener_q['cur']['label']}): {'⭐' * cur_stars} ({rating_trend(prev_stars, cur_stars)})\n"
+        )
+
     ist_now = datetime.now(UTC) + timedelta(hours=5, minutes=30)
     
     msg = (
@@ -348,7 +433,8 @@ def analyze_stock(symbol, market="IN"):
         f"• ROE / ROCE: {round(roe,1)}% / {round(roce,1)}% | D/E: {round(de,2)}\n"
         f"• P/E Ratio: {round(pe,1)} | PEG Ratio: {round(peg,2)}\n"
         f"• Market Cap: {unit_str}{round(mcap_cr,1)} {'Cr INR' if market=='IN' else 'M USD'}\n"
-        f"• Q-Result ({res_date}): Sales QoQ {rev_qoq:+0.1f}% | Net Profit QoQ {net_qoq:+0.1f}%\n\n\n\n"
+        f"• Q-Result ({res_date}): Sales QoQ {rev_qoq:+0.1f}% | Net Profit QoQ {net_qoq:+0.1f}%\n"
+        f"{rating_block}\n\n\n"
         f"📈 Technical Moving Average Stack:\n"
         f"• EMA 10/20/50/200: {round(sma10,1)} / {round(sma20,1)} / {round(sma50,1)} / {round(sma200,1)}\n"
         f"• Stage-2 Uptrend (Close &gt; EMA50 &gt; 200): {'YES ✅' if is_golden_trend else 'NO ❌'}\n\n\n\n"
