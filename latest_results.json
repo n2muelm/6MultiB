@@ -1,11 +1,72 @@
 {
-  "updated_at": "2026-08-19T11:29:21.850784+00:00",
+  "updated_at": "2026-08-19T12:54:31.296541+00:00",
   "counts": {
     "positional": 3,
     "watch": 4,
     "alerts_4plus": 100
   },
   "alerts_4plus": [
+    {
+      "result_id": "c4244e32e4413af4da7632357454b9f1",
+      "company": "GMR AIRPORTS LIMITED",
+      "symbol": "GMRAIRPORT",
+      "bse_code": "",
+      "bse_symbol": "",
+      "source": "NSE",
+      "filing_time": "19-Aug-2026 17:44:14",
+      "tv_symbol": "NSE:GMRAIRPORT",
+      "trigger_type": "RESULT",
+      "exceptional_result": true,
+      "data_confidence": 96,
+      "data_confidence_grade": "A",
+      "confidence_issues": [],
+      "quarter": "Q1FY27",
+      "financials": {
+        "revenue_cr": 3967.0,
+        "revenue_prev_cr": 3205.0,
+        "sales_growth_pct": 23.8,
+        "profit_cr": 148.0,
+        "profit_prev_cr": -137.0,
+        "profit_growth_pct": 999.0,
+        "opm_pct": 37.0,
+        "opm_prev_pct": 36.0,
+        "margin_change_bps": 100.0,
+        "eps": 0.09,
+        "eps_prev": -0.2,
+        "operating_cash_flow_cr": 4884.0,
+        "operating_cash_flow_prev_cr": 3443.0,
+        "promoter_holding_pct": 67.16,
+        "promoter_holding_prev_pct": 66.33,
+        "stock_pe": 192.0,
+        "parse_source": "SCREENER"
+      },
+      "rating": {
+        "stars": 5,
+        "label": "BEST RESULTS",
+        "why": "PROFIT EXPLOSION \ud83d\ude80 | MEGA TURNAROUND \ud83d\udd04",
+        "tags": [
+          "PROFIT EXPLOSION \ud83d\ude80",
+          "MEGA TURNAROUND \ud83d\udd04"
+        ]
+      },
+      "profile": {
+        "result": "Exceptional Results",
+        "importance": "\u2b50\ufe0f\u2b50\ufe0f\u2b50\ufe0f\u2705",
+        "exceptional": true,
+        "recognized_on": "19Aug",
+        "trigger_type": "RESULT",
+        "confidence": 96,
+        "confidence_grade": "A",
+        "valuation": "Over valuation",
+        "cautions": [
+          "Large cap"
+        ],
+        "remark": "Exceptional Results \u2022 Over valuation \u2022 Large cap",
+        "study_only": true
+      },
+      "price": 102.0,
+      "market_cap_cr": 107796.0
+    },
     {
       "result_id": "3a0e00c6248a78a49b9270349666ea86",
       "company": "Aditya Infotech Limited",
@@ -6094,65 +6155,6 @@
       },
       "price": 35.8,
       "market_cap_cr": 32.0
-    },
-    {
-      "result_id": "11378dcb3479f5e7cd1b8568e829bb47",
-      "company": "IL&FS Investment Managers Limited",
-      "symbol": "IVC",
-      "bse_code": "",
-      "bse_symbol": "",
-      "source": "NSE",
-      "filing_time": "13-Aug-2026 14:49:43",
-      "tv_symbol": "NSE:IVC",
-      "trigger_type": "RESULT",
-      "exceptional_result": true,
-      "data_confidence": 96,
-      "data_confidence_grade": "A",
-      "confidence_issues": [],
-      "quarter": "Q1FY27",
-      "financials": {
-        "revenue_cr": 8.17,
-        "revenue_prev_cr": 5.8,
-        "sales_growth_pct": 40.9,
-        "profit_cr": 1.21,
-        "profit_prev_cr": 0.23,
-        "profit_growth_pct": 426.1,
-        "opm_pct": -18.6,
-        "opm_prev_pct": -44.8,
-        "margin_change_bps": 2623.0,
-        "eps": 0.06,
-        "eps_prev": 0.03,
-        "operating_cash_flow_cr": 0.0,
-        "operating_cash_flow_prev_cr": -8.9,
-        "promoter_holding_pct": 50.42,
-        "promoter_holding_prev_pct": 50.42,
-        "stock_pe": 66.0,
-        "parse_source": "SCREENER"
-      },
-      "rating": {
-        "stars": 5,
-        "label": "BEST RESULTS",
-        "why": "PROFIT EXPLOSION \ud83d\ude80 | MARGIN EXPLOSION \ud83d\udcc8",
-        "tags": [
-          "PROFIT EXPLOSION \ud83d\ude80",
-          "MARGIN EXPLOSION \ud83d\udcc8"
-        ]
-      },
-      "profile": {
-        "result": "Exceptional Results",
-        "importance": "\u2b50\ufe0f\u2b50\ufe0f\u2b50\ufe0f\u2705",
-        "exceptional": true,
-        "recognized_on": "13Aug",
-        "trigger_type": "RESULT",
-        "confidence": 96,
-        "confidence_grade": "A",
-        "valuation": "Fair valuation",
-        "cautions": [],
-        "remark": "Exceptional Results \u2022 Fair valuation",
-        "study_only": true
-      },
-      "price": 8.54,
-      "market_cap_cr": 269.0
     }
   ],
   "technical": {
@@ -6213,6 +6215,15 @@
     ],
     "WATCH": [
       {
+        "tv_symbol": "NSE:GMRAIRPORT",
+        "close": 101.31,
+        "ema50": 106.038,
+        "note": "Wave-3 structure detected but close is below EMA50 \u2014 no valid EMA-ladder stop (EMA50 is above entry). Watch-only.",
+        "stars": 5,
+        "company_name": "GMR AIRPORTS LIMITED",
+        "trigger_type": "RESULT"
+      },
+      {
         "tv_symbol": "NSE:CPPLUS",
         "close": 3343.1001,
         "ema50": 3427.152,
@@ -6237,15 +6248,6 @@
         "note": "Wave-3 structure detected but close is below EMA50 \u2014 no valid EMA-ladder stop (EMA50 is above entry). Watch-only.",
         "stars": 5,
         "company_name": "Sanstar Ltd",
-        "trigger_type": "RESULT"
-      },
-      {
-        "tv_symbol": "NSE:GMRAIRPORT",
-        "close": 101.31,
-        "ema50": 106.038,
-        "note": "Wave-3 structure detected but close is below EMA50 \u2014 no valid EMA-ladder stop (EMA50 is above entry). Watch-only.",
-        "stars": 5,
-        "company_name": "GMR AIRPORTS LIMITED",
         "trigger_type": "RESULT"
       }
     ]
