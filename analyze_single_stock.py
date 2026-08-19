@@ -20,6 +20,7 @@ import sys
 import json
 import math
 import argparse
+import re
 import requests
 import numpy as np
 import pandas as pd
@@ -31,6 +32,12 @@ try:
     _TV_API_AVAILABLE = True
 except Exception:
     _TV_API_AVAILABLE = False
+
+try:
+    from bs4 import BeautifulSoup
+    _BS4_AVAILABLE = True
+except Exception:
+    _BS4_AVAILABLE = False
 
 RISK_APPETITE = int(os.environ.get("DEFAULT_RISK_PER_STOCK", 5000))
 RISK_USD = 100.0
@@ -70,6 +77,105 @@ def send_telegram_alert(message, title=None):
     except Exception as e:
         print(f"❌ Telegram alert exception: {e}")
     return False
+
+def _sf_num(text):
+    """Screener cell -> float or None ('—', '-', '%', commas handled)."""
+    t = (text or "").strip().replace("\xa0", " ").replace(",", "")
+    if not t or t in ("-", "—", ""):
+        return None
+    t = t.replace("%", "")
+    try:
+        return float(t)
+    except ValueError:
+        return None
+
+
+def _parse_screener_quarters(html):
+    """Extract (rev_qoq, net_qoq, res_date) from Screener.in's #quarters table.
+    Right-most column = latest quarter; the one before it = previous quarter.
+    Returns ("", "", "") style sentinel (res_date "" on failure)."""
+    if not _BS4_AVAILABLE:
+        return 0.0, 0.0, ""
+    try:
+        soup = BeautifulSoup(html, "html.parser")
+        section = soup.find(id="quarters")
+        table = section.find("table") if section else None
+        if table is None:
+            return 0.0, 0.0, ""
+        headers = [c.get_text(" ", strip=True) for c in table.select("thead th")]
+        if len(headers) < 3:
+            return 0.0, 0.0, ""
+        rows = {}
+        for row in table.select("tbody tr"):
+            cells = row.find_all(["th", "td"])
+            if len(cells) < 2:
+                continue
+            label = cells[0].get_text(" ", strip=True).replace("\xa0", " ").strip()
+            label = re.sub(r"[^a-z0-9 %]", " ", label.lower()).strip()
+            rows[label] = [c.get_text(" ", strip=True) for c in cells[1:]]
+
+        def vals_for(*names):
+            for name in names:
+                if name in rows:
+                    return rows[name]
+            return []
+
+        sales = vals_for("sales", "revenue")
+        profit = vals_for("net profit")
+        if not sales or not profit:
+            return 0.0, 0.0, ""
+        # quarter labels align with value cells (headers[0] is the row label)
+        latest_i = min(len(sales), len(profit)) - 1
+        prev_i = latest_i - 1
+        if latest_i < 1:
+            return 0.0, 0.0, ""
+        s0, s1 = _sf_num(sales[latest_i]), _sf_num(sales[prev_i])
+        n0, n1 = _sf_num(profit[latest_i]), _sf_num(profit[prev_i])
+        rev_qoq = ((s0 - s1) / s1 * 100.0) if (s0 is not None and s1) else 0.0
+        net_qoq = ((n0 - n1) / n1 * 100.0) if (n0 is not None and n1) else 0.0
+        label_idx = latest_i + 1
+        res_date = headers[label_idx].strip() if len(headers) > label_idx else "N/A"
+        # human quarter label, e.g. "Jun 2026"
+        m = re.match(r"([A-Za-z]{3})\s+(\d{4})", res_date)
+        if m:
+            res_date = f"{m.group(1)} {m.group(2)}"
+        return round(rev_qoq, 1), round(net_qoq, 1), res_date or "N/A"
+    except Exception:
+        return 0.0, 0.0, ""
+
+
+def fetch_screener_quarterly(clean_sym):
+    """Screener.in quarterly results for an NSE/BSE symbol (server-rendered).
+    Returns (rev_qoq, net_qoq, res_date) or (0.0, 0.0, "") on failure."""
+    if not _BS4_AVAILABLE:
+        return 0.0, 0.0, ""
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36",
+        "Accept": "text/html,application/xhtml+xml",
+    }
+    url = f"https://www.screener.in/company/{clean_sym}/"
+    try:
+        r = requests.get(url, headers=headers, timeout=20)
+        if r.status_code != 200:
+            # BSE-only / renamed slug → resolve via search API
+            q = requests.get(
+                "https://www.screener.in/api/company/search/",
+                params={"q": clean_sym, "v": "3", "ft": "1", "m": "1"},
+                headers=headers, timeout=20,
+            )
+            hits = (q.json() or {}).get("results") or []
+            if not hits:
+                return 0.0, 0.0, ""
+            r = requests.get("https://www.screener.in" + hits[0]["url"], headers=headers, timeout=20)
+        if r.status_code == 200 and "quarters" in r.text:
+            rev_qoq, net_qoq, res_date = _parse_screener_quarters(r.text)
+            if res_date:
+                print(f"📊 Screener quarterly: Q-Result {res_date} | Sales QoQ {rev_qoq:+.1f}% | Net Profit QoQ {net_qoq:+.1f}%")
+                return rev_qoq, net_qoq, res_date
+    except Exception as e:
+        print(f"⚠️ Screener quarterly fetch failed ({e}) — falling back to Yahoo")
+    return 0.0, 0.0, ""
+
 
 def query_tv_india(clean_sym):
     url = "https://scanner.tradingview.com/india/scan"
@@ -137,20 +243,24 @@ def analyze_stock(symbol, market="IN"):
     industry = meta.get("industry") or info.get("industry") or "General"
     
     # 2. Quarterly Results check
-    rev_qoq, net_qoq, res_date = 0.0, 0.0, "N/A"
-    try:
-        q_inc = ticker.quarterly_income_stmt
-        if not q_inc.empty and "Total Revenue" in q_inc.index and "Net Income" in q_inc.index:
-            revs = q_inc.loc["Total Revenue"].dropna()
-            nets = q_inc.loc["Net Income"].dropna()
-            if len(revs) >= 2 and len(nets) >= 2:
-                r0, r1 = float(revs.iloc[0]), float(revs.iloc[1])
-                n0, n1 = float(nets.iloc[0]), float(nets.iloc[1])
-                if r1 > 0: rev_qoq = ((r0 - r1) / r1) * 100.0
-                if n1 > 0: net_qoq = ((n0 - n1) / n1) * 100.0
-                res_date = revs.index[0].strftime("%Y-%m-%d")
-    except Exception:
-        pass
+    # Primary source: Screener.in quarterly table (Yahoo lags for Indian
+    # stocks — e.g. PETRONET showed the Mar quarter when Jun results were
+    # already out). Fallback: Yahoo quarterly income statement.
+    rev_qoq, net_qoq, res_date = fetch_screener_quarterly(clean_sym) if market == "IN" else (0.0, 0.0, "")
+    if not res_date or res_date == "N/A":
+        try:
+            q_inc = ticker.quarterly_income_stmt
+            if not q_inc.empty and "Total Revenue" in q_inc.index and "Net Income" in q_inc.index:
+                revs = q_inc.loc["Total Revenue"].dropna()
+                nets = q_inc.loc["Net Income"].dropna()
+                if len(revs) >= 2 and len(nets) >= 2:
+                    r0, r1 = float(revs.iloc[0]), float(revs.iloc[1])
+                    n0, n1 = float(nets.iloc[0]), float(nets.iloc[1])
+                    if r1 > 0: rev_qoq = ((r0 - r1) / r1) * 100.0
+                    if n1 > 0: net_qoq = ((n0 - n1) / n1) * 100.0
+                    res_date = revs.index[0].strftime("%Y-%m-%d")
+        except Exception:
+            pass
 
     # 3. Technical OHLCV & Moving Averages
     df = None
