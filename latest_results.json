@@ -1,11 +1,73 @@
 {
-  "updated_at": "2026-08-19T09:38:35.164152+00:00",
+  "updated_at": "2026-08-19T10:33:21.109079+00:00",
   "counts": {
     "positional": 3,
     "watch": 4,
     "alerts_4plus": 100
   },
   "alerts_4plus": [
+    {
+      "result_id": "3a0e00c6248a78a49b9270349666ea86",
+      "company": "Aditya Infotech Limited",
+      "symbol": "CPPLUS",
+      "bse_code": "",
+      "bse_symbol": "",
+      "source": "NSE",
+      "filing_time": "19-Aug-2026 15:33:21",
+      "tv_symbol": "NSE:CPPLUS",
+      "trigger_type": "RESULT",
+      "exceptional_result": true,
+      "data_confidence": 96,
+      "data_confidence_grade": "A",
+      "confidence_issues": [],
+      "quarter": "Q1FY27",
+      "financials": {
+        "revenue_cr": 1402.0,
+        "revenue_prev_cr": 740.0,
+        "sales_growth_pct": 89.5,
+        "profit_cr": 142.0,
+        "profit_prev_cr": 33.0,
+        "profit_growth_pct": 330.3,
+        "opm_pct": 15.0,
+        "opm_prev_pct": 8.0,
+        "margin_change_bps": 700.0,
+        "eps": 12.07,
+        "eps_prev": 2.99,
+        "operating_cash_flow_cr": 13.0,
+        "operating_cash_flow_prev_cr": 27.0,
+        "promoter_holding_pct": 74.71,
+        "promoter_holding_prev_pct": 74.75,
+        "stock_pe": 82.3,
+        "parse_source": "SCREENER"
+      },
+      "rating": {
+        "stars": 5,
+        "label": "BEST RESULTS",
+        "why": "ALL-ROUND BLOWOUT \ud83d\udd25 | PROFIT EXPLOSION \ud83d\ude80 | REVENUE ROCKET \ud83d\ude80",
+        "tags": [
+          "ALL-ROUND BLOWOUT \ud83d\udd25",
+          "PROFIT EXPLOSION \ud83d\ude80",
+          "REVENUE ROCKET \ud83d\ude80"
+        ]
+      },
+      "profile": {
+        "result": "Exceptional Results",
+        "importance": "\u2b50\ufe0f\u2b50\ufe0f\u2b50\ufe0f\u2705",
+        "exceptional": true,
+        "recognized_on": "19Aug",
+        "trigger_type": "RESULT",
+        "confidence": 96,
+        "confidence_grade": "A",
+        "valuation": "Fair valuation",
+        "cautions": [
+          "Operating cash flow down"
+        ],
+        "remark": "Exceptional Results \u2022 Fair valuation \u2022 Operating cash flow down",
+        "study_only": true
+      },
+      "price": 3323.0,
+      "market_cap_cr": 39311.0
+    },
     {
       "result_id": "f7c960bae0d93fb829dee2bb8ca0d837",
       "company": "Onelife Capital Advisors Limited",
@@ -6091,69 +6153,6 @@
       },
       "price": 8.54,
       "market_cap_cr": 269.0
-    },
-    {
-      "result_id": "a2f01193efdd55e91d47931ac06d1deb",
-      "company": "LEEL Electricals Limited",
-      "symbol": "LEEL",
-      "bse_code": "",
-      "bse_symbol": "",
-      "source": "NSE",
-      "filing_time": "13-Aug-2026 14:58:19",
-      "tv_symbol": "",
-      "trigger_type": "RESULT",
-      "exceptional_result": true,
-      "data_confidence": 97,
-      "data_confidence_grade": "A",
-      "confidence_issues": [
-        "EPS comparison is unavailable"
-      ],
-      "quarter": "Q1FY27",
-      "financials": {
-        "revenue_cr": 1281.71,
-        "revenue_prev_cr": 148.11,
-        "sales_growth_pct": 765.4,
-        "profit_cr": 96.01,
-        "profit_prev_cr": 7.82,
-        "profit_growth_pct": 1127.7,
-        "opm_pct": 14.4,
-        "opm_prev_pct": 16.0,
-        "margin_change_bps": -159.0,
-        "eps": 0.0,
-        "eps_prev": 0.0,
-        "operating_cash_flow_cr": 1063.0,
-        "operating_cash_flow_prev_cr": 67.0,
-        "promoter_holding_pct": 69.15,
-        "promoter_holding_prev_pct": 69.15,
-        "stock_pe": 0.97,
-        "parse_source": "OFFICIAL_EXCHANGE_PDF"
-      },
-      "rating": {
-        "stars": 5,
-        "label": "BEST RESULTS",
-        "why": "PROFIT EXPLOSION \ud83d\ude80 | REVENUE ROCKET \ud83d\ude80",
-        "tags": [
-          "PROFIT EXPLOSION \ud83d\ude80",
-          "REVENUE ROCKET \ud83d\ude80"
-        ]
-      },
-      "profile": {
-        "result": "Exceptional Results",
-        "importance": "\u2b50\ufe0f\u2b50\ufe0f\u2b50\ufe0f\u2705",
-        "exceptional": true,
-        "recognized_on": "13Aug",
-        "trigger_type": "RESULT",
-        "confidence": 97,
-        "confidence_grade": "A",
-        "valuation": "Low valuation",
-        "cautions": [
-          "OPM down 159 bps"
-        ],
-        "remark": "Exceptional Results \u2022 Low valuation \u2022 OPM down 159 bps",
-        "study_only": true
-      },
-      "price": 2.5,
-      "market_cap_cr": 10.0
     }
   ],
   "technical": {
@@ -6214,6 +6213,15 @@
     ],
     "WATCH": [
       {
+        "tv_symbol": "NSE:CPPLUS",
+        "close": 3343.1001,
+        "ema50": 3427.152,
+        "note": "Wave-3 structure detected but close is below EMA50 \u2014 no valid EMA-ladder stop (EMA50 is above entry). Watch-only.",
+        "stars": 5,
+        "company_name": "Aditya Infotech Limited",
+        "trigger_type": "RESULT"
+      },
+      {
         "tv_symbol": "NSE:IZMO",
         "close": 916.25,
         "ema50": 975.7322,
@@ -6229,15 +6237,6 @@
         "note": "Wave-3 structure detected but close is below EMA50 \u2014 no valid EMA-ladder stop (EMA50 is above entry). Watch-only.",
         "stars": 5,
         "company_name": "Sanstar Ltd",
-        "trigger_type": "RESULT"
-      },
-      {
-        "tv_symbol": "NSE:CPPLUS",
-        "close": 3343.1001,
-        "ema50": 3427.152,
-        "note": "Wave-3 structure detected but close is below EMA50 \u2014 no valid EMA-ladder stop (EMA50 is above entry). Watch-only.",
-        "stars": 5,
-        "company_name": "Aditya Infotech Limited",
         "trigger_type": "RESULT"
       },
       {
