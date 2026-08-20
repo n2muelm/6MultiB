@@ -323,8 +323,9 @@ class TradingViewManager:
 
     @staticmethod
     def _load_accounts() -> list:
+        # Account 1 ONLY (user rule: Account 2 keeps just 1Pre + 2Swing)
         accounts = []
-        for idx in range(1, Config.TV_ACCOUNTS_MAX + 1):
+        for idx in range(1, 2):
             sid_key = "TV_SESSIONID" if idx == 1 else f"TV_SESSIONID_{idx}"
             sign_key = (
                 "TV_SESSIONID_SIGN"
