@@ -137,10 +137,10 @@ class AlphaScannerTests(unittest.TestCase):
         database.conn.close()
 
     def test_compact_star_mapping_and_three_star_inclusion(self):
-        self.assertEqual(alpha.display_stars(3), "⭐️")
-        self.assertEqual(alpha.display_stars(4), "⭐️⭐️")
-        self.assertEqual(alpha.display_stars(5), "⭐️⭐️⭐️")
-        self.assertEqual(alpha.display_stars(5, True), "⭐️⭐️⭐️✅")
+        self.assertEqual(alpha.display_stars(3), "⭐")
+        self.assertEqual(alpha.display_stars(4), "⭐⭐")
+        self.assertEqual(alpha.display_stars(5), "⭐⭐⭐")
+        self.assertEqual(alpha.display_stars(5, True), "⭐⭐⭐")
 
         financials = alpha.QuarterlyNumbers(
             revenue=125,
@@ -179,7 +179,7 @@ class AlphaScannerTests(unittest.TestCase):
                 "result": "Best Results",
                 "recognized_on": "11Aug",
                 "recognized_at": "2026-08-11T10:00:00+00:00",
-                "importance": "⭐️⭐️⭐️",
+                "importance": "⭐⭐⭐",
                 "confidence": 96,
                 "confidence_grade": "A",
                 "price": 100,
@@ -190,7 +190,7 @@ class AlphaScannerTests(unittest.TestCase):
                 "result": "Good Results",
                 "recognized_on": "11Aug",
                 "recognized_at": "2026-08-11T11:00:00+00:00",
-                "importance": "⭐️⭐️",
+                "importance": "⭐⭐",
                 "confidence": 97,
                 "confidence_grade": "A",
                 "price": 50,
@@ -209,11 +209,11 @@ class AlphaScannerTests(unittest.TestCase):
         self.assertFalse(any("For study purposes only" in x for x in payload))
         self.assertFalse(any("LATEST RESULTS" in x for x in payload))
         self.assertIn(
-            "###11.08 • ⭐️⭐️⭐️ • BEST • ₹100 • LV • C96A",
+            "###11.08 • ⭐⭐⭐ • BEST • ₹100 • LV • C96A",
             payload,
         )
         self.assertIn(
-            "###11.08 • ⭐️⭐️ • GOOD • ₹50 • FV • C97A • ⚠ OPM↓2%",
+            "###11.08 • ⭐⭐ • GOOD • ₹50 • FV • C97A • ⚠ OPM↓2%",
             payload,
         )
         self.assertEqual(payload.count("NSE:FIVE"), 1)
@@ -233,7 +233,7 @@ class AlphaScannerTests(unittest.TestCase):
                 "exceptional": True,
                 "recognized_on": "12Aug",
                 "recognized_at": "2026-08-12T10:00:00+00:00",
-                "importance": "⭐️⭐️⭐️✅",
+                "importance": "⭐⭐⭐",
                 "confidence": 96,
                 "confidence_grade": "A",
                 "price": 100,
@@ -244,7 +244,7 @@ class AlphaScannerTests(unittest.TestCase):
                 "exceptional": False,
                 "recognized_on": "12Aug",
                 "recognized_at": "2026-08-12T09:00:00+00:00",
-                "importance": "⭐️⭐️⭐️",
+                "importance": "⭐⭐⭐",
                 "confidence": 96,
                 "confidence_grade": "A",
                 "price": 80,
@@ -255,7 +255,7 @@ class AlphaScannerTests(unittest.TestCase):
                 "exceptional": False,
                 "recognized_on": "12Aug",
                 "recognized_at": "2026-08-12T08:00:00+00:00",
-                "importance": "⭐️⭐️",
+                "importance": "⭐⭐",
                 "confidence": 83,
                 "confidence_grade": "B",
                 "price": 25,
@@ -266,7 +266,7 @@ class AlphaScannerTests(unittest.TestCase):
                 "exceptional": False,
                 "recognized_on": "12Aug",
                 "recognized_at": "2026-08-12T07:00:00+00:00",
-                "importance": "⭐️",
+                "importance": "⭐",
                 "confidence": 96,
                 "confidence_grade": "A",
                 "price": 1332,
@@ -284,7 +284,7 @@ class AlphaScannerTests(unittest.TestCase):
         # 3-star results are stopped entirely: never on 6MultiB.
         self.assertNotIn("NSE:IMP", merged)
         self.assertIn(
-            "###12.08 • ⭐️⭐️⭐️✅ • EXC • ₹100 • LV • C96A", merged
+            "###12.08 • ⭐⭐⭐ • EXC • ₹100 • LV • C96A", merged
         )
         self.assertTrue(merged[0].startswith("###Top Quarterly Results"))
 
@@ -470,7 +470,7 @@ class AlphaScannerTests(unittest.TestCase):
         )
         leftover_header = [
             "###All Quarterly Results • Updated: 12.08.26 21:20 IST",
-            "###12.08 • ⭐️⭐️ • GOOD • ₹25 • NA • C83B",
+            "###12.08 • ⭐⭐ • GOOD • ₹25 • NA • C83B",
             "NSE:OLD_MANAGED",
         ]
         self.assertEqual(
@@ -554,7 +554,7 @@ class AlphaScannerTests(unittest.TestCase):
             alpha.Config.TELEGRAM_BOT_TOKEN = old_token
             alpha.Config.TELEGRAM_CHAT_ID = old_chat
             scanner.db.conn.close()
-        self.assertIn("11.08 • ⭐️⭐️⭐️ • BEST", message)
+        self.assertIn("11.08 • ⭐⭐⭐ • BEST", message)
         self.assertIn("NSE:EXAMPLE • Example Ltd", message)
 
     def test_bse_scrip_code_is_replaced_by_canonical_ticker(self):

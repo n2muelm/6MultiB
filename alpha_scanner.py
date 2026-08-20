@@ -200,9 +200,16 @@ logger = logging.getLogger("AlphaV4")
 
 
 def display_stars(internal_rating: int, exceptional: bool = False) -> str:
-    """Map internal 3/4/5 ratings to compact one/two/three-star narration."""
-    count = max(0, min(3, int(internal_rating) - 2))
-    return ("⭐️" * count) + ("✅" if exceptional and count == 3 else "")
+    """Uniform ⭐ rating: ⭐⭐⭐ Outstanding/Excellent · ⭐⭐ Good · ⭐ Average · 🔴 Reject.
+    (No ✅ suffix — uniform across all repos, APTrade and TV watchlists.)"""
+    st = int(internal_rating or 0)
+    if st >= 5:
+        return "⭐⭐⭐"
+    if st == 4:
+        return "⭐⭐"
+    if st == 3:
+        return "⭐"
+    return "🔴"
 
 
 # ============================================================
@@ -885,7 +892,7 @@ class TradingViewManager:
         self,
         symbols=None,
         title: str = "Top Quarterly Results",
-        empty_note: str = "No 4★+ quarterly results",
+        empty_note: str = "No ⭐⭐/⭐⭐⭐ quarterly results",
     ) -> list:
         now_ist = datetime.now(ZoneInfo("Asia/Kolkata"))
         if symbols is None:
@@ -940,7 +947,7 @@ class TradingViewManager:
                 "name": Config.TV_WATCHLIST_NAME,
                 "symbols": self._managed_symbols(),
                 "title": "Top Quarterly Results",
-                "empty": "No 4★+ quarterly results",
+                "empty": "No ⭐⭐/⭐⭐⭐ quarterly results",
             }
         ]
 
@@ -3375,7 +3382,7 @@ class AlphaScanner:
             ) if part
         )
         lines = [
-            "🏆 6MultiB • Results & Order Intelligence",
+            "6MultiB • Results & Order Intelligence",
             f"{self.tv._compact_date(result.recognized_on)} • "
             f"{importance} • {self.tv._short_result(result.profile_result)}",
             f"{result.tv_symbol} • {result.company_name}",
@@ -3663,8 +3670,8 @@ class AlphaScanner:
                 print(
                     f"\n📊 [{datetime.now().strftime('%H:%M')}] "
                     f"Alerts: {self._count} | "
-                    f"TV 5★: {tv['five_star_count']} stocks | "
-                    f"TV 4★: {tv['four_star_count']} stocks"
+                    f"TV ⭐⭐⭐: {tv['five_star_count']} stocks | "
+                    f"TV ⭐⭐: {tv['four_star_count']} stocks"
                 )
         except KeyboardInterrupt:
             self._running = False
@@ -3709,7 +3716,7 @@ class AlphaScanner:
 ║  Fresh NSE/BSE financial-result filings only                ║
 ║  Best/Good Results, CMP, valuation and cautions              ║
 ║  No general developments or PPT/concall tracking             ║
-║  TV: 6MultiB = 4★/5★ only (EXC + BEST + GOOD)               ║
+║  TV: 6MultiB = ⭐⭐/⭐⭐⭐ only (EXC + BEST + GOOD)           ║
 ║  99AllResults retired — deleted from TradingView             ║
 ║  Existing watchlist symbols preserved                        ║
 ╚══════════════════════════════════════════════════════════════╝

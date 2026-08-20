@@ -372,7 +372,7 @@ def analyze_stock(symbol, market="IN"):
     if (roe >= 20.0 and roce >= 20.0 and de < 0.5) or (net_qoq > 50.0):
         fund_pts += 1
     fund_star_count = max(1, min(5, int(round(fund_pts))))
-    fund_stars_str = "⭐" * fund_star_count
+    fund_stars_str = ("⭐⭐⭐" if fund_star_count >= 5 else "⭐⭐" if fund_star_count == 4 else "⭐" if fund_star_count == 3 else "🔴")
 
     # 2. Technicals rating (1 to 5 stars)
     tech_pts = 1
@@ -385,7 +385,7 @@ def analyze_stock(symbol, market="IN"):
     if is_golden_trend or (c0 > h52 * 0.85) or (net_qoq > 50.0):
         tech_pts += 1
     tech_star_count = max(1, min(5, int(round(tech_pts))))
-    tech_stars_str = "⭐" * tech_star_count
+    tech_stars_str = ("⭐⭐⭐" if tech_star_count >= 5 else "⭐⭐" if tech_star_count == 4 else "⭐" if tech_star_count == 3 else "🔴")
 
     # Risk sizing (Universal 5K Risk Rule for India, $100 USD for US)
     sl_price = min(c0 * 0.97, sma50 * 0.995) if not is_ew_base else c0 * 0.90
@@ -417,8 +417,8 @@ def analyze_stock(symbol, market="IN"):
         )
         rating_block = (
             f"\n⭐️ FUNDAMENTAL QoQ RATING:\n"
-            f"• Prev. rating ({screener_q['prev']['label']}): {'⭐' * prev_stars}\n"
-            f"• Current rating ({screener_q['cur']['label']}): {'⭐' * cur_stars} ({rating_trend(prev_stars, cur_stars)})\n"
+            f"• Prev. rating ({screener_q['prev']['label']}): {'⭐⭐⭐' if prev_stars >= 5 else '⭐⭐' if prev_stars == 4 else '⭐' if prev_stars == 3 else '🔴'}\n"
+            f"• Current rating ({screener_q['cur']['label']}): {'⭐⭐⭐' if cur_stars >= 5 else '⭐⭐' if cur_stars == 4 else '⭐' if cur_stars == 3 else '🔴'} ({rating_trend(prev_stars, cur_stars)})\n"
         )
 
     ist_now = datetime.now(UTC) + timedelta(hours=5, minutes=30)
