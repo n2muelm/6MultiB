@@ -38,7 +38,7 @@ jobs:
       - name: Commit and Push Latest Results
         run: |
           git config --global user.name "APTrade Bot"
-          git config --global user.email "aptrade@n2mu2.com"
+          git config --global user.email "aptrade@n2muelm.com"
           git add results_multibagger.json 2>/dev/null || true
           if git diff --staged --quiet; then
             echo "No changes to commit."
